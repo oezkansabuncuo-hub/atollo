@@ -1862,6 +1862,10 @@ function bringIn(k,m=90){const[x,y]=xy(k),q=screen3(x*100,0,y*100),l=PAD.l+m,r=W
 let shake=0;const bump=v=>{if(CFG.motion)shake=Math.max(shake,v)};
 
 /* ---- Bildschleife ---- */
+// Laufende Bewegungen weiterführen und fertige abschließen
+function runAnims(now){for(let i=anims.length-1;i>=0;i--){const a=anims[i];if(!a)continue;const t=clamp((now-a.t)/a.dur);a.fn(t);if(t>=1){const j=anims.indexOf(a);if(j>=0)anims.splice(j,1);a.done&&a.done()}}}
+// Ist das Fenster verdeckt, liefert der Browser keine Bilder mehr. Der Spielablauf hängt aber an den Bewegungen, also laufen sie dann über die Uhr weiter
+setInterval(()=>{const n=performance.now();if(anims.length&&n-lastT>400)runAnims(n)},150);
 let lastT=0,idle=0,fcount=0,avg=16,nAvg=0,paused=false,onFrame=()=>{},moved=true,dynSh=0;
 const pfOn={v:true};
 function frame(now){raf=0;if(paused||document.hidden||!Wd||!lifeG)return;
@@ -1870,7 +1874,7 @@ function frame(now){raf=0;if(paused||document.hidden||!Wd||!lifeG)return;
   if(orbit){orbit.t+=dt;orbit.f(orbit.t,dt)}
   const k=1-Math.exp(-dt*(orbit?2:6.5));let mv=0;for(const q of['x','z','d','yaw','p']){const e=goal[q]-V[q];if(Math.abs(e)>(q==='yaw'||q==='p'?1e-4:.02)){V[q]+=e*k;mv+=Math.abs(e)/(q==='yaw'||q==='p'?.001:1)}}
   V.y=(goal.y||0);
-  for(let i=anims.length-1;i>=0;i--){const a=anims[i];if(!a)continue;const t=clamp((now-a.t)/a.dur);a.fn(t);if(t>=1){const j=anims.indexOf(a);if(j>=0)anims.splice(j,1);a.done&&a.done()}}
+  runAnims(now);
   if(hold&&!hold.busy){hold.g.position.y=hold.y+Math.sin(U.uT.value*2.1)*1.1}
   if(Math.abs(pvGoal-pvRot)>.0005)pvRot+=(pvGoal-pvRot)*(1-Math.exp(-dt*13));else pvRot=pvGoal;
   life(dt);place();
