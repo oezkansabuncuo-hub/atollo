@@ -2406,7 +2406,7 @@ async function openGame(s,mode,o={}){GM.game=(GM.game||0)+1;controlsOff();GM.q=[
   if(!same){const b=boardBox();goal.yaw=0;frameBox(b,{min:560,p:.74});Object.assign(V,goal,{d:goal.d*1.7,p:.35,yaw:goal.yaw+.5});gather();await dark(false)}
   if(Z.tile){setPreview(Z.tile);pvAl=1;pvSq=1;deckVis(false)}else{pvAl=0;deckVis(true)}if(!same)AUD.fx('start');awake(true);if(o.tl!=null&&S.lim){GM.ct=S.tn;clock(o.tl/1000)}settle()}
 const dark=v=>new Promise(r=>{const a=POST.fade;let d=0;const f=()=>{if(!d){d=1;r()}};anim(v?260:620,t=>{POST.fade=lerp(a,v?1:0,sm(t))},f);setTimeout(f,v?420:900)});
-function leaveGame(){GM.game=(GM.game||0)+1;controlsOff();GM.q=[];GM.run=false;GM.mode=null;GM.skip=null;GM.pend=null;simReset();clock(null);awake(false);dimTo(0,1);$('bill').classList.remove('on');clearHold();for(const id in pins){pins[id].off();delete pins[id]}setPreview(null);pvAl=0;killRegs();S=null;$('hud').classList.remove('on')}
+function leaveGame(){GM.game=(GM.game||0)+1;controlsOff();GM.q=[];GM.run=false;GM.mode=null;GM.skip=null;GM.pend=null;simReset();clock(null);awake(false);calm();dimTo(0,1);$('bill').classList.remove('on');clearHold();for(const id in pins){pins[id].off();delete pins[id]}setPreview(null);pvAl=0;killRegs();S=null;$('hud').classList.remove('on')}
 onFrame=(dt,mv)=>{if(mv&&GM.opts.length)spread();else pinAll();tickClock();if(GM.pend&&performance.now()-GM.wait>1500&&NET.on){GM.wait=performance.now();NET.act(GM.pend.p,GM.pend.a,GM.pend.n)}};
 
 /* =====================================================================
@@ -2532,7 +2532,7 @@ let wl=null;async function awake(v){SIM.wake=v;try{if(v&&!wl&&!document.hidden&&
 const TITLE=document.title;let blT=0;
 function calm(){clearInterval(blT);blT=0;if(document.title!==TITLE)document.title=TITLE}
 function nudge(){if(GM.mode!=='online')return;try{navigator.vibrate?.(50)}catch{}if(document.hasFocus()&&!document.hidden||blT)return;let i=0;blT=setInterval(()=>{document.title=++i%2?(S?.sim?'Neue Runde!':'Du bist dran!'):TITLE},1100)}
-addEventListener('focus',calm);document.addEventListener('visibilitychange',()=>{if(!document.hidden){calm();if(SIM.wake)awake(true)}});
+addEventListener('focus',calm);addEventListener('pointerdown',()=>blT&&calm(),true);document.addEventListener('visibilitychange',()=>{if(!document.hidden){calm();if(SIM.wake)awake(true)}});
 
 /* =====================================================================
    MENÜS — Startbild, Aufstellung, Online-Raum, Einstellungen, Regeln,
@@ -2693,7 +2693,7 @@ function openPlayer(p){if(!S||isOpen('spieler'))return;const q=sheet(S.pl[p].nam
   q.body.append(grp(`Auf dem Brett: ${pn(FL-Z.pl[p].fl,'Figur','Figuren')}`,...(F.length?F.map(([I,f])=>{const b=el(`<button class="ev">${ic(I.k)}<span><b>${NAME[I.k]}</b><small>${I.k==='L'?`${I.n-1} von 8 Feldern belegt`:pn(I.open,'offene Stelle','offene Stellen')}${I.w.includes(p)?'':'. Hier hat jemand anderes mehr Figuren.'}</small></span><span class="p num"><span>${I.w.includes(p)?I.now.v:0}</span></span></button>`);b.onclick=()=>{if(W<=760)closeAll();showEv({at:f.k+'|'+f.s,k:I.k,w:[p]})};return b}):[el('<p class="note">Gerade steht keine Figur auf dem Brett.</p>')]),F.length?el('<p class="note" style="margin-top:8px">Rechts steht, was das Gebiet bei Spielende wert wäre.</p>'):null))}
 
 /* ---- Endstand ---- */
-function showEnd(){if(isOpen('ende'))return;acts(['Endstand zeigen',showEnd,'go']);deckVis(true);say();const O=S.pl.map((p,i)=>i).sort((a,b)=>S.pl[b].score-S.pl[a].score),m=S.pl[O[0]].score,w=O.filter(p=>S.pl[p].score===m);AUD.fx('win');keep();
+function showEnd(){calm();if(isOpen('ende'))return;acts(['Endstand zeigen',showEnd,'go']);deckVis(true);say();const O=S.pl.map((p,i)=>i).sort((a,b)=>S.pl[b].score-S.pl[a].score),m=S.pl[O[0]].score,w=O.filter(p=>S.pl[p].score===m);AUD.fx('win');keep();
   const q=sheet('Endstand',{id:'ende',foot:1,quiet:1});const t=`<table class="tb num"><thead><tr><th></th>${KIN.map(([i,n])=>`<th title="${n}" aria-label="${n}">${ic(i)}</th>`).join('')}<th>Summe</th></tr></thead><tbody>${O.map(p=>{const k=byKind(S,p);return`<tr class="${w.includes(p)?'win':''}"><td><i class="sw" style="--c:${colOf(p)}"></i>${nm(p)}</td>${KIN.map(([i])=>`<td style="font-weight:500;font-size:1rem">${k[i]}</td>`).join('')}<td>${S.pl[p].score}</td></tr>`}).join('')}</tbody></table>`;
   const wn=w.map(nm);q.body.innerHTML=`<div class="podium"><h3>${wn.length>1?wn.slice(0,-1).join(', ')+' und '+wn.at(-1)+' gewinnen':wn[0]+' gewinnt'}</h3><p class="note" style="margin:6px auto 0">${wn.length>1?`Alle mit ${pts(m)}.`:O[1]!=null?`${pts(m)}, das sind ${m-S.pl[O[1]].score} mehr als ${nm(O[1])}.`:''}</p></div>${t}`;
   const S0=S,again=()=>{if(GM.mode==='local'){closeAll();const L=store.get('lokal');openGame(newGame(S0.pl.map(p=>({name:p.name,c:p.c,bot:p.bot})),S0.len,L&&L.map<0?Math.random()*WORLDS.length|0:S0.map,{sim:S0.sim,lim:S0.lim}),'local')}else if(NET.host){NET.room.ph='lobby';store.del('leitung');NET.push();backToLobby()}};
