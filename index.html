@@ -11,6 +11,10 @@
 <meta name="claude:search" content="Atollo, 3D-Legespiel im Browser für bis zu sechs Leute, Inseln, Brücken, Leuchttürme, sechs Welten, Online-Räume mit Code">
 <title>Atollo Legespiel</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120c06'/%3E%3Cpath d='M32 9c13 0 23 9 22 22s-9 24-22 24S9 45 10 32 19 9 32 9Zm1 13c-7 0-11 4-11 10s4 10 10 10 11-4 11-10-4-10-10-10Z' fill='%23dcb45c' fill-rule='evenodd'/%3E%3C/svg%3E">
+<script>
+// Als App auf den Startbildschirm: nur auf der eigenen Seite, nicht in einer eingebetteten Vorschau
+if(location.protocol==='https:'&&self===top&&!self.claude)document.head.insertAdjacentHTML('beforeend','<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">');
+</script>
 <style>
 @font-face{font-family:"Marcellus";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
 @font-face{font-family:"Cinzel";font-weight:100 900;font-display:swap;src:url(data:font/woff2;base64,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) format("woff2")}
@@ -69,7 +73,7 @@ p{text-wrap:pretty}
 #menu button::before{content:"";width:22px;height:2px;background:var(--accl,var(--acc));transform:scaleX(.36);transform-origin:0 50%;transition:transform .2s}
 #menu button:hover::before,#menu button:focus-visible::before,#menu button.hero::before{transform:scaleX(1)}
 #menu button:hover{color:#fff}#menu button.hero{font-size:calc(2.5rem*var(--fs))}
-#menu small{font:500 .92rem/1.2 var(--ui);opacity:.72;display:block;margin-top:2px}
+#menu small{font:500 .92rem/1.2 var(--ui);opacity:.72;display:block;margin-top:2px}#menu small b{font-weight:700;color:var(--accl,var(--acc))}#menu button.dran small{opacity:1}#menu button.dran::before{width:12px;height:12px;margin:0 5px;border-radius:50%;transform:none;animation:dran 1.8s infinite}@keyframes dran{0%{box-shadow:0 0 0 0 color-mix(in srgb,var(--accl,var(--acc)) 70%,transparent)}70%,100%{box-shadow:0 0 0 12px transparent}}
 .worlds{display:flex;gap:12px;overflow-x:auto;scrollbar-width:none;padding:6px 4px 8px;margin:0 -4px;touch-action:pan-x;-webkit-overflow-scrolling:touch}.worlds::-webkit-scrollbar{display:none}
 .wc{position:relative;flex:0 0 auto;width:152px;height:92px;border-radius:9px;overflow:hidden;background:#1a1512 center/cover;color:#fff;box-shadow:0 0 0 1px rgba(255,255,255,.22);transition:box-shadow .2s,transform .2s;text-shadow:0 1px 6px rgba(0,0,0,.8)}
 .wc span{position:absolute;inset:auto 0 0 0;padding:20px 10px 7px;font:400 1.02rem/1.1 Marcellus,Georgia,serif;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
@@ -87,8 +91,8 @@ p{text-wrap:pretty}
 .body{overflow-y:auto;padding:0 16px 4px 0;touch-action:pan-y;-webkit-overflow-scrolling:touch;scrollbar-width:thin;scrollbar-color:color-mix(in srgb,var(--ink) 34%,transparent) transparent;overscroll-behavior:contain}
 .sheet>footer{display:flex;flex-wrap:wrap;gap:8px 10px;align-items:center;justify-content:flex-end;padding:14px 14px 0 0}
 .grp{margin:0 0 20px}.grp>h3{font-size:calc(1.16rem*var(--fs));margin:0 0 8px}
-.row{display:flex;align-items:center;gap:10px;min-height:50px;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}.row:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
-.row>label,.row>.l{flex:1;min-width:0}.row small{display:block;color:var(--dim);font-size:.88rem;line-height:1.3}
+.row{display:flex;align-items:center;gap:14px;min-height:50px;padding:8px 0;border-top:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}.row:last-child{border-bottom:1px solid color-mix(in srgb,var(--ink) 15%,transparent)}
+.row>label,.row>.l{flex:1;min-width:0}.row small{display:block;color:var(--dim);font-size:.88rem;line-height:1.3}.row .l>small{margin-top:3px}.note+.row{margin-top:14px}.worlds+.row{margin-top:8px}.row input[type=text]{padding:4px 2px}
 input[type=text]{width:100%;min-width:0;background:none;border:0;border-bottom:1px solid transparent;padding:9px 2px;font-weight:600;font-size:1.05rem;outline:none}input[type=text]:focus{border-bottom-color:var(--acc)}input::placeholder{color:var(--dim);opacity:.8;font-weight:500}
 .sw{width:30px;height:30px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 2px rgba(255,255,255,.34),0 0 0 1px rgba(0,0,0,.5);flex:none}
 .pal{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:12px 4px 16px}.pal button{display:grid;justify-items:center;gap:4px;font-size:.84rem;color:var(--dim)}.pal .sw{width:40px;height:40px}.pal [aria-pressed=true]{color:var(--ink)}.pal [aria-pressed=true] .sw{outline:2px solid var(--acc);outline-offset:3px}.pal :disabled{opacity:.25;cursor:default}
@@ -127,7 +131,12 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
 #deck{position:absolute;inset:0;display:grid;place-items:center}#deck button{position:relative;width:124px;height:124px;perspective:600px}
 .cb{position:absolute;inset:0;border-radius:9px;background:var(--cbk) center/cover;box-shadow:0 1px 0 rgba(255,255,255,.18) inset,0 2px 5px rgba(0,0,0,.55);transition:transform .22s}
 #deck .cb:nth-child(1){transform:translate(7px,7px)}#deck .cb:nth-child(2){transform:translate(3.500px,3.500px)}#deck button:hover:not(:disabled) .cb:nth-child(3){transform:translate(-4px,-8px) rotate(-2.500deg)}#deck button:disabled{cursor:default}
-#left{padding:0 6px 7px;font-size:.94rem;color:var(--dim);line-height:1.2}#left b{color:var(--ink);font-size:1.12rem;margin-right:5px}#left .r{margin:0 1px}
+#lrow{display:flex;align-items:center;justify-content:space-between;gap:8px;min-height:27px;margin:-3px 0 5px}#left{padding:0 6px;font-size:.94rem;color:var(--dim);line-height:1.2;white-space:nowrap}
+#rule{display:flex;align-items:center;gap:6px;min-width:0;padding:4px 10px 4px 7px;border-radius:13px;font-size:.88rem;line-height:1.15;font-weight:600;color:var(--ink);background:color-mix(in srgb,var(--ink) 11%,transparent);transition:background .2s,color .2s}#rule span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#rule .ic{width:17px;height:17px;color:var(--acc)}#rule:hover{background:color-mix(in srgb,var(--ink) 19%,transparent)}#rule.hot{background:var(--acc);color:var(--on)}#rule.hot .ic{color:var(--on)}
+#rcard{position:absolute;left:50%;top:calc(14px + var(--st));width:min(560px,calc(100vw - 24px));transform:translate(-50%,-18px);opacity:0;visibility:hidden;transition:opacity .3s,transform .3s,visibility 0s .3s;display:grid;grid-template-columns:40px 1fr auto;gap:4px 14px;align-items:center;padding:14px 12px 14px 20px;pointer-events:auto;cursor:pointer;z-index:5}#rcard.on{opacity:1;visibility:visible;transform:translate(-50%,0);transition:opacity .3s,transform .35s cubic-bezier(.2,.9,.3,1.1)}#rcard>.ic{width:36px;height:36px;color:var(--acc)}#rcard h3{font-size:calc(1.26rem*var(--fs));margin-bottom:3px}#rcard p{font-size:.97rem;color:var(--dim);line-height:1.34}
+.wr{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}.wr .ic{width:42px;height:42px;color:var(--acc)}
+.val{pointer-events:none}.val span{display:inline-flex;align-items:center;gap:5px;transform:translate(-50%,-50%);padding:5px 11px 5px 8px;border-radius:15px;background:rgba(28,18,6,.86);box-shadow:0 0 0 1.5px #ffc24a,0 3px 12px rgba(0,0,0,.5);color:#ffe2a0;font-size:1.02rem;line-height:1}.val .ic{width:17px;height:17px;color:#ffc24a}
+.pl .ch{display:inline-flex;align-items:center;gap:3px;margin-left:5px;font-size:.84rem;font-weight:700;color:var(--ink);line-height:1}.pl .ch .ic{width:14px;height:14px;color:var(--acc)}.bub .ic{display:inline-block;width:16px;height:16px;vertical-align:-3px}#toast .ic,#say .fc .ic{display:inline-block;width:20px;height:20px;vertical-align:-4px;margin-right:4px;color:var(--acc)}#left b{color:var(--ink);font-size:1.12rem;margin-right:5px}#left .r{margin:0 1px}
 #acts{display:flex;gap:6px;margin-top:10px;min-height:50px}#acts .go{flex:1}#acts .sub{padding:8px 10px}
 #say{position:absolute;left:50%;bottom:calc(20px + var(--sb));transform:translateX(-50%);width:max-content;text-align:center;text-shadow:0 1px 8px rgba(0,0,0,.9),0 0 2px rgba(0,0,0,.8);color:#fff;font-size:1.06rem;line-height:1.35}
 #say b{font:400 calc(1.42rem*var(--fs))/1.2 var(--disp);display:block;margin-bottom:2px}#say .fc{display:inline-flex;align-items:center;gap:8px;margin:4px 4px 0;padding:4px 12px;background:rgba(6,5,8,.66);border-radius:16px;text-shadow:none;font-size:.98rem}#say .fc .sw{width:14px;height:14px;box-shadow:none}
@@ -179,7 +188,7 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   #feed{left:8px;right:62px;width:auto;top:calc(84px + var(--st));bottom:auto;justify-content:flex-start}#clk.on~#feed{left:64px}.fcd{padding:3px 11px 4px}.fcd .ev{padding:5px 0;font-size:.95rem}.fcd .ev small{font-size:.84rem}@keyframes slidein{from{opacity:0;transform:translateY(-14px)}}.fcd.off{transform:translateY(-14px)}
   .bub{left:0;top:calc(100% + 10px);transform:none;border-radius:3px 12px 12px 12px;font-size:.92rem}
   #tools{top:calc(84px + var(--st));right:8px;flex-direction:column}.icb{width:44px;height:44px}
-  #dock{left:8px;right:8px;bottom:calc(8px + var(--sb));width:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding:9px 10px 10px;align-items:center}#pv{height:128px}#pvw{grid-template-columns:40px 1fr 40px;gap:0}#pvw>button{height:100px}#deck button{width:92px;height:92px}#acts{flex-direction:column;margin:0;gap:2px}#acts .go{min-height:54px;padding:8px 10px;font-size:1rem}#acts .sub{min-height:38px;padding:4px;font-size:.94rem}#left{grid-column:1/-1;padding:0 4px;font-size:.84rem;margin-bottom:-5px}#left b{font-size:.98rem}
+  #dock{left:8px;right:8px;bottom:calc(8px + var(--sb));width:auto;display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:8px;padding:9px 10px 10px;align-items:center}#pv{height:128px}#pvw{grid-template-columns:40px 1fr 40px;gap:0}#pvw>button{height:100px}#deck button{width:92px;height:92px}#acts{flex-direction:column;margin:0;gap:2px}#acts .go{min-height:54px;padding:8px 10px;font-size:1rem}#acts .sub{min-height:38px;padding:4px;font-size:.94rem}#lrow{grid-column:1/-1;min-height:24px;margin:-2px 0 -4px}#left{padding:0 4px;font-size:.84rem}#left b{font-size:.98rem}#rule{font-size:.82rem;padding:4px 9px 4px 6px}#rcard{top:calc(80px + var(--st));grid-template-columns:32px 1fr;padding:12px 16px 8px}#rcard>.ic{width:30px;height:30px;align-self:start;margin-top:2px}#rcard .sub{grid-column:2;justify-self:end;min-height:38px;padding:4px 10px}#rcard p{font-size:.93rem}
   #say{max-width:calc(100vw - 24px)!important;width:100%;font-size:.98rem;padding:0 12px}#say b{font-size:calc(1.18rem*var(--fs))}
   #bill{bottom:calc(8px + var(--sb));padding:15px 19px 16px}#bill h3{font-size:calc(1.2rem*var(--fs))}#bill .sum{font-size:1.75rem}#bill table{font-size:.99rem}
   .op button{min-height:50px;padding:6px 13px 6px 9px;font-size:.96rem}.fl{font-size:1.25rem}.code b,.code input{width:44px;height:54px;font-size:1.65rem}.code{gap:5px}#toast{top:calc(96px + var(--st))}#nete{top:auto;bottom:calc(172px + var(--sb));display:none}
@@ -211,7 +220,8 @@ input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;heigh
   <div id="feed"></div>
   <div id="rail"></div>
   <div id="tools"></div>
-  <div id="dock" class="pan"><div id="left"></div><div id="pvw"><button id="rl" aria-label="Nach links drehen"></button><div id="pv"><div id="deck"><button aria-label="Karte ziehen"><i class="cb"></i><i class="cb"></i><i class="cb"></i></button></div></div><button id="rr" aria-label="Nach rechts drehen"></button></div><div id="acts"></div></div>
+  <div id="rcard" class="pan" role="status"></div>
+  <div id="dock" class="pan"><div id="lrow"><div id="left"></div><button id="rule" hidden></button></div><div id="pvw"><button id="rl" aria-label="Nach links drehen"></button><div id="pv"><div id="deck"><button aria-label="Karte ziehen"><i class="cb"></i><i class="cb"></i><i class="cb"></i></button></div></div><button id="rr" aria-label="Nach rechts drehen"></button></div><div id="acts"></div></div>
   <div id="bill" class="pan" role="status"></div>
 </section>
 <div id="toast" class="pan" role="alert"></div>
@@ -279,7 +289,7 @@ const D=[
 {e:'IIWI',i:[[0,1],[3]],r:[],w:[[[4,5],[0,1]]],n:4,k:36,m:5}];
 const LIGHT=20;                       // Punkte für einen fertigen Leuchtturm
 const DX=[0,1,0,-1],DY=[-1,0,1,0],FL=7; // Richtungen und Figuren je Person
-const NAME={I:'Insel',R:'Brücke',L:'Leuchtturm',W:'Gewässer'};
+const NAME={I:'Insel',R:'Brücke',L:'Leuchtturm',W:'Gewässer',S:'Tempelschatz',C:'Chips'};
 const ROLE={I:'Siedler',R:'Brückenwächter',L:'Leuchtturmwärter',W:'Fischer'};
 
 const xy=k=>k.split(',').map(Number),nb=(k,e)=>{const[x,y]=xy(k);return(x+DX[e])+','+(y+DY[e])};
@@ -291,7 +301,47 @@ const segs=t=>segC[t.d*4+t.r]||(segC[t.d*4+t.r]=(()=>{const d=D[t.d],f=k=>g=>({k
 const around=k=>{const[x,y]=xy(k),o=[];for(let a=-1;a<2;a++)for(let b=-1;b<2;b++)if(a||b)o.push((x+a)+','+(y+b));return o};
 const shuf=a=>{for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
 
-// o.sim = alle legen gleichzeitig, o.lim = Sekunden je Zug oder Runde (0 = ohne Uhr)
+/* ---- Eigene Regel je Welt (abschaltbar), in der Reihenfolge der Welten ----
+   schatz   Auf freien Plätzen liegen Schätze. Wer dort anlegt, bekommt ihren Wert.
+   sturm    Unter dem Sandsturm wird nichts angelegt. Er zieht weiter und legt Truhen frei.
+   polar    In jeder vierten Runde zählt alles doppelt, was fertig wird.
+   chips    Jedes eigene fertige Gebiet bringt einen Chip. Ein Chip tauscht die Karte.
+   express  Wer mit einem Gebiet Punkte macht, zieht sofort noch eine Karte.
+   Im Drachenreich gelten nur die Grundregeln.
+   Auch der Zufall steckt im Spielstand (sd), damit alle Geräte dasselbe würfeln.
+   S.we sind die Ereignisse der letzten Aktion, für die Anzeige. */
+const RULES=['schatz','sturm','polar',null,'chips','express'],CMAX=6;   // CMAX = höchster Wert eines Schatzes
+const dice=(S,n)=>{S.sd=(Math.imul(S.sd,1664525)+1013904223)>>>0;return Math.floor((S.sd>>>8)/16777216*n)},pickOf=(S,L)=>L[dice(S,L.length)];
+const stormy=(S,k)=>{if(!S.st)return false;const[x,y]=xy(k);return Math.abs(x-S.st.x)<2&&Math.abs(y-S.st.y)<2};
+const polar=S=>S.rule==='polar'&&S.rn%4===0,mult=S=>polar(S)?2:1;
+// Gibt es überhaupt eine Karte, die auf diesen Platz passt?
+const canFit=(S,k)=>D.some((_,d)=>[0,1,2,3].some(r=>fits(S,k,{d,r})));
+const rim=S=>{const o=new Set();for(const k in S.tiles)for(let e=0;e<4;e++){const c=nb(k,e);if(!S.tiles[c])o.add(c)}return[...o].sort()};
+// Neuer Schatz: am liebsten dort, wo erst ein oder zwei Karten anliegen
+function hide(S){const L=rim(S).filter(k=>!S.tz.some(z=>z.k===k)&&canFit(S,k)),n=k=>[0,1,2,3].filter(e=>S.tiles[nb(k,e)]).length,E=L.filter(k=>n(k)<3),k=pickOf(S,E.length?E:L);if(k){S.tz.push({k,v:2});S.we.push({t:'neu',k})}}
+// Der Sturm sagt immer vorher, wohin er als Nächstes zieht
+function aim(S){const P=Object.keys(S.tiles).map(xy),X=P.map(p=>p[0]),Y=P.map(p=>p[1]),b=[Math.min(...X)-1,Math.max(...X)+1,Math.min(...Y)-1,Math.max(...Y)+1],t=S.st,ok=d=>{const x=t.x+DX[d],y=t.y+DY[d];return x>=b[0]&&x<=b[1]&&y>=b[2]&&y<=b[3]};
+  if(ok(t.d)&&dice(S,4))return;const L=[(t.d+1)%4,(t.d+3)%4].filter(ok);t.d=L.length?pickOf(S,L):ok(t.d)?t.d:(t.d+2)%4}
+function startRule(S){S.rule=RULES[S.map];S.rn=1;S.sd=Math.random()*4294967296>>>0;S.we=[];
+  if(S.rule==='schatz'){S.tz=[];for(let i=S.pl.length>3?2:1;i--;)hide(S)}
+  if(S.rule==='sturm'){S.st={x:pickOf(S,[-2,2]),y:pickOf(S,[-2,2]),d:0};S.st.d=dice(S,2)?(S.st.x>0?3:1):(S.st.y>0?0:2);}
+  if(S.rule==='chips')S.pl.forEach(p=>p.ch=1);S.we=[]}
+// Eine Runde ist vorbei: jede Person war einmal dran
+function roundTick(S){if(!S.rule)return;S.we=S.we||[];const a=polar(S);S.rn++;
+  if(S.rule==='schatz'){for(const z of S.tz.slice())if(!canFit(S,z.k)){S.tz.splice(S.tz.indexOf(z),1);hide(S)}else if(z.v<CMAX)z.v++;S.we.push({t:'wert'})}
+  if(S.rule==='sturm'){const t=S.st,o=[];for(let i=-1;i<2;i++)for(let j=-1;j<2;j++)o.push((t.x+i)+','+(t.y+j));t.x+=DX[t.d];t.y+=DY[t.d];S.we.push({t:'sturm',x:t.x,y:t.y});
+    // Was er freigibt, war im Sand verborgen: eine Truhe auf einer noch offenen Insel
+    const L=o.filter(k=>{const q=S.tiles[k];if(!q||q.t||stormy(S,k))return false;const I=segs(q).map((g,i)=>g.k==='I'?i:-1).filter(i=>i>=0);return I.length===1&&feat(S,k,I[0]).open>0}).sort();if(L.length){const k=pickOf(S,L);S.tiles[k].t=2;S.we.push({t:'truhe',k})}aim(S)}
+  if(polar(S)!==a)S.we.push({t:'polar',on:polar(S)})}
+// Nach einem Zug: Schatz heben, Chips verteilen, Extrazug. Gibt zurück, ob p noch eine Karte bekommt
+function afterTurn(S,p,k){if(!S.rule)return false;let again=false;const won=S.log.slice(S.ev).filter(e=>!e.e&&e.v&&'IRLW'.includes(e.k));
+  if(S.rule==='schatz'){const i=S.tz.findIndex(z=>z.k===k);if(i>=0){const v=S.tz[i].v;S.tz.splice(i,1);gain(S,p,'S',k,[[1,v,'schatz']]);S.we.push({t:'schatz',k,p,v});hide(S)}}
+  if(S.rule==='chips')for(const e of won)for(const w of e.w)if(S.pl[w].ch<9){S.pl[w].ch++;S.we.push({t:'chip',p:w})}
+  if(S.rule==='express'&&won.some(e=>e.w.includes(p)))again=true;return again}
+// Punkte ohne Gebiet: Schatz und übrige Chips
+function gain(S,p,kind,at,l,end){const v=l.reduce((a,q)=>a+q[0]*q[1],0);S.log.push({id:S.log.length,k:kind,at:at||'',n:0,o:0,l,v,w:[p],c:{[p]:0},f:[],e:end?1:0,tn:S.tn,by:p});S.pl[p].score+=v}
+
+// o.rule = mit der Regel der Welt, o.sim = alle legen gleichzeitig, o.lim = Sekunden je Zug oder Runde (0 = ohne Uhr), o.wait = Partie über mehrere Tage
 function newGame(pl,len,map=0,o={}){
   let bag=[];
   while(bag.length<len){const b=[];D.forEach((d,i)=>{for(let j=i||bag.length?0:1;j<d.n;j++)b.push({d:i,t:j<(d.t||0)?1:0})});bag=bag.concat(shuf(b))}
@@ -299,14 +349,18 @@ function newGame(pl,len,map=0,o={}){
   const first=Math.random()*pl.length|0;
   const S={v:7,map,len,first,lim:o.lim||0,ph:'draw',pl:pl.map(p=>({...p,score:0,fl:FL})),cur:first,tn:1,
     tiles:{'0,0':{d:0,r:0,t:0,f:null}},deck:bag,tile:null,last:null,msg:'start',n:0,log:[],ev:0};
-  if(o.sim){S.sim=1;S.ph='sim';S.cur=null;S.rd=0;S.rds=Math.floor((len-1)/pl.length);S.dn={};S.h=pl.map(()=>({ph:'done',tile:null,last:null,n:0,lg:0}));deal(S)}
-  return S}
+  if(o.wait){S.wait=1;S.lim=0}
+  if(o.sim){S.sim=1;S.ph='sim';S.cur=null;S.rd=0;S.rds=Math.floor((len-1)/pl.length);S.dn={};S.h=pl.map(()=>({ph:'done',tile:null,last:null,n:0,lg:0}))}
+  if(o.rule&&RULES[map])startRule(S);if(o.sim)deal(S);return S}
 
 const fits=(S,k,t)=>{let any=0;for(let e=0;e<4;e++){const o=S.tiles[nb(k,e)];if(o){any=1;if(edge(o,(e+2)%4)!==edge(t,e))return false}}return!!any};
 function legal(S,tile=S.tile){const out={},seen={};
   for(const k in S.tiles)for(let e=0;e<4;e++){const c=nb(k,e);if(S.tiles[c]||seen[c])continue;seen[c]=1;
     const r=[0,1,2,3].filter(r=>fits(S,c,{d:tile.d,r}));if(r.length)out[c]=r}
+  // Unter dem Sandsturm geht nichts, es sei denn, es gäbe sonst gar keinen Platz
+  if(S.st){const K=Object.keys(out);if(K.some(k=>!stormy(S,k)))for(const k of K)if(stormy(S,k))delete out[k]}
   return out}
+const okPlace=(S,k,t)=>!S.tiles[k]&&fits(S,k,t)&&(!stormy(S,k)||!!legal(S,t)[k]);
 
 // Ganzes Gebiet abwandern: Karten, Figuren, Truhen, offene Stellen, angrenzende Inseln
 function feat(S,k,s){
@@ -341,8 +395,8 @@ const owners=F=>{const c=count(F),v=Object.values(c);if(!v.length)return[];const
 
 // Ein Gebiet abrechnen und ins Protokoll schreiben
 function award(S,F,end,by=S.cur){
-  const{lines,v}=calc(S,F,end),w=owners(F);
-  S.log.push({id:S.log.length,k:F.k,at:F.at,n:F.tiles.size,o:F.open,l:lines,v,w:v?w:[],c:count(F),f:F.flags.map(f=>({p:f.p,k:f.k,s:f.s})),e:end?1:0,tn:S.tn,by});
+  const q=calc(S,F,end),m=end?1:mult(S),lines=q.lines,v=q.v*m,w=owners(F);
+  S.log.push({id:S.log.length,k:F.k,at:F.at,n:F.tiles.size,o:F.open,l:lines,v,w:v?w:[],c:count(F),f:F.flags.map(f=>({p:f.p,k:f.k,s:f.s})),e:end?1:0,tn:S.tn,by,...(m>1?{x:m}:{})});
   if(v)for(const p of w)S.pl[p].score+=v;
   if(!end)for(const f of F.flags){S.pl[f.p].fl++;S.tiles[f.k].f=null}}
 // Welche Gebiete sind durch die Karte auf k gerade fertig geworden?
@@ -358,59 +412,68 @@ function finish(S){
   S.ev=S.log.length;const seen=new Set(),L=[];
   for(const k in S.tiles){const f=S.tiles[k].f;if(!f||seen.has(k+'|'+f.s))continue;const F=feat(S,k,f.s);F.ids.forEach(x=>seen.add(x));L.push(F)}
   L.sort((a,b)=>'RLIW'.indexOf(a.k)-'RLIW'.indexOf(b.k)).forEach(F=>award(S,F,true));
+  if(S.rule==='chips')S.pl.forEach((p,i)=>{if(p.ch)gain(S,i,'C','',[[p.ch,1,'chips']],true)});
   S.ph='end';S.tile=null;if(S.sim)S.h.forEach(h=>{h.ph='done';h.tile=null})}
 
 /* ---- Gleichzeitig spielen ----
    In jeder Runde bekommt jede Person eine Karte. Alle legen, wann sie wollen: Wer zuerst
    ablegt, hat den Platz. Sind alle fertig, werden die nächsten Karten verteilt. */
 const takeFit=S=>{for(let i=S.deck.length-1;i>=0;i--)if(Object.keys(legal(S,S.deck[i])).length)return S.deck.splice(i,1)[0];return null};
-function deal(S){if(S.deck.length<S.pl.length||S.rd>=S.rds)return false;S.rd++;S.tn=S.rd;S.h.forEach(h=>{h.tile=takeFit(S);h.ph=h.tile?'draw':'done';h.last=null});return S.h.some(h=>h.tile)}
+function deal(S){if(S.deck.length<S.pl.length||S.rd>=S.rds)return false;S.rd++;S.tn=S.rd;if(S.rd>1)roundTick(S);S.h.forEach(h=>{h.tile=takeFit(S);h.ph=h.tile?'draw':'done';h.last=null;delete h.x});return S.h.some(h=>h.tile)}
 const roundOver=S=>{if(S.h.every(h=>h.ph==='done')&&!deal(S)){const ev=S.ev;finish(S);S.ev=ev}};
 const canUndo=(S,p)=>!S.sim||S.h[p].ph==='flag'&&S.last===S.h[p].last&&S.log.length===S.h[p].lg;
-function actSim(S,p,a){const h=S.h[p];if(!h||S.ph==='end')return false;const ok=m=>{h.n++;S.n++;S.msg=m;return true};
+function actSim(S,p,a){const h=S.h[p];if(!h||S.ph==='end')return false;if(S.rule)S.we=[];const ok=m=>{h.n++;S.n++;S.msg=m;return true};
   if(a.t==='draw'&&h.ph==='draw'){S.ev=S.log.length;h.ph='place';return ok('drew')}
   // Haben die anderen alle passenden Plätze belegt, wird die Karte getauscht
   if(a.t==='swap'&&h.ph==='place'){if(Object.keys(legal(S,h.tile)).length)return false;S.ev=S.log.length;const o=h.tile;h.tile=takeFit(S);S.deck.unshift(o);if(!h.tile){h.ph='done';ok('swap');roundOver(S);return true}return ok('swap')}
-  if(a.t==='place'&&h.ph==='place'){const r=a.r|0,k=String(a.k);if(r<0||r>3||!/^-?\d+,-?\d+$/.test(k)||S.tiles[k]||!fits(S,k,{d:h.tile.d,r}))return false;
+  if(a.t==='chip'&&h.ph==='place'){const t=swapChip(S,p,h.tile);if(!t)return false;h.tile=t;return ok('chip')}
+  if(a.t==='place'&&h.ph==='place'){const r=a.r|0,k=String(a.k);if(r<0||r>3||!/^-?\d+,-?\d+$/.test(k)||!okPlace(S,k,{d:h.tile.d,r}))return false;
     S.tiles[k]={d:h.tile.d,t:h.tile.t,r,f:null};h.last=S.last=k;h.ph='flag';h.lg=S.ev=S.log.length;return ok('placed')}
   if(a.t==='undo'&&h.ph==='flag'){if(!canUndo(S,p))return false;S.ev=S.log.length;delete S.tiles[h.last];h.last=S.last=null;h.ph='place';return ok('undo')}
   if(a.t==='flag'&&h.ph==='flag'){if(a.s!=null&&!flagOpts(S,p).includes(a.s))return false;const k=h.last;S.ev=S.log.length;if(a.s!=null){S.tiles[k].f={s:a.s,p};S.pl[p].fl--}S.lastBy=p;
-    closedAt(S,k).forEach(F=>{if(done(S,F))return;S.dn[cid(F)]=1;award(S,F,false,p)});h.ph='done';h.tile=null;ok(a.s!=null?segs(S.tiles[k])[a.s].k:'none');roundOver(S);return true}
+    closedAt(S,k).forEach(F=>{if(done(S,F))return;S.dn[cid(F)]=1;award(S,F,false,p)});const more=afterTurn(S,p,k)&&!h.x;h.ph='done';h.tile=null;ok(a.s!=null?segs(S.tiles[k])[a.s].k:'none');
+    // Expresszug: sofort noch eine Karte, dafür endet das Spiel entsprechend früher
+    if(more){const t=takeFit(S);if(t){h.tile=t;h.ph='draw';h.x=1;S.rds=S.rd+Math.floor(S.deck.length/S.pl.length);S.we.push({t:'zug',p})}}roundOver(S);return true}
   return false}
+
+// Neonstadt: Karte unter den Stapel legen und die nächste passende nehmen
+function swapChip(S,p,o){if(S.rule!=='chips'||!(S.pl[p].ch>0))return null;const t=takeFit(S);if(!t)return null;S.pl[p].ch--;S.deck.unshift(o);S.ev=S.log.length;S.we.push({t:'tausch',p});return t}
 
 // Eine Aktion ausführen. true = gültiger Zug
 function act(S,p,a){
   if(a&&S.sim)return actSim(S,p,a);
-  if(!a||p!==S.cur||S.ph==='end')return false;
+  if(!a||p!==S.cur||S.ph==='end')return false;if(S.rule)S.we=[];
   if(a.t==='draw'&&S.ph==='draw'){let no=0;S.n++;S.ev=S.log.length;
     while(S.deck.length){const t=S.deck.pop();if(Object.keys(legal(S,t)).length){S.tile=t;S.ph='place';S.msg=no?'skip':'drew';return true}no++}
     finish(S);return true}
+  if(a.t==='chip'&&S.ph==='place'){const t=swapChip(S,p,S.tile);if(!t)return false;S.tile=t;S.msg='chip';S.n++;return true}
   if(a.t==='place'&&S.ph==='place'){
-    const r=a.r|0,k=String(a.k);if(r<0||r>3||!/^-?\d+,-?\d+$/.test(k)||S.tiles[k]||!fits(S,k,{d:S.tile.d,r}))return false;
+    const r=a.r|0,k=String(a.k);if(r<0||r>3||!/^-?\d+,-?\d+$/.test(k)||!okPlace(S,k,{d:S.tile.d,r}))return false;
     S.tiles[k]={d:S.tile.d,t:S.tile.t,r,f:null};S.last=k;S.ph='flag';S.ev=S.log.length;S.msg='placed';S.n++;return true}
   if(a.t==='undo'&&S.ph==='flag'){delete S.tiles[S.last];S.last=null;S.ph='place';S.msg='drew';S.n++;return true}
   if(a.t==='flag'&&S.ph==='flag'){
     if(a.s!=null&&!flagOpts(S,p).includes(a.s))return false;
     S.ev=S.log.length;S.msg='none';
     if(a.s!=null){S.tiles[S.last].f={s:a.s,p};S.pl[p].fl--;S.msg=segs(S.tiles[S.last])[a.s].k}
-    S.lastBy=p;closedAt(S,S.last).forEach(F=>award(S,F));
+    S.lastBy=p;closedAt(S,S.last).forEach(F=>award(S,F));const more=afterTurn(S,p,S.last)&&!S.xt;
     S.n++;S.tile=null;
     if(!S.deck.length){const ev=S.ev;finish(S);S.ev=ev;return true}
-    S.cur=(S.cur+1)%S.pl.length;S.tn++;S.ph='draw';return true}
+    S.tn++;S.ph='draw';if(more){S.xt=1;S.we.push({t:'zug',p});return true}
+    if(S.xt)S.xt=0;S.cur=(S.cur+1)%S.pl.length;if(S.cur===S.first)roundTick(S);return true}
   return false}
 
 /* ---- Auskunft für die Oberfläche ---- */
 // Was passiert, wenn die Karte auf k mit Drehung r liegt? Liste der Gebiete, die dadurch fertig werden
 function foresee(S,k,r,tile=S.tile){const Q={...S,tiles:{...S.tiles,[k]:{d:tile.d,t:tile.t,r,f:null}}};
-  return closedAt(Q,k).filter(F=>!done(S,F)).map(F=>({k:F.k,F,...calc(Q,F),w:owners(F),c:count(F)}))}
+  return closedAt(Q,k).filter(F=>!done(S,F)).map(F=>{const q=calc(Q,F);return{k:F.k,F,lines:q.lines,v:q.v*mult(S),w:owners(F),c:count(F)}})}
 // Was bringt eine Figur auf Gebiet s der gerade gelegten Karte?
-function figWorth(S,s,k=S.last){const F=feat(S,k,s);return{k:F.k,open:F.open,now:calc(S,F,true).v,v:F.open?0:calc(S,F).v}}
+function figWorth(S,s,k=S.last){const F=feat(S,k,s);return{k:F.k,open:F.open,now:calc(S,F,true).v,v:F.open?0:calc(S,F).v*mult(S)}}
 // Alles Wissenswerte über ein Gebiet
 function inspect(S,k,s){const F=feat(S,k,s),now=calc(S,F,true),c=count(F);
   let goal=null;if(F.k==='I')goal=(F.tiles.size+F.tr)*2;if(F.k==='R')goal=F.tiles.size;if(F.k==='L')goal=LIGHT;if(F.k==='W')goal=F.tiles.size+shores(S,F)[0]*3;
   return{F,k:F.k,open:F.open,gaps:F.gaps,n:F.tiles.size,tr:F.tr,sh:F.k==='W'?shores(S,F):null,c,w:owners(F),now,goal}}
 // Punkte einer Person nach Herkunft
-function byKind(S,p,upto=1e9){const o={I:0,R:0,L:0,W:0,E:0};for(const e of S.log)if(e.id<upto&&e.w.includes(p))o[e.e?'E':e.k]+=e.v;return o}
+function byKind(S,p,upto=1e9){const o={I:0,R:0,L:0,W:0,X:0,E:0};for(const e of S.log)if(e.id<upto&&e.w.includes(p))o['SC'.includes(e.k)?'X':e.e?'E':e.k]+=e.v;return o}
 
 /* ---- Computergegner ---- */
 // skip = Plätze, über denen gerade ein Mensch seine Karte hält: die lässt der Computer möglichst frei
@@ -418,17 +481,19 @@ function botMove(S,p,skip){
   let best=null,bv=-1e9;const tile=S.sim?S.h[p].tile:S.tile,L=legal(S,tile);if(skip&&Object.keys(L).some(k=>!skip.has(k)))for(const k of skip)delete L[k];const keep=S.last,late=S.deck.length/Math.max(71,S.len*.8);
   const val=(F,mine)=>{const fl=mine?[...F.flags,{p}]:F.flags;if(!fl.length)return 0;const o=owners({flags:fl}),me=o.includes(p);let v;
     if(F.k==='W'&&F.open){const[a,b]=shores(S,F);v=a*3+b*1.1-(mine?late*5:0)}
-    else v=F.open?calc(S,F,true).v+(F.k==='L'?2:F.k==='I'?F.tiles.size*.5:0)-F.open*.6:calc(S,F).v+1;
+    else v=F.open?calc(S,F,true).v+(F.k==='L'?2:F.k==='I'?F.tiles.size*.5:0)-F.open*.6:calc(S,F).v*mult(S)+1+(me&&S.rule==='express'?4:0);
     return me?(o.length>1?v*.6:v):-v*.7};
+  // Schätze locken
+  const tz=k=>S.tz&&S.tz.find(z=>z.k===k)?.v||0;
   for(const k in L)for(const r of L[k]){S.tiles[k]={d:tile.d,t:tile.t,r,f:null};S.last=k;
-    const F=segs(S.tiles[k]).map((_,i)=>feat(S,k,i)),sum=F.reduce((a,f)=>a+val(f),0)+Math.random()*.4;
+    const F=segs(S.tiles[k]).map((_,i)=>feat(S,k,i)),sum=F.reduce((a,f)=>a+val(f),0)+tz(k)+Math.random()*.4;
     const o=S.pl[p].fl<1?[]:F.map((_,i)=>i).filter(i=>!F[i].flags.length);
-    for(const s of[null,...o]){let v=sum;if(s!=null){v+=val(F[s],true);if(F[s].open)v-=S.pl[p].fl<3?4:1.2}if(v>bv){bv=v;best={k,r,s}}}
+    for(const s of[null,...o]){let v=sum;if(s!=null){v+=val(F[s],true);if(F[s].open)v-=S.pl[p].fl<3?4:1.2}if(v>bv){bv=v;best={k,r,s,v}}}
     delete S.tiles[k]}
   S.last=keep;return best}
 // Kurzer Fingerabdruck des Spielstands, zum Abgleich zwischen Geräten
 function stamp(S){let h=2166136261;const f=s=>{for(let i=0;i<s.length;i++)h=Math.imul(h^s.charCodeAt(i),16777619)};
-  f(S.n+'|'+S.ph+'|'+S.cur+'|'+S.deck.length);if(S.sim)f(S.rd+S.h.map(h=>h.ph+(h.tile?h.tile.d:'')+h.last).join());for(const k in S.tiles){const t=S.tiles[k];f(k+t.d+t.r+(t.f?t.f.p+'/'+t.f.s:''))}for(const p of S.pl)f(p.score+','+p.fl);return h>>>0}
+  f(S.n+'|'+S.ph+'|'+S.cur+'|'+S.deck.length);if(S.sim)f(S.rd+S.h.map(h=>h.ph+(h.tile?h.tile.d:'')+h.last).join());for(const k in S.tiles){const t=S.tiles[k];f(k+t.d+t.r+(t.f?t.f.p+'/'+t.f.s:''))}for(const p of S.pl)f(p.score+','+p.fl);if(S.rule)f(JSON.stringify([S.rule,S.rn,S.sd,S.tz,S.st,S.xt,S.pl.map(p=>p.ch)]));return h>>>0}
 
 /* =====================================================================
    KARTENFORM — Küsten, Brücken, Plätze für Figuren (ungedreht, 0..100)
@@ -860,6 +925,7 @@ function makeTile(w,t,cx,opt={}){
   const lq=(x,y)=>{const a=clamp(x/st,0,n-1e-5),b=clamp(y/st,0,n-1e-5),i=a|0,j=b|0,u=a-i,v=b-j;return(L[id(i,j)]*(1-u)+L[id(i+1,j)]*u)*(1-v)+(L[id(i,j+1)]*(1-u)+L[id(i+1,j+1)]*u)*v};
 
   /* --- Ausstattung: jede Welt stellt ihre Karte selbst zusammen --- */
+  const late=t.t===2;if(late)t={...t,t:0};
   const seed=(t.d*131+t.t*17+(h2(pos[0]/100+3,pos[1]/100+11)*9973|0))|0,r=rng(seed+5),inst={},occ=[],lights=[],roads=[],used=[],walks=[],fx=[];
   for(const a of g.at)used.push([a[0],a[1],8.5]);
   const P={t,d,g,w,r,cx,world,hq,l:lq,land:g.land,used,lights,roads,walks,fx,area:d.i.reduce((a,b)=>a+b.length,0),
@@ -875,7 +941,7 @@ function makeTile(w,t,cx,opt={}){
     // Gleichmäßig streuen, z. B. Wälder: dichte(x,y,X,Z) entscheidet mit
     scatter(step,min,k,dens,fn){const m=Math.max(1,Math.round(100/step)),s=100/m;for(let i=0;i<m;i++)for(let j=0;j<m;j++){const x=(i+.15+r()*.7)*s,y=(j+.15+r()*.7)*s,q=r(),a=r();if(lq(x,y)<min)continue;const[X,Z]=world(x,y),dd=dens(x,y,X,Z);if(q>dd*DENS)continue;if(!P.free(x,y,k))continue;fn(x,y,a,X,Z,dd)}},
     road(pts,wd=1.6){roads.push([pts,wd]);for(let i=0;i<pts.length;i++)used.push([pts[i][0],pts[i][1],wd+.6])}};
-  bridges(P);w.dress(P);boats(P);
+  bridges(P);w.dress(P);if(late){const c=P.find(3.2,6,200)||P.find(2.2,3,200);if(c){P.put('chest',c[0],c[1],{ry:r()*6.3,s:1.35});P.occ(c[0],c[1],3,.5);P.light(c[0],c[1],'#ffc46a',11,.8)}}boats(P);
 
   /* --- Bodennetz mit eingebackenem Schatten und Lampenlicht --- */
   const ao=new Float32Array(V*V).fill(1),pth=new Float32Array(V*V),frs=new Float32Array(V*V),glow=new Float32Array(V*V*3),edgeF=(x,y)=>sm(Math.min(x,y,100-x,100-y)/7);
@@ -1664,7 +1730,7 @@ var devFigs=()=>{figG=new T.Group();scene.add(figG);syncFigs()};
 /* =====================================================================
    LEBEN — Wetter, Tiere, Verkehr, Rauch, Lichtkegel und die Bildschleife
    ===================================================================== */
-let lifeG=null;
+let lifeG=null,ruleTick=()=>{};          // ruleTick kommt aus rule.js
 {
 /* ---- Fahrzeuge und Reisende auf den Brücken ---- */
 const horse=(k,c,z=0)=>{k.add('ico1',{y:1.55,z,sx:.42,sy:.5,sz:1,c});k.tube([[0,1.7,z+.75],[0,2.5,z+1.3]],[.3,.2],5,{c});k.add('ico0',{y:2.6,z:z+1.55,sx:.18,sy:.22,sz:.42,c});for(const a of[-1,1])for(const b of[-1,1])k.add('tub4',{x:a*.24,z:z+b*.62,y:0,sx:.1,sy:1.3,sz:.1,c})};
@@ -1747,12 +1813,14 @@ lifeTiles=function(){
 let bmG,bmM;const beamGeo=()=>bmG||(bmG=(()=>{const g=new T.BufferGeometry(),p=[],a=[],n=10,len=120;for(let i=0;i<n;i++){const u=i/n*TAU,v=(i+1)/n*TAU,q=(w,z,r)=>[Math.sin(w)*r,Math.cos(w)*r*.8,z];p.push(...q(u,0,.5),...q(v,0,.5),...q(u,len,11),...q(v,0,.5),...q(v,len,11),...q(u,len,11));a.push(1,1,0,1,0,0)}g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('a',new T.Float32BufferAttribute(a,1));return g})());
 const beamMat=()=>bmM||(bmM=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{c:{value:new T.Vector3(1,.8,.5)}},vertexShader:'attribute float a;varying float v;void main(){v=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;varying float v;void main(){gl_FragColor=vec4(c,v*v*.055);}'}));
 
+// Ein Flugtier aus Rumpf, Flügeln und Flügelspitzen
+const flyer=n=>{const g=new T.Group(),w=[],t=[];g.add(new T.Mesh(fg(n,'body'),matProp));if(FLY[n].wing)for(const s of[1,-1]){const h=new T.Group();h.scale.x=s;h.add(new T.Mesh(fg(n,'wing'),matProp));g.add(h);w.push(h);if(FLY[n].tip){const u=new T.Group();u.position.set(...FLY[n].tipAt);u.add(new T.Mesh(fg(n,'tip'),matProp));h.add(u);t.push(u)}}return{g,w,t}};
+const flyShadow=z=>{const s=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),shMat());s.renderOrder=3;s.scale.setScalar(z);return s};
 /* ---- Flugrouten: weite Bögen über dem Spielfeld ---- */
 function setFlyers(){for(const f of flyers){lifeG.remove(f.g);lifeG.remove(f.s)}flyers=[];if(tier==='low'&&COARSE)return;let i=0;for(const[n,c]of FL_[Wd.id]||[])for(let j=0;j<c;j++,i++){
-    const g=new T.Group(),b=new T.Mesh(fg(n,'body'),matProp);b.castShadow=false;g.add(b);const f={n,g,i,w:[],t:[],ph:h2(i,7)*50,big:n==='dragon',dr:n==='drone'};
-    if(FLY[n].wing)for(const s of[1,-1]){const h=new T.Group(),m=new T.Mesh(fg(n,'wing'),matProp);h.scale.x=s;h.add(m);g.add(h);f.w.push(h);if(FLY[n].tip){const u=new T.Group();u.position.set(...FLY[n].tipAt);u.add(new T.Mesh(fg(n,'tip'),matProp));h.add(u);f.t.push(u)}}
+    const m=flyer(n),g=m.g,f={n,g,i,w:m.w,t:m.t,ph:h2(i,7)*50,big:n==='dragon',dr:n==='drone'};
     g.scale.setScalar(f.big?1.55:n==='drone'?.8:n==='crane'?1.4:n==='gull'?1.45:1.75);lifeG.add(g);
-    f.s=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),shMat());f.s.renderOrder=3;f.s.scale.setScalar(f.big?34:9);lifeG.add(f.s);flyers.push(f)}}
+    f.s=flyShadow(f.big?34:9);lifeG.add(f.s);flyers.push(f)}}
 let shM;const shMat=()=>shM||(shM=new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'varying vec2 v;void main(){float d=length(v*vec2(1.,1.4));gl_FragColor=vec4(0.,0.,0.,.26*smoothstep(1.,.1,d));}'}));
 const flyAt=(f,t)=>{const cx=(tabR[0]+tabR[1])/2,cz=(tabR[2]+tabR[3])/2,rx=Math.max(170,(tabR[1]-tabR[0])*.36),rz=Math.max(150,(tabR[3]-tabR[2])*.34),i=f.i,q=1-.13*(i%4),sp=(f.big?17:f.dr?34:f.n==='crane'?15:21)/Math.max(rx,rz),a=t*sp*(i%2?-1:1)+f.ph+i*1.7;return[cx+Math.cos(a)*rx*q+Math.sin(a*2.3+i)*36,(f.big?78:f.dr?52:46)+i%3*11+Math.sin(a*1.7+i*2)*9,cz+Math.sin(a*1.13+i)*rz*q+Math.cos(a*1.9)*30]};
 
@@ -1766,7 +1834,7 @@ function alive(dt){const t=U.uT.value,id=Wd.id;
   for(const f of flyers){const p=flyAt(f,t),q=flyAt(f,t+.25),r=flyAt(f,t+.8),ya=Math.atan2(q[0]-p[0],q[2]-p[2]);let turn=Math.atan2(r[0]-q[0],r[2]-q[2])-ya;turn=Math.atan2(Math.sin(turn),Math.cos(turn));f.g.position.set(...p);f.g.rotation.set(-(q[1]-p[1])*.02,ya,-turn*(f.dr?.5:1.1),'YXZ');f.s.position.set(p[0]-U.uSunD.value.x*p[1]*.7,7.4,p[2]-U.uSunD.value.z*p[1]*.7);f.s.visible=id!=='neon';
     if(f.w.length){const gl=.5+.5*Math.sin(t*.35+f.i*2),fr=f.big?2.1:f.n==='crane'?3.4:f.n==='gull'?4.2:8.5,am=(f.big?.5:.62)*(f.n==='gull'||f.big?.35+.65*gl:1),w=Math.sin(t*fr+f.i)*am+(f.big?.12:.1);f.w[0].rotation.z=w;f.w[1].rotation.z=-w;if(f.t.length){const w2=Math.sin(t*fr+f.i-1)*am*.9;f.t[0].rotation.z=w2;f.t[1].rotation.z=w2}}}
   beams.forEach((b,i)=>{b.rotation.y=t*.32+i});
-  for(const id in figs){const f=figs[id];if(f.kd==='W'&&!f.busy){f.m.position.y=f.y+Math.sin(t*1.1+f.x)*.35;f.m.rotation.z=Math.sin(t*.9+f.z)*.035}}}
+  for(const id in figs){const f=figs[id];if(f.kd==='W'&&!f.busy){f.m.position.y=f.y+Math.sin(t*1.1+f.x)*.35;f.m.rotation.z=Math.sin(t*.9+f.z)*.035}}ruleTick(dt,t)}
 var life=alive,lifeWorld=()=>{setAir();setFlyers();beamMat().uniforms.c.value.copy(C3({neon:'#7fe0ff',dragon:'#ff9a4a'}[Wd.id]||'#ffdca0',Wd.id==='neon'?1.6:1))},initLife=()=>{lifeG=new T.Group();scene.add(lifeG);initAir();lifeWorld();lifeTiles()};
 var devLife=()=>alive(.016);
 }
@@ -1842,7 +1910,7 @@ function drawPreview(){if(!pvT||!pvRect||pvAl<.02||pvRect.w<20)return;const r=pv
 let camFree=0,orbit=null; // camFree: Zeitpunkt der letzten Handbewegung; orbit: Titelbild
 // So weit weg, dass auch ein großes Brett auf einem schmalen Bildschirm ganz ins Bild passt
 const maxD=()=>Math.max(3000,Math.max((tabR[1]-tabR[0])/cam.aspect,tabR[3]-tabR[2])/(2*Math.tan(cam.fov*Math.PI/360))*1.5);
-const clampCam=()=>{goal.d=clamp(goal.d,150,maxD());goal.p=clamp(goal.p,.12,1.33);goal.x=clamp(goal.x,tabR[0]+120,tabR[1]-120);goal.z=clamp(goal.z,tabR[2]+120,tabR[3]-120)};
+const clampCam=()=>{goal.d=clamp(goal.d,150,maxD());goal.p=clamp(goal.p,.12,1.33);const m=120-goal.d*.05;goal.x=clamp(goal.x,tabR[0]+m,tabR[1]-m);goal.z=clamp(goal.z,tabR[2]+m,tabR[3]-m)};
 function boardBox(extra=[]){const P=[...Object.keys(Z.tiles),...extra].map(xy);return[Math.min(...P.map(p=>p[0]))*100-60,Math.max(...P.map(p=>p[0]))*100+60,Math.min(...P.map(p=>p[1]))*100-60,Math.max(...P.map(p=>p[1]))*100+60]}
 // Abstand so wählen, dass ein Rechteck in den freien Bildbereich passt
 let PAD={l:0,r:0,t:0,b:0};
@@ -2080,12 +2148,34 @@ const AUD=(()=>{
 cfgHooks.push(k=>{if(['master','music','sfx','amb'].includes(k))AUD.levels()});
 
 /* =====================================================================
-   ONLINE — Räume mit Einladungscode, ohne eigenen Server und ohne Konto.
-   Die Nachrichten laufen verschlüsselt über mehrere kostenlose, öffentliche
-   MQTT-Vermittler gleichzeitig. Fällt einer aus, tragen die anderen weiter.
-   Ein Gerät leitet den Raum. Verschwindet es, übernimmt das nächste.
+   ONLINE — Räume mit Einladungscode, ohne Konto.
+   Die Nachrichten laufen verschlüsselt über den eigenen Spielserver und
+   zugleich über zwei öffentliche MQTT-Vermittler. Fällt einer aus, tragen
+   die anderen weiter. Ein Gerät leitet den Raum. Verschwindet es, übernimmt
+   das nächste. Ist niemand mehr da, liegt der Stand auf dem eigenen Server
+   bereit, und wer als Nächstes kommt, macht genau dort weiter.
    ===================================================================== */
-const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt','wss://test.mosquitto.org:8081/mqtt','wss://mqtt.eclipseprojects.io:443/mqtt'];
+const SERVER='wss://atollo.atollo-spiel.workers.dev';
+const BROKERS=['wss://broker.emqx.io:8084/mqtt','wss://broker.hivemq.com:8884/mqtt'];
+// Nur beim Testen auf dem eigenen Rechner lassen sich andere Server angeben
+const LOCAL=/^(localhost|127\.0\.0\.1)$/.test(location.hostname),ARG=k=>LOCAL?new URLSearchParams(location.search).get(k):null,MYSRV=ARG('srv')??(ARG('mq')!=null?'':SERVER);
+/* ---- Leitung zum eigenen Server. Er sagt auch, wer kommt und geht ---- */
+class Srv{
+  constructor(url,id,hook){this.url=url;this.id=id;this.hook=hook;this.ok=this.dead=this.was=false;this.wait=500;this.rx=0;this.open()}
+  open(){if(this.dead)return;let w;try{w=this.ws=new WebSocket(this.url)}catch{return this.retry()}w.binaryType='arraybuffer';
+    const lim=setTimeout(()=>{if(!this.ok)try{w.close()}catch{}},9000);
+    w.onopen=()=>this.word({t:'hallo',id:this.id});
+    w.onmessage=e=>{if(this.ws!==w)return;this.rx=performance.now();if(typeof e.data!=='string'){const u=new Uint8Array(e.data);return this.hook(u[0]===1?'stand':'msg',this,u.slice(1))}
+      if(e.data==='q')return;let j;try{j=JSON.parse(e.data)}catch{return}
+      if(j.t==='da'){if(!this.ok){this.ok=this.was=true;this.wait=500;this.hook('up',this)}this.hook('da',this,j.ids)}else this.hook('word',this,j)};
+    // 4001: Dasselbe Gerät hat sich woanders neu verbunden. Dann nicht sofort zurückdrängeln
+    w.onclose=e=>{clearTimeout(lim);if(this.ws!==w)return;const was=this.ok;this.ok=false;if(was)this.hook('down',this);if(e.code===4001)this.wait=20000;this.retry()};w.onerror=()=>{}}
+  retry(){if(this.dead)return;clearTimeout(this.rt);this.rt=setTimeout(()=>this.open(),this.wait+Math.random()*400);this.wait=Math.min(this.was?12000:60000,this.wait*(this.was?1.7:2.4))}
+  again(){if(this.dead)return;const w=this.ws,was=this.ok;if(w){w.onopen=w.onmessage=w.onclose=w.onerror=null;try{w.close()}catch{}}clearTimeout(this.rt);this.ws=null;this.ok=false;this.wait=500;if(was)this.hook('down',this);this.open()}
+  poke(){try{this.ws.send('p')}catch{}}
+  word(o){try{if(this.ws&&this.ws.readyState===1){this.ws.send(JSON.stringify(o));return true}}catch{}return false}
+  send(u8,art=0){if(!this.ok||this.ws.readyState!==1)return false;const b=new Uint8Array(1+u8.length);b[0]=art;b.set(u8,1);try{this.ws.send(b);return true}catch{return false}}
+  kill(){this.dead=true;clearTimeout(this.rt);try{this.ws.close(1000)}catch{}}}
 /* ---- Kleiner MQTT-3.1.1-Client (nur, was hier gebraucht wird) ---- */
 class Mqtt{
   constructor(url,topic,hook){this.url=url;this.topic=topic;this.hook=hook;this.ok=false;this.dead=false;this.wait=700;this.buf=new Uint8Array(0);this.rx=0;this.open()}
@@ -2108,29 +2198,35 @@ class Mqtt{
   send(u8){if(!this.ok||this.ws.readyState!==1)return false;const t=this.str(this.topic),b=new Uint8Array(t.length+u8.length);b.set(t);b.set(u8,t.length);try{this.ws.send(this.pack(0x30,b));return true}catch{return false}}
   kill(){this.dead=true;clearTimeout(this.rt);clearInterval(this.ping);try{this.ws.send(new Uint8Array([0xE0,0]));this.ws.close()}catch{}}}
 
-const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ',NVER=8;          // ohne I und O, damit man den Code vorlesen kann
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ',NVER=9;          // ohne I und O, damit man den Code vorlesen kann
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>ABC[b%24]).join('');
 const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
-const NET={on:false,up:0,id:null,code:'',host:false,room:null,peers:{},hook:()=>{},_n:0,_seen:new Set(),_seq:0,_log:[],
+const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(36)).join('').slice(0,10),HEX=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
+const digest=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s))),ortOf=async code=>HEX((await digest('atollo7-ort|'+code)).slice(0,11));
+const NET={on:false,up:0,id:null,code:'',ort:'',host:false,room:null,peers:{},ids:[],hook:()=>{},_n:0,_seen:new Set(),_seq:0,_log:[],_own:new Set(),
   // Online geht nur auf einer eigenen Seite, nicht in einer eingebetteten Vorschau
   able(){return typeof WebSocket!=='undefined'&&!!(self.crypto&&crypto.subtle)&&self===top&&!self.claude},
-  async open(code,asHost){
-    this.close(true);this.code=code;this.on=true;this.host=asHost;this.peers={};this._seen=new Set();this._seq=0;this._log=[];this.room=null;this.lastHost=performance.now();this.gone=false;
-    this._ses=Math.random().toString(36).slice(2,8);this.id=await this.claim(code);if(this.code!==code)return;const te=new TextEncoder(),dg=async s=>new Uint8Array(await crypto.subtle.digest('SHA-256',te.encode(s)));
-    const tp=await dg('atollo7-ort|'+code),ky=await dg('atollo7-schluessel|'+code);this.key=await crypto.subtle.importKey('raw',ky,'AES-GCM',false,['encrypt','decrypt']);if(this.code!==code)return;
-    const topic='atl7/'+Array.from(tp.slice(0,11),b=>b.toString(16).padStart(2,'0')).join('');const q=new URLSearchParams(location.search).get('mq');
-    this.links=(q?q.split(','):BROKERS).map(u=>new Mqtt(u,topic,(e,l,d)=>{if(!this.on||!this.links.includes(l))return;if(e==='msg')return void this.recv(d);const n=this.links.filter(x=>x.ok).length;const first=e==='up'&&!this.up;this.up=n;if(first)this.greet();this.hook('link',n)}));
-    this.beat=setInterval(()=>this.pulse(),2500)},
-  // Wer bin ich? Bleibt je Tab gleich und findet nach dem Schließen zum alten Platz zurück
-  pid(code){let p=null;try{p=sessionStorage.getItem('atollo-pid')}catch{}const old=store.get('raum-'+code);if(!p&&old&&Date.now()-old.t<864e5)p=old.id;if(!p)p=Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(36)).join('').slice(0,10);try{sessionStorage.setItem('atollo-pid',p)}catch{}store.set('raum-'+code,{id:p,t:Date.now()});return p},
+  // spare = Stand, der auf diesem Gerät liegt, falls der Server keinen hat
+  async open(code,asHost,spare){
+    this.close(true);Object.assign(this,{code,on:true,host:asHost,peers:{},ids:[],_seen:new Set(),_seq:0,_log:[],room:null,lastHost:performance.now(),stand:null,spare:spare||null,srv:null,_wk:'',_mute:false,_rd:0,ghost:false});clearTimeout(this._rs);
+    this._ses=Math.random().toString(36).slice(2,8);this.id=await this.claim(code);if(this.code!==code)return;
+    const ort=await ortOf(code),ky=await digest('atollo7-schluessel|'+code);this.key=await crypto.subtle.importKey('raw',ky,'AES-GCM',false,['encrypt','decrypt']);if(this.code!==code)return;this.ort=ort;
+    const mq=ARG('mq'),ev=(e,l,d)=>{if(!this.on||!this.links.includes(l))return;if(e==='msg')return void this.recv(d);if(e==='da')return this.onDa(d);if(e==='stand')return void this.onStand(d);if(e==='word')return this.hook('word',d);
+      const n=this.links.filter(x=>x.ok).length;this.up=n;if(e==='up'){if(l===this.srv)this._wk='';if(n===1||!this.room||this.host)this.greet();if(l===this.srv&&this.host)this.store()}this.plan();this.hook('link',n)};
+    this.links=(mq!=null?mq.split(',').filter(Boolean):BROKERS).map(u=>new Mqtt(u,'atl7/'+ort,ev));if(MYSRV)this.links.unshift(this.srv=new Srv(MYSRV+'/raum/'+ort,this.id,ev));
+    clearInterval(this.beat);this.beat=setInterval(()=>this.pulse(),2500)},
+  // Wer bin ich? Bleibt je Tab und Raum gleich und findet auch nach Tagen zum alten Platz zurück
+  pid(code){const k='atollo-pid-'+code,old=store.get('raum-'+code);let p=null;try{p=sessionStorage.getItem(k)}catch{}if(!p&&old&&Date.now()-old.t<30*864e5)p=old.id;if(!p)p=newId();try{sessionStorage.setItem(k,p)}catch{}store.set('raum-'+code,{id:p,t:Date.now()});return p},
   // Zwei Tabs im selben Browser sind zwei Personen: eine Kennung gehört immer nur einem offenen Tab
-  async claim(code){let p=this.pid(code);if(p===this._own||!navigator.locks)return p;const take=id=>new Promise(r=>navigator.locks.request('atollo-'+id,{ifAvailable:true},l=>{r(!!l);return l?new Promise(()=>{}):undefined}).catch(()=>r(true)));
-    if(!await take(p)){p=Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(36)).join('').slice(0,10);await take(p);try{sessionStorage.setItem('atollo-pid',p)}catch{}}this._own=p;return p},
-  close(quiet){if(!this.on)return;if(!quiet||this.up)this.send({k:'bye'});this.on=false;clearInterval(this.beat);const L=this.links||[];setTimeout(()=>L.forEach(l=>l.kill()),250);this.links=[];this.up=0;this.room=null},
+  async claim(code){let p=this.pid(code);if(this._own.has(p)||!navigator.locks)return p;const take=id=>new Promise(r=>navigator.locks.request('atollo-'+id,{ifAvailable:true},l=>{r(!!l);return l?new Promise(()=>{}):undefined}).catch(()=>r(true)));
+    if(!await take(p)){p=newId();await take(p);try{sessionStorage.setItem('atollo-pid-'+code,p)}catch{}}this._own.add(p);return p},
+  close(quiet){if(!this.on)return;if(this._kt)this.keepNow();if(!quiet||this.up)this.send({k:'bye'});this.on=false;clearInterval(this.beat);clearTimeout(this._rs);const L=this.links||[];setTimeout(()=>L.forEach(l=>l.kill()),250);this.links=[];this.up=0;this.room=null},
   async send(o,to){if(!this.on||!this.key)return;const m={...o,f:this.id,i:this._ses+(++this._n),v:NVER};if(to)m.to=to;const key=this.key,L=this.links;
     // Verschlüsseln dauert, die Reihenfolge muss trotzdem stimmen
-    this._tail=(this._tail||Promise.resolve()).then(async()=>{const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(m)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);L.forEach(l=>l.send(u))}).catch(()=>{});return this._tail},
-  recv(u){const key=this.key;this._in=(this._in||Promise.resolve()).then(async()=>{let m;try{m=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))))}catch{return}
+    this._tail=(this._tail||Promise.resolve()).then(async()=>{const u=await this.lock(m,key);L.forEach(l=>l.send(u))}).catch(()=>{});return this._tail},
+  async lock(m,key){const iv=crypto.getRandomValues(new Uint8Array(12)),c=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},key,new TextEncoder().encode(JSON.stringify(m)))),u=new Uint8Array(12+c.length);u.set(iv);u.set(c,12);return u},
+  async unlock(u,key){return JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:u.slice(0,12)},key,u.slice(12))))},
+  recv(u){const key=this.key;this._in=(this._in||Promise.resolve()).then(async()=>{let m;try{m=await this.unlock(u,key)}catch{return}
       if(!m||m.f===this.id||!this.on||key!==this.key)return;const id=m.f+'|'+m.i;if(this._seen.has(id))return;this._seen.add(id);if(this._seen.size>6000)this._seen=new Set([...this._seen].slice(-2500));
       if(m.to&&m.to!==this.id)return void this.alive(m.f);if(m.v!==NVER){this.hook('version',m);return}this.alive(m.f);try{this.take(m)}catch(e){console.warn(e)}
       // Im Hintergrund bremst der Browser die eigene Uhr. Dann geben die Nachrichten der anderen den Takt vor
@@ -2143,28 +2239,50 @@ const NET={on:false,up:0,id:null,code:'',host:false,room:null,peers:{},hook:()=>
   pulse(){if(!this.on)return;const t=performance.now();let ch=false;
     // War das Gerät im Schlaf oder im Hintergrund? Dann erst wieder zuhören, bevor jemand als weg gilt
     if(t-(this._pt||t)>6500){this.lastHost=t;for(const f in this.peers)this.peers[f].t=t;for(const l of this.links)l.rx=Math.max(l.rx,t-7000)}this._pt=t;
-    // Der Vermittler schickt auch die eigenen Nachrichten zurück. Kommt lange gar nichts, ist die Leitung tot
-    for(const l of this.links)if(l.ok&&t-l.rx>9000)l.again();for(const f in this.peers){const p=this.peers[f];if(p.on&&t-p.t>11000){p.on=false;ch=true}}if(ch)this.hook('peers');
+    // Vermittler schicken auch die eigenen Nachrichten zurück, der eigene Server antwortet auf ein Klopfen. Kommt lange gar nichts, ist die Leitung tot
+    for(const l of this.links)if(l.ok&&t-l.rx>9000)l.again();else if(l.poke)l.poke();for(const f in this.peers){const p=this.peers[f];if(p.on&&t-p.t>11000){p.on=false;ch=true}}if(ch)this.hook('peers');
     if(this.host){this.send({k:'hb',ep:this.room?.ep||1,q:this._seq,ph:this.room?.ph});return}
     if(!this.room){this.send({k:'hi',me:this.me()});return}this.send({k:'on',q:this._seq});
     // Raumleitung weg? Das nächste anwesende Gerät übernimmt
     const q=t-this.lastHost;if(q>12000&&this.up){const L=this.room.seats.map(s=>s.id).filter((x,i,a)=>x&&a.indexOf(x)===i&&x!==this.room.host),i=L.filter(x=>x===this.id||this.peers[x]?.on).indexOf(this.id);if(i>=0&&q>12000+i*3500)this.takeOver()}},
   takeOver(){this.host=true;this.room.host=this.id;this.room.ep=(this.room.ep||1)+1;this.hook('host');this.push();this.snap()},
+  /* ---- Was nur der eigene Server kann ---- */
+  // Er meldet sofort, wer kommt und geht. Wer fehlt, hat noch kurz Zeit, sich über einen anderen Weg zu melden
+  onDa(ids){const t=performance.now(),old=this.ids;this.ids=ids;let gone=false;for(const f of ids)if(f!==this.id)this.alive(f);
+    for(const f of old)if(f!==this.id&&!ids.includes(f)){gone=true;const p=this.peers[f];if(p)p.t=Math.min(p.t,t-7900);if(this.room&&f===this.room.host&&!this.host)this.lastHost=Math.min(this.lastHost,t-8900)}
+    if(gone)setTimeout(()=>this.pulse(),3200);this.plan()},
+  // Der letzte Stand im Raum, verschlüsselt aufgehoben
+  async onStand(u){const key=this.key;let m;try{m=await this.unlock(u.slice(8),key)}catch{return}if(!this.on||key!==this.key||!m||!m.r||m.S&&m.S.v!==7)return;
+    if(this.host){const r=this.room;if(r&&(m.r.ep>r.ep||m.r.ep===r.ep&&m.q>this._seq)){this.room=null;this.host=false;this.stand=m;this.restore()}return}this.stand=m;this.plan()},
+  // Niemand da, der den Raum leitet? Dann mache ich mit dem aufgehobenen Stand weiter
+  plan(){if(this.host||this.room||!this.on||!(this.stand||this.spare))return;const i=this.ids.indexOf(this.id),d=performance.now()+(this.srv&&this.srv.ok&&this.ids.length<2?1500:5200+Math.max(0,i)*1500);if(this._rd&&this._rd<=d)return;this._rd=d;clearTimeout(this._rs);this._rs=setTimeout(()=>this.restore(),d-performance.now())},
+  restore(){this._rd=0;const a=this.stand,b=this.spare,m=!a||b&&(b.r.ep>a.r.ep||b.r.ep===a.r.ep&&b.q>a.q)?b:a;if(!this.on||this.host||this.room||!m)return;
+    const r=m.r,L=r.seats,me=this.me();if(!L.some(s=>s.id===this.id)){if(r.ph==='lobby'&&L.length<6)L.push({id:this.id,name:me.name||'Gast',c:[me.c,...Array(10).keys()].find(c=>c!=null&&!L.some(s=>s.c===c))});else{this._seq=m.q;this.room=r;this.ghost=true;this.hook('room');this.hook('snap',m);return}}
+    r.ep=(r.ep||1)+1;r.host=this.id;this.room=r;this.host=true;this._seq=m.q;this._log=[];this.hook('room');if(m.S)this.hook('snap',{...m,back:1});this.push();this.snap()},
+  // Leitung: den Stand nach jeder Änderung aufheben und dem Server sagen, wer am Zug ist
+  store(){if(!this.host||!this.srv||this._mute)return;clearTimeout(this._kt);this._kt=setTimeout(()=>this.keepNow(),180)},
+  async keepNow(){clearTimeout(this._kt);this._kt=0;const r=this.room,l=this.srv;if(!this.host||!r||!l||!l.ok||this._mute)return;const S=r.ph==='game'&&this.state?this.state():null,q=this._seq,ep=r.ep||1,key=this.key;let w=null;
+    if(S){const end=S.ph==='end',L=end?[]:S.sim?S.pl.filter((_,i)=>S.h[i].ph!=='done'):[S.pl[S.cur]];w={t:'dran',n:S.sim?S.rd:S.tn,ids:L.filter(p=>!p.bot).map(p=>p.id),ende:end}}else w={t:'dran',n:0,ids:[],ende:false};
+    const u=await this.lock({r,q,S,v:NVER},key),b=new Uint8Array(8+u.length),v=new DataView(b.buffer);v.setUint32(0,ep);v.setUint32(4,q);b.set(u,8);if(this._mute||key!==this.key)return;l.send(b,1);const k=JSON.stringify(w);if(k!==this._wk){this._wk=k;l.word(w)}},
+  // Raum schließen: alles auf dem Server löschen
+  wipe(){this._mute=true;clearTimeout(this._kt);this._kt=0;if(this.srv)this.srv.word({t:'weg'})},
   isOn(id){return id===this.id||!!this.peers[id]?.on},
   // Raumleitung: Stand des Warteraums an alle
-  push(){if(this.host&&this.room){this.send({k:'room',r:this.room,q:this._seq});this.hook('room')}},
+  push(){if(this.host&&this.room){this.send({k:'room',r:this.room,q:this._seq});this.store();this.hook('room')}},
   // Voller Stand, dazu die restliche Zeit auf der Uhr
   left:()=>null,
   snap(to){if(this.host)this.send({k:'snap',r:this.room,q:this._seq,S:this.state?this.state():null,tl:this.left()},to)},
   // Eine Aktion verteilen (Raumleitung) oder erbitten (Gast)
   act(p,a,n){if(this.host)return;this.send({k:'act',p,a,n},this.room.host)},
-  spread(p,a,n,st){const m={k:'do',q:++this._seq,p,a,n,st};this._log.push(m);if(this._log.length>60)this._log.shift();this.send(m)},
+  spread(p,a,n,st){const m={k:'do',q:++this._seq,p,a,n,st};this._log.push(m);if(this._log.length>60)this._log.shift();this.send(m);this.store()},
   say(x){this.send({k:'say',x})},
   take(m){const r=this.room;
     if(m.k==='bye'){if(this.peers[m.f])this.peers[m.f].on=false;this.hook('bye',m.f);if(r&&m.f===r.host&&!this.host)this.lastHost=performance.now()-9500;return}
     if(m.k==='say'||m.k==='see'||m.k==='ping')return this.hook(m.k,m);
+    // Hier schaut nur jemand zu, niemand leitet den Raum: Wer einen Platz hat, darf sofort weitermachen
+    if(m.k==='hi'&&this.ghost&&!this.host&&!this.isOn(r.host))return void this.send({k:'leer'},m.f);if(m.k==='leer'){if(!r&&!this.host&&(this.stand||this.spare)){clearTimeout(this._rs);this.restore()}return}
     if(this.host){
-      if(m.k==='hi')return this.hook('hi',m);if(m.k==='me')return this.hook('me',m);if(m.k==='act')return this.hook('act',m);
+      if(m.k==='hi')return this.hook('hi',m);if(m.k==='me')return this.hook('me',m);if(m.k==='act')return this.hook('act',m);if(m.k==='sit')return this.hook('sit',m);
       if(m.k==='sync'){if(m.q!=null&&this._log.length&&this._log[0].q<=m.q+1&&r.ph==='game'&&!m.full)return void this._log.filter(x=>x.q>m.q).forEach(x=>this.send(x,m.f));return this.snap(m.f)}
       if(m.k==='on'){if(m.q<this._seq&&r&&r.ph==='game'){const p=this.peers[m.f];if(performance.now()-(p.fix||0)>4000){p.fix=performance.now();if(this._log.length&&this._log[0].q<=m.q+1)this._log.filter(x=>x.q>m.q).forEach(x=>this.send(x,m.f));else this.snap(m.f)}}return}
       // Zwei Leitungen? Wer weiter im Spiel ist, behält sie, sonst gilt die neuere
@@ -2212,7 +2330,7 @@ function applyTheme(w){const t=w.ui=THEME[w.id],s=document.documentElement.style
   const m=document.querySelector('meta[name=theme-color]');if(m)m.content=t.light?'#4a2a34':t.deep;if(typeof slotM!=='undefined'&&slotM){slotM.material.uniforms.c.value.copy(C3(t.light?'#fff3d8':t.acc,1.25));gapM.material.uniforms.c.value.copy(C3(t.light?'#ffffff':t.acc,1.3))}}
 
 /* ---- Zeichen: eigene Linienbilder, 24 × 24 ---- */
-const IC={gear:'<circle cx="12" cy="12" r="3.200"/><path d="M12 2.800v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M18.500 5.500l-2.100 2.100M7.600 16.400l-2.100 2.100"/>',list:'<path d="M8.500 6h12M8.500 12h12M8.500 18h12"/><path d="M3.500 6h.01M3.500 12h.01M3.500 18h.01" stroke-width="3"/>',help:'<path d="M8.300 8.600a3.800 3.800 0 1 1 5.600 3.400c-1.300.7-1.900 1.500-1.900 2.900"/><path d="M12 18.900h.01" stroke-width="3"/>',exit:'<path d="M14 4H5v16h9M10.500 12H21M17.500 8.300 21 12l-3.500 3.700"/>',
+const IC={S:'<path d="M4 11V9.500a4 4 0 0 1 4-4h8a4 4 0 0 1 4 4V11M4 11h16v8H4z"/><path d="M10.300 11v2.600h3.400V11"/>',C:'<circle cx="12" cy="12" r="8.300"/><circle cx="12" cy="12" r="3.600"/><path d="M12 3.700v2.900M12 17.400v2.900M3.700 12h2.900M17.400 12h2.900"/>',storm:'<path d="M4 6.500h15M6 10.500h11M8.500 14.500h7M10.500 18.500h3"/>',polar:'<path d="M4 19V8M8 19V5M12 19V9M16 19V4M20 19V8"/><path d="M3 21h18" opacity=".5"/>',train:'<path d="M3 16.500V8.500h8.500c5 0 8 3 9.500 6.500 0 1-.6 1.500-1.500 1.500z"/><path d="M6 12h4M13 12h4M3 20h18"/>',gear:'<circle cx="12" cy="12" r="3.200"/><path d="M12 2.800v3M12 18.200v3M2.800 12h3M18.200 12h3M5.500 5.500l2.100 2.100M16.400 16.400l2.100 2.100M18.500 5.500l-2.100 2.100M7.600 16.400l-2.100 2.100"/>',list:'<path d="M8.500 6h12M8.500 12h12M8.500 18h12"/><path d="M3.500 6h.01M3.500 12h.01M3.500 18h.01" stroke-width="3"/>',help:'<path d="M8.300 8.600a3.800 3.800 0 1 1 5.600 3.400c-1.300.7-1.900 1.500-1.900 2.900"/><path d="M12 18.900h.01" stroke-width="3"/>',exit:'<path d="M14 4H5v16h9M10.500 12H21M17.500 8.300 21 12l-3.500 3.700"/>',
   cw:'<path d="M19.500 12a7.500 7.500 0 1 1-2.300-5.400L20 9.300"/><path d="M20.200 4.300v5.200H15"/>',ccw:'<path d="M4.500 12a7.500 7.500 0 1 0 2.300-5.400L4 9.300"/><path d="M3.800 4.300v5.200H9"/>',ok:'<path d="m4.500 12.800 5 5L19.500 7"/>',x:'<path d="M6 6l12 12M18 6 6 18"/>',undo:'<path d="M8.500 5 4 9.500 8.500 14"/><path d="M4.500 9.500H15a5 5 0 0 1 0 10h-4"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
   I:'<path d="M3 17.500c2-1.700 4-1.700 6 0s4 1.700 6 0 4-1.700 6 0"/><path d="M5.500 14.200C6.500 9 9 6.500 12 6.500s5.500 2.500 6.500 7.700"/>',R:'<path d="M2.500 15.500h19M4.500 15.500V10M19.500 15.500V10M2.500 10c5 0 6 .2 9.500-3.500C15.500 10.200 16.500 10 21.500 10"/><path d="M12 6.500v9M8.200 9.300v6.200M15.800 9.300v6.200"/>',L:'<path d="M9.300 20.500 10.300 9h3.400l1 11.500zM9.500 9V6L12 3.800 14.500 6v3"/><path d="M6 6.500 3 5.200M18 6.500l3-1.300M7.500 20.500h9"/>',W:'<path d="M3.500 12c3-5 9-5.500 13-.3C18.300 14 19.700 15.300 21 16c-1.300.3-2.700 0-4.500-1-4 4-10 2.500-13-3Z"/><path d="M7.700 11.300h.01" stroke-width="2.600"/>',
   E:'<path d="M6 21V4M6 4.500h11.500l-2.500 4 2.500 4H6"/>',user:'<circle cx="12" cy="8" r="3.800"/><path d="M4.500 20.500c.8-4.300 3.700-6.300 7.500-6.300s6.700 2 7.500 6.300"/>',bot:'<rect x="4.500" y="8" width="15" height="11" rx="2.500"/><path d="M12 8V4.500M9 13h.01M15 13h.01" /><path d="M9 13h.01M15 13h.01" stroke-width="2.800"/>',eye:'<path d="M2.500 12c2.500-4.500 5.700-6.700 9.500-6.700s7 2.200 9.500 6.700c-2.500 4.500-5.700 6.700-9.500 6.700S5 16.500 2.500 12Z"/><circle cx="12" cy="12" r="2.800"/>',copy:'<rect x="8.500" y="8.500" width="12" height="12" rx="2"/><path d="M15.500 8.500v-5h-12v12h5"/>',share:'<path d="M12 15.500V3.500M7.800 7.300 12 3.200l4.200 4.100"/><path d="M5 12v8.500h14V12"/>',chat:'<path d="M4 5h16v11h-9l-4.500 4v-4H4z"/>',crown:'<path d="M3.500 8.500 8 12l4-6.500L16 12l4.500-3.500L19 18.500H5z"/>',link:'<path d="M10 14a4 4 0 0 0 5.700 0l3.500-3.500a4 4 0 0 0-5.700-5.700L12 6.300"/><path d="M14 10a4 4 0 0 0-5.700 0L4.800 13.500a4 4 0 0 0 5.700 5.700L12 17.700"/>',full:'<path d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/>',dice:'<rect x="4" y="4" width="16" height="16" rx="3"/><path d="M8.500 8.500h.01M15.500 8.500h.01M12 12h.01M8.500 15.500h.01M15.500 15.500h.01" stroke-width="2.600"/>',clock:'<circle cx="12" cy="12.500" r="8.300"/><path d="M12 7.800v4.900l3.200 2"/>',users:'<circle cx="9" cy="8.500" r="3.300"/><path d="M2.500 19.500c.7-3.700 3.200-5.400 6.500-5.400s5.800 1.700 6.500 5.400"/><path d="M15.200 5.500a3.300 3.300 0 0 1 0 6M17.600 14.600c2.200.8 3.500 2.400 3.900 4.900"/>',focus:'<circle cx="12" cy="12" r="6.500"/><path d="M12 2.500v5M12 16.500v5M2.500 12h5M16.500 12h5"/>'};
@@ -2241,7 +2359,7 @@ let toastT=0;function toast(m,ms=2600){const t=$('toast');t.innerHTML=m;t.classL
 function drawRail(){const n=S.pl.length,o=S.pl.map((_,i)=>(S.first+i)%n),r=$('rail');r.innerHTML='';o.forEach((p,i)=>{const c=colOf(p),b=el(`<button class="pl" data-p="${p}" style="--c:${c};--ci:${inkOn(c)}"><span class="or num"><b>${i+1}</b>${ic('ok')}</span><span class="nm">${nm(p)}</span><span class="pt num">0</span><span class="fg"></span></button>`);b.onclick=()=>openPlayer(p);r.append(b)});rail()}
 const plate=p=>$('rail').querySelector(`[data-p="${p}"]`);
 function rail(){Z.pl.forEach((q,p)=>{const b=plate(p);if(!b)return;const sm_=S.sim&&!GM.end,hp=sm_&&S.h[p].ph,act=sm_?p===who():p===Z.cur&&!GM.end;b.classList.toggle('act',act);b.classList.toggle('rdy',hp==='done');const pt=b.querySelector('.pt');if(!pt._run)pt.textContent=q.score;const off=GM.mode==='online'&&!bot(p)&&!NET.isOn(S.pl[p].id);
-    b.querySelector('.fg').innerHTML=Array.from({length:FL},(_,i)=>`<i class="${i<q.fl?'':'o'}"></i>`).join('')+`<span class="st">${off?'getrennt':sm_?({draw:'zieht',place:'überlegt',flag:'setzt Figur',done:'fertig'}[hp]):act?(mine(p)?(solo()?'du bist dran':'ist dran'):bot(p)?'überlegt':'ist dran'):''}</span>`;b.setAttribute('aria-label',`${S.pl[p].name}, ${pts(q.score)}, ${pn(q.fl,'Figur','Figuren')} übrig${act?', am Zug':''}`)})}
+    b.querySelector('.fg').innerHTML=Array.from({length:FL},(_,i)=>`<i class="${i<q.fl?'':'o'}"></i>`).join('')+(RV.rs&&RV.rs.ch&&q.ch!=null?`<span class="ch num">${ic('C')}${q.ch}</span>`:'')+`<span class="st">${off?'getrennt':sm_?({draw:'zieht',place:'überlegt',flag:'setzt Figur',done:'fertig'}[hp]):act?(mine(p)?(solo()?'du bist dran':'ist dran'):bot(p)?'überlegt':'ist dran'):''}</span>`;b.setAttribute('aria-label',`${S.pl[p].name}, ${pts(q.score)}, ${pn(q.fl,'Figur','Figuren')} übrig${act?', am Zug':''}`)})}
 function score(p,v,leise){const q=Z.pl[p],a=q.score,b=a+v;q.score=b;const pt=plate(p)?.querySelector('.pt');if(!pt)return;pt._run=1;pt.classList.add('up');let last=a;anim(clamp(v*55,350,900),t=>{const n=Math.round(lerp(a,b,sm(t)));if(n!==last){last=n;leise||AUD.fx('tick',n)}pt.textContent=n},()=>{pt._run=0;pt.textContent=Z.pl[p].score;pt.classList.remove('up')})}
 
 /* ---- Am Brett befestigte Elemente ---- */
@@ -2278,28 +2396,32 @@ function choose(k,r,quiet){const h=GM.hand;if(!h||!h.L[k])return;const L=h.L[k],
   const mk=(u,v,i,f,l,cl='')=>{const[X,Y]=at(u,v),e=el(`<div class="turn"><button class="${cl}" aria-label="${l}">${ic(i)}</button></div>`);e.firstElementChild.onclick=f;tb.push(attach(e,X,HOV+4,Y))};
   const u1=2*goal.d*Math.tan(cam.fov*Math.PI/360)/H*31,ou=Math.max(74,50+u1),ov=Math.max(74,50+u1/Math.max(.4,Math.cos(goal.p)));if(n){mk(-ou,8,'ccw',()=>turn_(-1),'Nach links drehen');mk(ou,8,'cw',()=>turn_(1),'Nach rechts drehen')}mk(0,ov,'ok',putDown,'Hier ablegen','y');turnBtns(n);
   acts(['Hier ablegen',putDown,'go'],['Anderer Platz',unchoose,'sub']);forecast();if(CFG.follow)bringIn(k)}
-function unchoose(){const h=GM.hand;if(!h||h.k==null)return;h.k=null;clearHold();see(null);slots();turnBtns(true);acts(['Platz wählen',()=>{},'go',null,true]);sayPlace();AUD.fx('lift')}
+function unchoose(){const h=GM.hand;if(!h||h.k==null)return;h.k=null;clearHold();see(null);slots();turnBtns(true);placeActs();sayPlace();AUD.fx('lift')}
+// Neonstadt: mit einem Chip die gezogene Karte tauschen
+function placeActs(){const n=S.rule==='chips'?S.pl[who()].ch:0;acts(['Platz wählen',()=>{},'go',null,true],n?[`Tauschen (${pn(n,'Chip','Chips')})`,swapCard,'sub','C']:null)}
+function swapCard(){if(!GM.hand||GM.run||GM.pend)return;clearHold();see(null);GM.hand=null;setSlots([]);turnBtns(false);acts();order({t:'chip'})}
 function turn_(d){const h=GM.hand;if(!h)return;if(h.k!=null){const L=h.L[h.k];if(L.length<2){AUD.fx('no');toast('Hier passt die Karte nur so.',1500);return}let r=h.r;do r=(r+d+4)%4;while(!L.includes(r));choose(h.k,r)}else{h.r=(h.r+d+4)%4;turnPreview(h.r);AUD.fx('rot');slots();const n=Object.values(h.L).filter(L=>L.includes(h.r)).length;sayPlace(n)}}
 function sayPlace(n){const h=GM.hand;const a=Object.keys(h.L).length;say(solo()?'Wohin damit?':`${nm(who())}: Wohin damit?`,n===0?'So gedreht passt sie nirgends. Dreh weiter oder tippe einen Platz an, dann dreht sie sich passend.':`Tippe einen leuchtenden Platz an. ${a===1?'Es gibt nur einen.':`Es gibt ${a} Möglichkeiten.`}`)}
 // Vorschau auf die Wertung, bevor man ablegt
-function forecast(){const h=GM.hand,me=who(),c0=cardOf(me),L=foresee(S,h.k,h.r,c0);if(!L.length){say('Passt!','Hier wird noch nichts fertig.');return}
+function forecast(){const h=GM.hand,me=who(),c0=cardOf(me),L=foresee(S,h.k,h.r,c0),tz=S.tz&&S.tz.find(z=>z.k===h.k),gold=tz?`<span class="fc">${ic('S')}Tempelschatz, ${pts(tz.v)} für ${solo()?'dich':nm(me)}</span>`:'';if(!L.length&&tz){say('Passt!','Hier liegt ein Schatz:',gold);return}if(!L.length){say('Passt!','Hier wird noch nichts fertig.');return}
   const T2={...S.tiles,[h.k]:{d:c0.d,t:c0.t,r:h.r,f:null}};L.forEach(f=>fcR.push(region(T2,f.F.ids,f.k,f.w.length?f.w.map(colOf):'#ffffff',{a:.8})));
-  say('Passt!','Damit wird fertig:',L.map(f=>f.w.length?`<span class="fc">${f.w.map(p=>`<i class="sw" style="--c:${colOf(p)}"></i>`).join('')}${NAME[f.k]}, ${pts(f.v)} für ${f.w.map(p=>p===me&&solo()?'dich':nm(p)).join(' und ')}</span>`:`<span class="fc">${NAME[f.k]}, bringt ${f.v}, wenn du eine Figur draufstellst</span>`).join(''))}
+  say('Passt!',`Damit wird fertig${mult(S)>1?', doppelt gezählt':''}:`,L.map(f=>f.w.length?`<span class="fc">${f.w.map(p=>`<i class="sw" style="--c:${colOf(p)}"></i>`).join('')}${NAME[f.k]}, ${pts(f.v)} für ${f.w.map(p=>p===me&&solo()?'dich':nm(p)).join(' und ')}</span>`:`<span class="fc">${NAME[f.k]}, bringt ${f.v}, wenn du eine Figur draufstellst</span>`).join('')+gold)}
 function putDown(){const h=GM.hand;if(!h||h.k==null||GM.run)return;const a={t:'place',k:h.k,r:h.r};GM.hand=null;tb.forEach(q=>q.off());tb=[];fcR.forEach(q=>q.kill(160));fcR=[];setSlots([]);turnBtns(false);acts();order(a)}
 
 /* ---- Aktionen auslösen ---- */
 function order(a){const p=who(),n=S.sim?S.h[p].n:S.n;GM.ph='';if(GM.mode==='online'&&!NET.host){GM.wait=performance.now();GM.pend={p,a,n};NET.act(p,a,n);return}GM.want=a;if(!commit(p,a))refused()}
 function commit(p,a){const n=S.n;if(!step(p,a))return false;if(GM.mode==='online'&&NET.host)NET.spread(p,a,n,stamp(S));keep();return true}
 // Eine gültige Aktion ausführen und vorführen (reihum: der Reihe nach, gleichzeitig: sofort)
-function step(p,a){const h=S.sim&&S.h[p],t=h?h.tile&&{...h.tile}:S.tile&&{...S.tile},k0=h?h.last:null,rd=S.rd,tn=S.tn;if(!act(S,p,a))return false;if(!S.sim&&S.tn!==tn)clock(null);if(S.sim)simShow({p,a,t,k0,rd,ev:S.log.slice(S.ev)});else enq(p,a,t);return true}
-function enq(p,a,t){GM.q.push({p,a,t:t||null,ph:S.ph,cur:S.cur,tn:S.tn,tile:S.tile&&{...S.tile},deck:S.deck.length,msg:S.msg,ev:S.log.slice(S.ev)});pump()}
+function step(p,a){const h=S.sim&&S.h[p],t=h?h.tile&&{...h.tile}:S.tile&&{...S.tile},k0=h?h.last:null,rd=S.rd,tn=S.tn;if(!act(S,p,a))return false;if(!S.sim&&S.tn!==tn)clock(null);if(S.sim)simShow({p,a,t,k0,rd,ev:S.log.slice(S.ev),we:S.we||[],rs:ruleState(S)});else enq(p,a,t);return true}
+function enq(p,a,t){GM.q.push({p,a,t:t||null,ph:S.ph,cur:S.cur,tn:S.tn,tile:S.tile&&{...S.tile},deck:S.deck.length,msg:S.msg,ev:S.log.slice(S.ev),we:S.we||[],rs:ruleState(S)});pump()}
 const keep=()=>{if(GM.mode==='local'){if(S.ph==='end')store.del('runde');else store.set('runde',{S,at:Date.now()})}else if(GM.mode==='online'&&NET.host)store.set('leitung',{code:NET.code,S,room:NET.room,q:NET._seq,at:Date.now()})};
 async function pump(){if(GM.run)return;GM.run=true;const id=GM.game;controlsOff();while(GM.q.length&&GM.game===id){const s=GM.q.shift();try{await show(s,GM.q.length>2||document.hidden)}catch(e){console.error(e)}}if(GM.game!==id)return;GM.run=false;settle()}
 function controlsOff(){GM.ph='';clearTimeout(GM.bt);GM.hand=null;GM.opts.forEach(a=>a.off());GM.opts=[];turnBtns(false);setSlots([]);acts();clearInfo()}
 
 /* ---- Vorführen ---- */
 async function show(s,fast){const{p,a}=s,me=mine(p);if(me&&LATE[a.x])toast(LATE[a.x],2600);
-  if(a.t==='draw'){for(const m in marks)unmark(m,900);Z.deck=s.deck;leftN();if(s.msg==='skip')toast('Eine Karte passte nirgends mehr und kommt aus dem Spiel.');
+  if(a.t==='chip'){AUD.fx('chip');Z.pl[p].ch=s.rs.ch[p];rail();drawRule()}
+  if(a.t==='draw'||a.t==='chip'){for(const m in marks)unmark(m,900);Z.deck=s.deck;leftN();if(s.msg==='skip')toast('Eine Karte passte nirgends mehr und kommt aus dem Spiel.');
     if(s.tile){Z.tile=s.tile;pvAl=0;pvSq=0;deckVis(true);setPreview(s.tile);turnPreview(0,true);if(!fast)await flyCard();pvAl=1;pvSq=1;deckVis(false)}
     if(s.ev.length||s.ph==='end')await finale(s.ev,fast);return}
   if(a.t==='place'){const t={d:s.t.d,t:s.t.t,r:a.r},k=a.k,[x,y]=xy(k);turnPreview(a.r);
@@ -2309,33 +2431,34 @@ async function show(s,fast){const{p,a}=s,me=mine(p);if(me&&LATE[a.x])toast(LATE[
   if(a.t==='undo'){const k=Z.last;unmark('n'+k);delete SIM.seen[p];delete Z.tiles[k];Z.last=null;Z.tile=s.tile;syncTiles();setPreview(s.tile);pvAl=1;pvSq=1;deckVis(false);AUD.fx('undo');return}
   if(a.t==='flag'){const k=Z.last;
     if(a.s!=null&&k){Z.tiles[k].f={s:a.s,p};Z.pl[p].fl--;rail();const f=addFig(k,a.s,p);if(!fast){f.busy=true;AUD.fx('lift');await new Promise(r=>anim(360,q=>{const e=q*q;f.m.position.y=f.y+70*(1-e);f.m.rotation.y=f.yaw+(1-q)*2.2;shadowDirty=true},r));f.busy=false;f.m.position.y=f.y;AUD.fx('figure',f.kd);const m=f.m;anim(220,q=>{const w=Math.sin(q*Math.PI);m.scale.set(FSC*(1+w*.12),FSC*(1-w*.16),FSC*(1+w*.12));shadowDirty=true});syncPins();await zz(me?240:340)}else syncPins()}
-    const now=s.ev.filter(e=>!e.e),end=s.ev.filter(e=>e.e);for(const e of now)await award_(e,fast);
+    const now=s.ev.filter(e=>!e.e&&'IRLW'.includes(e.k)),end=s.ev.filter(e=>e.e);for(const e of now)await award_(e,fast);if(s.rs)await ruleShow(s.we,s.rs,s.ev.filter(e=>e.k==='S'),fast);
     Z.cur=s.cur;Z.tn=s.tn;if(s.ph==='end')await finale(end,fast);else{rail();if(!fast&&now.length)await zz(120)}}}
 // Staubring beim Aufsetzen einer Karte
 function puff(x,z,col,ms=520){const g=new T.PlaneGeometry(230,230).rotateX(-Math.PI/2),m=new T.Mesh(g,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{t:{value:0},c:{value:col?vivid(col).multiplyScalar(1.5):C3(Wd.id==='neon'?'#19d8ff':Wd.id==='ice'?'#e8f2ff':Wd.id==='tokyo'?'#ffd8e2':'#cdb48c',Wd.id==='neon'?2:.55)}},vertexShader:'varying vec2 v;void main(){v=uv*2.-1.;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform float t;uniform vec3 c;varying vec2 v;void main(){vec2 a=abs(v);float d=max(a.x,a.y)*.55+length(v)*.45,r=.42+.5*t;float k=smoothstep(.16*(1.2-t),0.,abs(d-r))*(1.-t)*(1.-t);gl_FragColor=vec4(c,k*.75);}'}));m.position.set(x,-9.5,z);m.renderOrder=4;if(ms>700){m.material.depthTest=false;m.renderOrder=9}ovG.add(m);anim(ms,t=>{m.material.uniforms.t.value=t},()=>{ovG.remove(m);g.dispose();m.material.dispose()})}
 
 /* ---- Wertung: Rechnung Zeile für Zeile, dazu das Gebiet auf dem Brett ---- */
-const WORT={karten:n=>pn(n,'Karte','Karten'),truhen:n=>pn(n,'Truhe','Truhen'),inseln:n=>pn(n,'fertige Insel','fertige Inseln')+' am Ufer',turm:()=>'Turm, ringsum alle 8 Felder belegt'};
-const formel=e=>e.l.length?e.l.map(l=>l[2]==='turm'?'Turm ringsum zugebaut':`${WORT[l[2]](l[0])} × ${l[1]}`).join(' + ')+` = ${e.v}`:'0';
-function warum(e){const c=Object.keys(e.c).length,n=e.k;let a='';
+const WORT={karten:n=>pn(n,'Karte','Karten'),truhen:n=>pn(n,'Truhe','Truhen'),inseln:n=>pn(n,'fertige Insel','fertige Inseln')+' am Ufer',turm:()=>'Turm, ringsum alle 8 Felder belegt',schatz:n=>pn(n,'Tempelschatz','Tempelschätze'),chips:n=>pn(n,'Chip','Chips')+' übrig'};
+const formel=e=>e.k==='S'?'genau dort angelegt':e.l.length?e.l.map(l=>l[2]==='turm'?'Turm ringsum zugebaut':`${WORT[l[2]](l[0])} × ${l[1]}`).join(' + ')+(e.x?` = ${e.v/e.x}, im Polarlicht doppelt = ${e.v}`:` = ${e.v}`):'0';
+function warum(e){const c=Object.keys(e.c).length,n=e.k;let a='';if(n==='C')return'Jeder Chip, der am Schluss übrig ist, zählt 1 Punkt.';if(e.x)a='Im Polarlicht zählt alles doppelt. ';
   if(!c)return`Hier stand keine Figur, deshalb bekommt niemand die ${pts(e.v)}.`;
   if(!e.v)return n==='W'?'Fischer zählen am Schluss nur fertige Inseln am Ufer. Hier gab es keine.':'Dafür gibt es keine Punkte.';
-  if(c>1)a=e.w.length>1?'Gleich viele Figuren: '+(e.w.length===2?'Beide':'Alle')+' bekommen die vollen Punkte. ':`${nm(e.w[0])} hat hier die meisten Figuren und bekommt alles. `;
+  if(c>1)a+=e.w.length>1?'Gleich viele Figuren: '+(e.w.length===2?'Beide':'Alle')+' bekommen die vollen Punkte. ':`${nm(e.w[0])} hat hier die meisten Figuren und bekommt alles. `;
   if(n==='I')return a+(e.e?'Unfertige Inseln zählen nur 1 je Karte und 1 je Truhe.':'Fertige Inseln zählen 2 je Karte und 2 je Truhe.');
   if(n==='R')return a+(e.e?'Auch unfertige Brücken zählen 1 je Karte.':'Brücken zählen 1 je Karte.');
-  if(n==='L')return a+(e.e?'Der Turm war noch nicht ganz umbaut: 2 je belegter Karte.':`Ein fertiger Leuchtturm bringt immer ${LIGHT}.`);
+  if(n==='L')return a+(e.e?'Der Turm war noch nicht ganz umbaut: 2 je belegter Karte.':`Ein fertiger Leuchtturm bringt ${LIGHT}.`);
   return a+(e.e?'Fischer zählen am Schluss 3 je fertiger Insel am Ufer.':'Fertige Gewässer zählen 1 je Karte und 3 je fertiger Insel am Ufer.')}
-const titel=e=>e.e?({I:'Insel, nicht fertig',R:'Brücke, nicht fertig',L:'Leuchtturm, nicht fertig',W:'Fischer am Schluss'}[e.k]):({I:'Insel fertig',R:'Brücke fertig',L:'Leuchtturm fertig',W:'Gewässer fertig'}[e.k]);
+const titel=e=>e.k==='S'?'Tempelschatz':e.k==='C'?'Übrige Chips':e.e?({I:'Insel, nicht fertig',R:'Brücke, nicht fertig',L:'Leuchtturm, nicht fertig',W:'Fischer am Schluss'}[e.k]):({I:'Insel fertig',R:'Brücke fertig',L:'Leuchtturm fertig',W:'Gewässer fertig'}[e.k]);
 function billHtml(e,why=true){const P=Object.keys(e.c).map(Number).sort((a,b)=>e.c[b]-e.c[a]);
-  return`<header>${ic(e.k)}<h3>${titel(e)}</h3><span class="sum num">${e.v}</span></header><table class="num">${e.l.map(l=>`<tr class="w"><td>${WORT[l[2]](l[0])}</td><td>${l[2]==='turm'?'':'× '+l[1]}</td><td>${l[0]*l[1]}</td></tr>`).join('')}</table>
+  return`<header>${ic(e.k)}<h3>${titel(e)}</h3><span class="sum num">${e.v}</span></header><table class="num">${e.l.map(l=>`<tr class="w"><td>${WORT[l[2]](l[0])}</td><td>${l[2]==='turm'?'':'× '+l[1]}</td><td>${l[0]*l[1]}</td></tr>`).join('')}${e.x?`<tr class="w"><td>Polarlicht</td><td>× ${e.x}</td><td>${e.v}</td></tr>`:''}</table>
   <div class="who">${P.map(p=>`<div class="${e.w.includes(p)?'':'lo'}"><i class="sw" style="--c:${colOf(p)}"></i><span>${nm(p)}, ${pn(e.c[p],'Figur','Figuren')}</span><b>${e.w.includes(p)?'+'+pts(e.v):e.v?'geht leer aus':'0 Punkte'}</b></div>`).join('')||'<div class="lo"><span>Niemand stand hier</span><b>keine Punkte</b></div>'}</div>${why?`<p class="why">${warum(e)}</p>`:''}${CFG.explain==='warten'?'<p class="why nx">Tippen zum Weiterspielen</p>':''}`}
 // Figuren kehren zu ihren Leuten zurück
 function flyHome(e,fast,gap=70){if(e.e)return 0;const B=e.f.map(f=>figs[f.k+'|'+f.s]).filter(Boolean);for(const f of e.f){Z.pl[f.p].fl++;const t=Z.tiles[f.k];if(t)t.f=null}if(fast){syncFigs();syncPins();return 0}if(!B.length)return 0;AUD.fx('back');
   B.forEach((f,i)=>{f.busy=true;delete figs[f.id];const y0=f.y;setTimeout(()=>anim(560,t=>{f.m.position.y=y0+Math.pow(t,1.7)*150;f.m.rotation.y=f.yaw+t*5;f.m.scale.setScalar(FSC*(1-Math.pow(t,3)));shadowDirty=true},()=>{figG.remove(f.m);shadowDirty=true}),i*gap)});syncPins();return B.length}
-const featAt=e=>{const[k,s]=e.at.split('|');return Z.tiles[k]?feat(Z,k,+s):null};
+const featAt=e=>{const[k,s]=e.at.split('|');return s!=null&&Z.tiles[k]?feat(Z,k,+s):null};
 const centerOf=F=>{let x=0,z=0,n=0;for(const k of F.tiles){const p=xy(k);x+=p[0]*100;z+=p[1]*100;n++}return[x/n,z/n]};
 async function award_(e,fast){const F=featAt(e),any=Object.keys(e.c).length;
   const give=()=>{for(const p of e.w)score(p,e.v)};
+  if(e.k==='C'&&!fast){say('Übrige Chips',`${nm(e.w[0])}: ${pts(e.v)}`);give();await zz(650);return}
   if(fast||!F){give();flyHome(e,1);rail();return}
   if(!any&&CFG.explain==='kurz'){const h=region(Z.tiles,F.ids,e.k,'#ffffff',{a:.6});toast(`${titel(e)}, aber niemand stand dort.`,1700);AUD.fx('nopts');await zz(900);h.kill();return}
   const col=e.w.length?e.w.map(colOf):'#dfe6ee',ks=[...F.tiles];
@@ -2355,15 +2478,16 @@ async function award_(e,fast){const F=featAt(e),any=Object.keys(e.c).length;
 async function finale(ev,fast){GM.end=true;Z.ph='end';controlsOff();say();rail();if(!fast&&ev.length){say('Schlusswertung','Jetzt zählen noch alle Figuren, die auf dem Brett stehen.');AUD.mood(.2);frameBox(boardBox());await zz(1500);say()}GM.rush=false;if(!fast&&ev.length>1)acts(['Schlusswertung überspringen',()=>{GM.rush=true;acts();GM.skip&&GM.skip()},'go']);for(const e of ev)await award_(e,fast||GM.rush);acts();S.pl.forEach((q,i)=>{Z.pl[i].score=q.score});rail();if(!fast)await zz(300)}
 
 /* ---- Wer ist jetzt dran? ---- */
+const waitFor=p=>say(bot(p)?`${nm(p)} überlegt`:`${nm(p)} ist dran`,away([p]).trim());
 function settle(){if(!S)return;if(S.sim)return settleSim();rail();if(S.ph==='end'){GM.end=true;return showEnd()}const p=S.cur,left=S.deck.length/S.len;AUD.mood(1-left*.7);
   roundClock();
-  if(!mine(p)){const h=auto(p);say(bot(p)?`${nm(p)} überlegt`:`${nm(p)} ist dran`);acts([bot(p)?'Computer ist am Zug':'Bitte warten',()=>{},'go',null,true]);deckVis(S.ph!=='place');
+  if(!mine(p)){const h=auto(p);waitFor(p);acts([bot(p)?'Computer ist am Zug':'Bitte warten',()=>{},'go',null,true]);deckVis(S.ph!=='place');
     if(S.ph==='place'&&SIM.seen[p]&&!bot(p))watch(p);if(h&&boss())GM.bt=setTimeout(()=>auto(p)&&botAct(p),(S.ph==='draw'?340:S.ph==='place'?460:260)*clamp(2/S.pl.filter(q=>q.bot).length,.5,1));return}
   if(S.ph==='draw'){const nt=GM.lastTurn!==S.tn;GM.lastTurn=S.tn;askDraw(p,nt)}if(S.ph==='place')askPlace(p);if(S.ph==='flag')askFlag(p)}
 /* Die drei Fragen an eine Person. Beide Spielweisen benutzen sie. */
 function askDraw(p,nt){GM.ph='draw';if(nt){AUD.fx('turn');nudge();if(CFG.follow&&performance.now()-camFree>1500)frameBox(boardBox(),{min:560})}
     say(S.sim?`Runde ${S.rd} von ${S.rds}`:solo()?'Du bist dran':`${nm(p)} ist dran`,'Zieh eine Karte vom Stapel.');acts(['Karte ziehen',drawCard,'go']);deckVis(true)}
-function askPlace(p){GM.ph='place';GM.hand={r:0,k:null,L:legal(S,cardOf(p))};turnPreview(0);deckVis(false);slots();turnBtns(true);acts(['Platz wählen',()=>{},'go',null,true]);sayPlace();if(CFG.follow){const ks=Object.keys(GM.hand.L);if(!ks.every(k=>inView(k,46)))frameBox(boardBox(ks),{min:560})}if(Object.keys(GM.hand.L).length===1&&GM.hand.L[Object.keys(GM.hand.L)[0]].length===1)choose(Object.keys(GM.hand.L)[0],null,true)}
+function askPlace(p){GM.ph='place';GM.hand={r:0,k:null,L:legal(S,cardOf(p))};turnPreview(0);deckVis(false);slots();turnBtns(true);placeActs();sayPlace();if(CFG.follow){const ks=Object.keys(GM.hand.L);if(!ks.every(k=>inView(k,46)))frameBox(boardBox(ks),{min:560})}if(Object.keys(GM.hand.L).length===1&&GM.hand.L[Object.keys(GM.hand.L)[0]].length===1)choose(Object.keys(GM.hand.L)[0],null,true)}
 function askFlag(p,again){GM.ph='flag';const O=flagOpts(S,p),lk=lastOf(p),back=canUndo(S,p)?['Zurück',undo,'sub','undo']:null;GM.fo=O.join()+!!back;deckVis(true);GM.opts.forEach(a=>a.off());GM.opts=[];clearTimeout(GM.bt);
     if(!O.length){say(S.pl[p].fl<1?'Keine Figur mehr übrig':'Alles schon besetzt',S.pl[p].fl<1?'Sobald ein Gebiet fertig wird, kommen Figuren zurück.':'Auf jedem Gebiet dieser Karte steht schon jemand.');acts([S.sim?'Fertig':'Zug beenden',()=>order({t:'flag',s:null}),'go'],back);GM.bt=setTimeout(()=>{if(GM.ph==='flag')order({t:'flag',s:null})},2300);return}
     say(solo()?'Figur aufstellen?':`${nm(p)}: Figur aufstellen?`,`Du hast noch ${pn(S.pl[p].fl,'Figur','Figuren')}.`);acts(['Ohne Figur weiter',()=>order({t:'flag',s:null}),'go'],back);if(CFG.follow&&!again){const[x,y]=xy(lk),q=W/H<1,m=O.length>4?.86:1;frameBox([x*100-50,x*100+50,y*100-50,y*100+50],{min:(q?330:440)*m,max:(q?370:Math.min(560,Math.max(440,goal.d)))*m,keepYaw:1})}
@@ -2404,9 +2528,9 @@ async function openGame(s,mode,o={}){GM.game=(GM.game||0)+1;controlsOff();GM.q=[
   const same=o.soft&&GM.mode===mode&&Wd===WORLDS[s.map];S=s;if(!same)await dark(true);GM.mode=mode;if(mode==='local')keep();orbit=null;for(const id in pins){pins[id].off();delete pins[id]}clearFigs();if(!same)clearBoard();setPreview(null);
   if(!same)freshPace();Z=clone(s);if(s.sim){const h=s.h[who()];Z.tile=h&&h.ph==='place'?{...h.tile}:null}if(!same){setWorld(s.map);applyTheme(Wd);AUD.world(Wd.id);lifeWorld()}syncTiles.all=true;syncTiles();syncTiles.all=false;syncFigs();lifeTiles();syncPins();$('title').classList.remove('on');$('shade').classList.remove('on');$('hud').classList.add('on');buildTools();drawRail();leftN();resizeAll();pads();
   if(!same){const b=boardBox();goal.yaw=0;frameBox(b,{min:560,p:.74});Object.assign(V,goal,{d:goal.d*1.7,p:.35,yaw:goal.yaw+.5});gather();await dark(false)}
-  if(Z.tile){setPreview(Z.tile);pvAl=1;pvSq=1;deckVis(false)}else{pvAl=0;deckVis(true)}if(!same)AUD.fx('start');awake(true);if(o.tl!=null&&S.lim){GM.ct=S.tn;clock(o.tl/1000)}settle()}
+  if(Z.tile){setPreview(Z.tile);pvAl=1;pvSq=1;deckVis(false)}else{pvAl=0;deckVis(true)}if(!same)ruleClear();ruleSync(ruleState(S),true);if(!same&&S.rule&&!S.n)ruleCard();if(!same)AUD.fx('start');awake(!S.wait);if(o.tl!=null&&S.lim){GM.ct=S.tn;clock(o.tl/1000)}settle()}
 const dark=v=>new Promise(r=>{const a=POST.fade;let d=0;const f=()=>{if(!d){d=1;r()}};anim(v?260:620,t=>{POST.fade=lerp(a,v?1:0,sm(t))},f);setTimeout(f,v?420:900)});
-function leaveGame(){GM.game=(GM.game||0)+1;controlsOff();GM.q=[];GM.run=false;GM.mode=null;GM.skip=null;GM.pend=null;simReset();clock(null);awake(false);calm();dimTo(0,1);$('bill').classList.remove('on');clearHold();for(const id in pins){pins[id].off();delete pins[id]}setPreview(null);pvAl=0;killRegs();S=null;$('hud').classList.remove('on')}
+function leaveGame(){GM.game=(GM.game||0)+1;controlsOff();GM.q=[];GM.run=false;GM.mode=null;GM.skip=null;GM.pend=null;simReset();clock(null);awake(false);calm();dimTo(0,1);$('bill').classList.remove('on');clearHold();for(const id in pins){pins[id].off();delete pins[id]}setPreview(null);pvAl=0;killRegs();ruleClear();S=null;$('hud').classList.remove('on')}
 onFrame=(dt,mv)=>{if(mv&&GM.opts.length)spread();else pinAll();tickClock();if(GM.pend&&performance.now()-GM.wait>1500&&NET.on){GM.wait=performance.now();NET.act(GM.pend.p,GM.pend.a,GM.pend.n)}};
 
 /* =====================================================================
@@ -2415,15 +2539,16 @@ onFrame=(dt,mv)=>{if(mv&&GM.opts.length)spread();else pinAll();tickClock();if(GM
    anderen und alle Wertungen laufen nebenher ab.
    ===================================================================== */
 // bt/bm = Bedenkzeit und Plan der Computer, seen = wer hält seine Karte wohin, gh = schwebende Karten der anderen,
-// fall = Karten, die gerade fallen, sub = Leute, für die der Computer einspringt, off = seit wann jemand weg ist
-const SIM={bt:{},bm:{},seen:{},gh:{},fall:{},sub:new Set(),off:{},wake:false,wt:null};
+// fall = Karten, die gerade fallen, aw = Wertungen, die gerade noch gezeigt werden, sub = Leute, für die der Computer einspringt, off = seit wann jemand weg ist
+const SIM={aw:new Set(),bt:{},bm:{},seen:{},gh:{},fall:{},sub:new Set(),off:{},wake:false,wt:null};
 const auto=p=>bot(p)||SIM.sub.has(p),boss=()=>GM.mode==='local'||GM.mode==='online'&&NET.host,und=L=>L.length>1?L.slice(0,-1).join(', ')+' und '+L.at(-1):L[0]||'';
 function simReset(){for(const p in SIM.bt)clearTimeout(SIM.bt[p]);SIM.bt={};SIM.bm={};SIM.seen={};for(const p in SIM.gh)ghostOff(p);watchOff();for(const k in SIM.fall)SIM.fall[k].stop();SIM.fall={};SIM.sub.clear();SIM.off={};clearMarks();$('feed').innerHTML=''}
 
 /* ---- Einen Schritt zeigen, ohne die anderen aufzuhalten ---- */
-function simShow({p,a,t,k0,rd,ev}){const me=p===who(),still=document.hidden,id=GM.game,now=ev.filter(e=>!e.e),end=ev.filter(e=>e.e),over=S.ph==='end',next=!over&&S.rd!==rd;
+function simShow({p,a,t,k0,rd,ev,we,rs}){const me=p===who(),still=document.hidden,id=GM.game,now=ev.filter(e=>!e.e&&'IRLW'.includes(e.k)),end=ev.filter(e=>e.e),over=S.ph==='end',next=!over&&S.rd!==rd;
   if(me){GM.pend=null;controlsOff();say();if(LATE[a.x])toast(LATE[a.x],2600)}if(a.t!=='draw')ghostOff(p);
   if(a.t==='draw'&&me)dealMe(t);
+  if(a.t==='chip'){if(me){AUD.fx('chip');dealMe(S.h[p].tile)}}
   if(a.t==='swap'&&me&&S.h[p].tile&&!next){toast('Für deine Karte ist kein Platz mehr frei. Du bekommst eine neue.',2600);dealMe(S.h[p].tile)}
   if(a.t==='place'){const q={d:t.d,t:t.t,r:a.r},k=a.k,[x,y]=xy(k);
     if(me){let g=hold&&hold.k===k&&hold.t.r===a.r?hold.g:null,y0=HOV,ms=170;if(g){hold=null;g.scale.setScalar(1);y0=g.position.y;clearHold()}else{clearHold();g=loneTile(q,[x*100,y*100],surround(Z,k,q));scene.add(g);y0=130;ms=400}turnPreview(a.r);
@@ -2432,6 +2557,7 @@ function simShow({p,a,t,k0,rd,ev}){const me=p===who(),still=document.hidden,id=G
   if(a.t==='undo'){const f=SIM.fall[k0];if(f)f.stop();delete Z.tiles[k0];Z.last=null;syncTiles();unmark('n'+k0);if(me){Z.tile={...S.h[p].tile};setPreview(Z.tile);pvAl=1;pvSq=1;deckVis(false);AUD.fx('undo');settleSim()}}
   if(a.t==='flag'){landAll();if(a.s!=null&&Z.tiles[k0]){Z.tiles[k0].f={s:a.s,p};Z.pl[p].fl--;const f=addFig(k0,a.s,p),m=f.m;if(!still){f.busy=true;m.position.y=f.y+70;AUD.fx('lift',0,!me);anim(340,q=>{const e=q*q;m.position.y=f.y+70*(1-e);m.rotation.y=f.yaw+(1-q)*2.2;shadowDirty=true},()=>{f.busy=false;m.position.y=f.y;AUD.fx('figure',f.kd,!me);syncPins();anim(220,q=>{const w=Math.sin(q*Math.PI);m.scale.set(FSC*(1+w*.12),FSC*(1-w*.16),FSC*(1+w*.12));shadowDirty=true})})}else syncPins()}
     now.forEach((e,i)=>simAward(e,(a.s!=null?430:120)+i*480));if(me&&!next&&!over)settleSim()}
+  if(rs)setTimeout(()=>{if(GM.game===id&&S)ruleShow(we,rs,ev.filter(e=>e.k==='S'),still)},still||a.t!=='flag'?0:a.s!=null?430:120);
   Z.tn=S.tn;Z.deck=S.deck.length;
   if(over)simEnd(end,still?0:now.length?now.length*480+2300:900);
   else if(next)newRound(now.length?620:260);
@@ -2444,10 +2570,13 @@ function fallIn(k,q,g,y0,ms,after){const[x,y]=xy(k),id=GM.game;let on=true;const
   g.position.set(x*100,y0,y*100);SIM.fall[k]={land,stop(){if(on)off()}};anim(ms,t=>{if(on){g.position.y=y0*(1-t*t);shadowDirty=true}},land)}
 const landAll=()=>{for(const k of Object.keys(SIM.fall))SIM.fall[k]?.land()};
 function newRound(ms){const id=GM.game,rd=S.rd;SIM.seen={};for(const p in SIM.gh)ghostOff(p);for(const m in marks)unmark(m,900);controlsOff();deckVis(true);roundClock();setTimeout(()=>{if(GM.game===id&&S.rd===rd&&S.ph!=='end'&&GM.ph==='')settleSim()},document.hidden?0:ms)}
-async function simEnd(end,ms){const id=GM.game;controlsOff();clock(null);for(const p in SIM.gh)ghostOff(p);for(const m in marks)unmark(m,900);say('Alle Karten liegen');deckVis(true);await zz(ms);if(GM.game!==id)return;landAll();await finale(end,document.hidden);if(GM.game===id)showEnd()}
+async function simEnd(end,ms){const id=GM.game;controlsOff();clock(null);for(const p in SIM.gh)ghostOff(p);for(const m in marks)unmark(m,900);say('Alle Karten liegen');deckVis(true);await zz(ms);
+  // Erst wenn alle laufenden Wertungen fertig gezeigt sind, kommt der Schluss. Sonst zählt die Anzeige doppelt
+  await Promise.race([Promise.all(SIM.aw),zz(12000)]);if(GM.game!==id)return;landAll();await finale(end,document.hidden);if(GM.game===id)showEnd()}
 
 /* ---- Wertung nebenher: Gebiet leuchtet, Rechnung als kleine Karte ---- */
-async function simAward(e,ms){const id=GM.game,F=featAt(e),any=Object.keys(e.c).length,my=e.c[who()]!=null,ok=()=>GM.game===id&&S;
+function simAward(e,ms){const p=showAward(e,ms).catch(console.error);SIM.aw.add(p);p.then(()=>SIM.aw.delete(p));return p}
+async function showAward(e,ms){const id=GM.game,F=featAt(e),any=Object.keys(e.c).length,my=e.c[who()]!=null,ok=()=>GM.game===id&&S;
   if(!document.hidden)await zz(ms);if(!ok())return;if(!F||document.hidden){e.w.forEach(p=>score(p,e.v,1));flyHome(e,1);rail();return}
   const h=region(Z.tiles,F.ids,e.k,e.w.length?e.w.map(colOf):'#dfe6ee',{a:any?1:.5}),ks=[...F.tiles];feed(e);AUD.fx(!any||!e.v?'nopts':e.k==='L'?'light':'close',0,!my);
   // Jede Zeile der Rechnung kurz auf dem Brett vorzählen
@@ -2463,7 +2592,10 @@ function settleSim(){if(!S)return;const p=who();rail();leftN();roundClock();simB
   if(p<0){say('Du schaust zu',`Runde ${S.rd} von ${S.rds}`);acts(['Zuschauen',()=>{},'go',null,true]);deckVis(true);return}const h=S.h[p];
   if(h.ph==='draw'){const nt=GM.lastTurn!==S.rd;GM.lastTurn=S.rd;return askDraw(p,nt)}
   if(h.ph==='place')return Object.keys(legal(S,h.tile)).length?askPlace(p):order({t:'swap'});if(h.ph==='flag'){if(!SIM.fall[h.last]&&Z.tiles[h.last])askFlag(p);return}waiting();if(CFG.follow&&performance.now()-camFree>1500)frameBox(boardBox(),{min:560})}
-function waiting(){const L=S.pl.map((_,i)=>i).filter(i=>S.h[i].ph!=='done').map(nm);GM.ph='';say('Fertig',L.length?`Warte auf ${und(L)}.`:'');acts(['Bitte warten',()=>{},'go',null,true]);turnBtns(false);deckVis(true)}
+function waiting(){const O=S.pl.map((_,i)=>i).filter(i=>S.h[i].ph!=='done'),L=O.map(nm);GM.ph='';say('Fertig',L.length?`Warte auf ${und(L)}.${away(O)}`:'');acts(['Bitte warten',()=>{},'go',null,true]);turnBtns(false);deckVis(true)}
+// Partie über mehrere Tage: niemand muss hier sitzen bleiben
+const away=O=>S.wait&&GM.mode==='online'&&O.every(p=>!bot(p)&&!NET.isOn(S.pl[p].id))?' Du kannst Atollo schließen, die Partie bleibt gespeichert.':'';
+function absence(){if(!S||!S.wait||GM.end||GM.run||GM.ph)return;if(S.sim){const p=who();if(p>=0&&S.h[p].ph==='done')waiting()}else if(!mine(S.cur)&&!SIM.seen[S.cur])waitFor(S.cur)}
 // Jemand anderes hat etwas getan: passt meine eigene Wahl noch?
 function simTouch(p,a){const me=who();if(me<0)return;const h=S.h[me],P=GM.pend;
   if(P){const x=P.a;if(x.t==='place'&&!legal(S,h.tile)[x.k]?.includes(x.r)||x.t==='flag'&&x.s!=null&&!flagOpts(S,me).includes(x.s)||x.t==='undo'&&!canUndo(S,me))refused(p);return}
@@ -2501,8 +2633,8 @@ setInterval(()=>{const n=performance.now(),d=n-(SIM.t0||n);SIM.t0=n;if(!S||GM.mo
   // An einem Gerät hält die Uhr an, solange ein Menü offen ist
   if(GM.tl&&GM.mode==='local'&&(document.hidden||sheets.length))GM.tl.t1+=d;
   if(boss()&&GM.tl&&n>GM.tl.t1+(GM.mode==='online'?S.sim?900:2500:0))timeUp();if(GM.mode==='online'&&NET.host)absent(n)},400);
-// Ist jemand länger weg, spielt solange der Computer mit
-function absent(n){let ch=false;S.pl.forEach((q,p)=>{if(q.bot)return;if(NET.isOn(q.id)){delete SIM.off[p];if(SIM.sub.delete(p)){ch=true;toast(`${nm(p)} ist wieder da.`,1800)}return}SIM.off[p]??=n;if(n-SIM.off[p]>8000&&!SIM.sub.has(p)){SIM.sub.add(p);ch=true;toast(`${nm(p)} ist nicht verbunden. Solange spielt der Computer mit.`,3200)}});if(ch){if(S.sim)simBots();else if(!GM.run)settle()}}
+// Ist jemand länger weg, spielt solange der Computer mit. In einer Partie über mehrere Tage wird gewartet
+function absent(n){if(S.wait)return;let ch=false;S.pl.forEach((q,p)=>{if(q.bot)return;if(NET.isOn(q.id)){delete SIM.off[p];if(SIM.sub.delete(p)){ch=true;toast(`${nm(p)} ist wieder da.`,1800)}return}SIM.off[p]??=n;if(n-SIM.off[p]>8000&&!SIM.sub.has(p)){SIM.sub.add(p);ch=true;toast(`${nm(p)} ist nicht verbunden. Solange spielt der Computer mit.`,3200)}});if(ch){if(S.sim)simBots();else if(!GM.run)settle()}}
 
 /* ---- Sehen, was die anderen vorhaben ---- */
 let seeT=0,seeL=0,seeO=null;
@@ -2535,10 +2667,99 @@ function nudge(){if(GM.mode!=='online')return;try{navigator.vibrate?.(50)}catch{
 addEventListener('focus',calm);addEventListener('pointerdown',()=>blT&&calm(),true);document.addEventListener('visibilitychange',()=>{if(!document.hidden){calm();if(SIM.wake)awake(true)}});
 
 /* =====================================================================
+   WELTREGELN — was man davon sieht: Schätze, Sandsturm, Polarlicht,
+   Chips und Expresszug. Gerechnet wird in engine.js, hier wird
+   nur gezeigt. Der Anzeige reicht der Stand: ruleSync vergleicht ihn mit
+   dem, was auf dem Tisch zu sehen ist, und bringt beides zusammen.
+   ===================================================================== */
+const RTEXT={
+  schatz:{n:'Tempelschätze',i:'S',t:'Neben dem Brett glänzen Schätze. Wer genau dort eine Karte anlegt, bekommt die Punkte, die daranstehen. Mit jeder Runde wird ein Schatz um 1 Punkt wertvoller, bis höchstens 6.'},
+  sturm:{n:'Sandsturm',i:'storm',t:'Unter dem Sandsturm kann niemand eine Karte anlegen. Nach jeder Runde zieht er ein Feld weiter, der Pfeil zeigt wohin. Wo er war, legt er auf offenen Inseln Truhen frei.'},
+  polar:{n:'Polarlicht',i:'polar',t:'In jeder vierten Runde leuchtet das Polarlicht. Alles, was in dieser Runde fertig wird, zählt doppelt.'},
+  chips:{n:'Chips',i:'C',t:'Jede Person startet mit einem Chip. Für jedes fertige Gebiet, das dir Punkte bringt, bekommst du einen dazu. Mit einem Chip tauschst du deine gezogene Karte gegen eine andere. Übrige Chips zählen am Schluss je 1 Punkt.'},
+  express:{n:'Expresszug',i:'train',t:'Bringt dir deine Karte sofort Punkte, kommt der Expresszug: Du ziehst gleich noch eine Karte. Das geht einmal pro Zug.'}};
+const RV={rs:null,tz:{},st:null,au:null};
+// Was die Anzeige über die Regel wissen muss, festgehalten im Moment des Zugs
+const ruleState=S=>S.rule?JSON.parse(JSON.stringify({rule:S.rule,rn:S.rn,tz:S.tz,st:S.st,ch:S.rule==='chips'?S.pl.map(p=>p.ch):null,xt:S.sim?null:S.xt?S.cur:null})):null;
+
+/* ---- Zustand auf den Tisch bringen ---- */
+function ruleSync(rs,quick){RV.rs=rs;if(!rs){ruleClear();return}
+  if(rs.tz){const on=new Set(rs.tz.map(z=>z.k));for(const k in RV.tz)if(!on.has(k))tzOff(k,quick);for(const z of rs.tz){const o=RV.tz[z.k]||tzOn(z.k,z.v,quick);if(o.v!==z.v){o.v=z.v;o.tag.e.querySelector('b').textContent=z.v;o.pop=1}}}
+  if(rs.st)stormTo(rs.st,quick);if(rs.rule==='polar')aurora(rs.rn%4===0,quick);if(rs.ch)rs.ch.forEach((n,p)=>{if(Z.pl[p])Z.pl[p].ch=n});drawRule()}
+function ruleClear(){for(const k in RV.tz)tzOff(k,true);if(RV.st){scene.remove(RV.st.g);free3(RV.st.g);RV.st=null}if(RV.au){scene.remove(RV.au.g);free3(RV.au.g);RV.au=null}if(RV.tr){scene.remove(RV.tr);RV.tr=null}RV.rs=null;RV.boost=0;$('rcard').classList.remove('on');drawRule()}
+const free3=g=>g.traverse(o=>{if(o.geometry&&!o.userData.keep)o.geometry.dispose();if(o.material&&o.material.isShaderMaterial&&!o.userData.keepM)o.material.dispose()});
+const addMat=(uni,vs,fs,o={})=>new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:o.normal?T.NormalBlending:T.AdditiveBlending,uniforms:{uT:U.uT,a:{value:1},...uni},vertexShader:vs,fragmentShader:fs,...(o.top?{depthTest:false}:{})});
+const VS='varying vec2 v;varying vec3 w;void main(){v=uv;vec4 q=modelMatrix*vec4(position,1.);w=q.xyz;gl_Position=projectionMatrix*viewMatrix*q;}';
+
+/* ---- Tempelschatz: Truhe im Lichtschein, daneben ihr Wert ---- */
+const TZS=8;
+function tzOn(k,v,quick){const[x,y]=xy(k),g=new T.Group(),c=new T.Mesh(geoOf(Wd.id,'chest',0),matProp),gold=C3('#ffc24a',1.5);c.scale.setScalar(TZS);c.rotation.y=.5+h2(x,y)*.8;c.castShadow=true;c.userData.keep=true;g.add(c);
+  const ray=new T.Mesh(new T.CylinderGeometry(36,22,96,30,1,true).translate(0,48,0),addMat({c:{value:gold}},VS,'uniform float uT,a;uniform vec3 c;varying vec2 v;varying vec3 w;void main(){float s=.5+.5*sin(v.x*50.3+uT*.9)*sin(v.x*31.4-uT*1.3);gl_FragColor=vec4(c,a*.42*pow(max(0.,1.-v.y),1.6)*(.35+.65*s));}'));ray.renderOrder=7;g.add(ray);
+  const spot=new T.Mesh(new T.PlaneGeometry(92,92).rotateX(-Math.PI/2),addMat({c:{value:gold}},VS,'uniform float uT,a;uniform vec3 c;varying vec2 v;varying vec3 w;void main(){vec2 p=v*2.-1.;float d=length(p),t=atan(p.y,p.x),r=.6+.4*sin(t*9.+uT*.6)*sin(t*5.-uT*.8);gl_FragColor=vec4(c,a*(exp(-d*d*4.2)*.75+smoothstep(1.,.2,d)*.22*r));}'));spot.position.y=.4;spot.renderOrder=3;g.add(spot);
+  g.position.set(x*100,-11.2,y*100);scene.add(g);const tag=attach(el(`<div class="val"><span>${ic('S')}<b>${v}</b></span></div>`),x*100,16,y*100),o=RV.tz[k]={g,c,ray,spot,tag,v,k,h:-11.2,on:quick?1:0,pop:0};if(!quick)AUD.fx('gold',0,1);kick();return o}
+function tzOff(k,quick){const o=RV.tz[k];if(!o)return;delete RV.tz[k];o.tag.off();const end=()=>{scene.remove(o.g);free3(o.g);kick()};if(quick)return end();const y0=o.g.position.y;anim(620,t=>{o.g.position.y=y0+46*sm(t);o.c.rotation.y+=.16;o.c.scale.setScalar(TZS*(1-t*t*t));o.ray.material.uniforms.a.value=1-t;o.spot.material.uniforms.a.value=1-t},end)}
+
+/* ---- Sandsturm: kreisende Schwaden über drei mal drei Feldern ---- */
+let puffT=null;const puffTex=()=>puffT||(puffT=(()=>{const n=96,d=new Uint8Array(n*n*4);for(let i=0;i<n;i++)for(let j=0;j<n;j++){const x=j/n*2-1,y=i/n*2-1,r=Math.hypot(x,y),f=fbm(x*2.3+9,y*2.3+4,4),a=clamp((1-r)*1.5)*clamp((f-.28)*2.4);d.set([255,255,255,a*255],(i*n+j)*4)}const t=new T.DataTexture(d,n,n);t.needsUpdate=true;t.magFilter=t.minFilter=T.LinearFilter;t.wrapS=t.wrapT=T.RepeatWrapping;return t})());
+function stormMake(){const g=new T.Group(),n=tier==='low'?46:tier==='mid'?70:110,q=new T.InstancedBufferGeometry(),r=rng(5),s=new Float32Array(n*4),w=new Float32Array(n*2);q.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));q.setIndex([0,1,2,0,2,3]);
+  for(let i=0;i<n;i++){const u=Math.sqrt(r());s.set([r()*TAU,16+u*132,4+Math.pow(r(),1.5)*96*(1-u*.62),24+r()*32],i*4);w.set([r(),r()],i*2)}q.setAttribute('s',new T.InstancedBufferAttribute(s,4));q.setAttribute('w',new T.InstancedBufferAttribute(w,2));q.instanceCount=n;
+  const m=new T.Mesh(q,new T.ShaderMaterial({transparent:true,depthWrite:false,uniforms:{uT:U.uT,a:{value:0},tx:{value:puffTex()},c0:{value:C3('#8a5a30',.9)},c1:{value:C3('#f0c48a',1.25)}},
+    vertexShader:'attribute vec4 s;attribute vec2 w;uniform float uT;varying vec2 v;varying float k,h;void main(){float sp=uT*(46.+30.*w.x)/(s.y+26.),A=s.x+sp;vec3 p=vec3(cos(A)*s.y,s.z+sin(uT*.8+w.y*20.)*3.,sin(A)*s.y);p=(modelMatrix*vec4(p,1.)).xyz;float b=A*.6+w.y*6.28;vec2 q=mat2(cos(b),-sin(b),sin(b),cos(b))*position.xy;v=position.xy*.5+.5;h=s.z/78.;k=.55+.45*w.x;vec3 rt=vec3(viewMatrix[0][0],viewMatrix[1][0],viewMatrix[2][0]),up=vec3(viewMatrix[0][1],viewMatrix[1][1],viewMatrix[2][1]);gl_Position=projectionMatrix*viewMatrix*vec4(p+rt*q.x*s.w*1.25+up*q.y*s.w*.8,1.);}',
+    fragmentShader:'uniform sampler2D tx;uniform float a;uniform vec3 c0,c1;varying vec2 v;varying float k,h;void main(){float t=texture2D(tx,v).a;gl_FragColor=vec4(mix(c0,c1,clamp(.12+h*.55+(v.y-.3)*.8,0.,1.))*(.8+.3*k),t*a*k*.62);}'}));m.frustumCulled=false;m.renderOrder=7;g.add(m);
+  // Schleier am Boden: zeigt, welche neun Felder gesperrt sind. Der Rand franst aus wie treibender Sand
+  const f=new T.Mesh(new T.PlaneGeometry(316,316).rotateX(-Math.PI/2),addMat({c:{value:C3('#e0ab6c',1)},a:{value:0},tx:{value:puffTex()}},VS,'uniform sampler2D tx;uniform float uT,a;uniform vec3 c;varying vec2 v;varying vec3 w;void main(){vec2 p=v*2.-1.;vec2 q=max(abs(p)-.72,0.);float d=length(p),t=atan(p.y,p.x),n=texture2D(tx,fract(p*.42+vec2(uT*.05,-uT*.03)+.5)).a,m=max(max(abs(p.x),abs(p.y))-.72,0.)<=0.?0.:length(q)/.27;float s=.5+.5*sin(t*2.+d*9.-uT*1.9+n*3.),z=.5+.5*sin(t*3.-d*15.-uT*2.6+n*4.),e=smoothstep(1.,.55,m+(n-.35)*.55);float r=smoothstep(.35,.85,m)*e;gl_FragColor=vec4(mix(c*.62,c*1.12,s*.6+z*.4),a*e*(.42+.26*s*z+.20*r));}',{normal:1}));f.position.y=9;f.renderOrder=6;g.add(f);
+  // Pfeile an der Kante: dorthin zieht er als Nächstes
+  const p=new T.Mesh(new T.PlaneGeometry(74,96).rotateX(-Math.PI/2),addMat({c:{value:C3('#ffd28a',1.7)},a:{value:0}},VS,'uniform float uT,a;uniform vec3 c;varying vec2 v;varying vec3 w;void main(){vec2 p=vec2(abs(v.x*2.-1.),v.y);float q=p.y*3.+p.x*.95-.45,f=fract(q),n=floor(q);float l=smoothstep(.10,.20,f)*smoothstep(.62,.50,f)*step(0.,n)*step(n,2.)*smoothstep(1.,.93,p.x);float k=.45+.55*smoothstep(.0,.5,fract(uT*.8-n*.26));gl_FragColor=vec4(c,a*l*k);}',{normal:1,top:1}));p.renderOrder=8.2;g.add(p);return{g,m,f,p,x:0,y:0}}
+function stormTo(t,quick){let o=RV.st,neu=!o;if(!o){o=RV.st=stormMake();scene.add(o.g);o.g.position.set(t.x*100,0,t.y*100)}const x0=o.g.position.x,z0=o.g.position.z,set=v=>{o.m.material.uniforms.a.value=v;o.f.material.uniforms.a.value=v},pa=o.p.material.uniforms.a;
+  const arrow=()=>{o.p.rotation.y=-t.d*Math.PI/2;o.p.position.set(DX[t.d]*178,14,DY[t.d]*178)};if(quick){o.g.position.set(t.x*100,0,t.y*100);set(1);arrow();pa.value=1;kick();return}
+  if(neu){arrow();anim(900,q=>{set(q);pa.value=q});return}if(x0===t.x*100&&z0===t.y*100){arrow();return}AUD.fx('storm');anim(260,q=>{pa.value=1-q},()=>{arrow();anim(1100,q=>{const e=sm(q);o.g.position.x=lerp(x0,t.x*100,e);o.g.position.z=lerp(z0,t.y*100,e)},()=>anim(300,q=>{pa.value=q}))})}
+
+/* ---- Polarlicht: Vorhänge rund ums Brett, dazu ein Schimmer auf allen Karten ---- */
+function auroraMake(){const g=new T.Group(),mk=(rad,seed,h)=>{const n=150,P=[],Uv=[],I=[];for(let i=0;i<=n;i++){const a=i/n*TAU,q=rad+Math.sin(a*3+seed)*.07+Math.sin(a*7+seed*2)*.035;for(const s of[0,1]){P.push(Math.cos(a)*q,s*h,Math.sin(a)*q);Uv.push(i/n,s)}if(i<n){const o=i*2;I.push(o,o+1,o+2,o+1,o+3,o+2)}}const q=new T.BufferGeometry();q.setAttribute('position',new T.Float32BufferAttribute(P,3));q.setAttribute('uv',new T.Float32BufferAttribute(Uv,2));q.setIndex(I);
+    const m=new T.Mesh(q,addMat({a:{value:0},c0:{value:C3('#2dffa8',1.25)},c1:{value:C3('#7a5cff',1.2)},ce:{value:new T.Vector3()},sd:{value:seed}},VS,'uniform float uT,a,sd;uniform vec3 c0,c1,ce;varying vec2 v;varying vec3 w;float n1(float x){float i=floor(x),f=fract(x);f=f*f*(3.-2.*f);return mix(fract(sin(i*127.1+sd)*43758.5),fract(sin((i+1.)*127.1+sd)*43758.5),f);}void main(){float x=v.x*TAU_;float s=n1(x*9.+uT*.35)*.6+n1(x*31.-uT*.6)*.4,b=n1(x*3.-uT*.12);vec2 d=normalize(w.xz-ce.xz),q=normalize(cameraPosition.xz-ce.xz);float near=smoothstep(.55,-.25,dot(d,q));float y=v.y;float f=smoothstep(0.,.06,y)*pow(max(0.,1.-y),1.3)*(.35+1.1*s*s)*smoothstep(.12,.75,b);gl_FragColor=vec4(mix(c0,c1,clamp(y*1.25+.25*(s-.5),0.,1.)),a*f*near*.85);}'.replace(/TAU_/g,'6.28318')));m.frustumCulled=false;m.renderOrder=7;return m};
+  g.add(mk(1,1.7,1),mk(1.16,4.1,1.35));
+  const f=new T.Mesh(new T.PlaneGeometry(1,1).rotateX(-Math.PI/2),addMat({a:{value:0},c0:{value:C3('#36ffb0',1)},c1:{value:C3('#6f8cff',1)}},VS,'uniform float uT,a;uniform vec3 c0,c1;varying vec2 v;varying vec3 w;void main(){vec2 p=w.xz*.006;float s=sin(p.x*1.7+p.y*.8+uT*.35+sin(p.y*2.1-uT*.27)*1.4),z=sin(p.x*.9-p.y*1.9-uT*.22);float k=pow(.5+.5*s,3.)*.75+pow(.5+.5*z,4.)*.5;vec2 e=smoothstep(0.,.22,v)*smoothstep(1.,.78,v);gl_FragColor=vec4(mix(c0,c1,.5+.5*z),a*k*e.x*e.y*.20);}'));f.position.y=34;f.renderOrder=7;g.add(f);return{g,f,on:false,v:0}}
+function aurora(on,quick){let o=RV.au;if(!o){if(!on)return;o=RV.au=auroraMake();scene.add(o.g)}if(o.on===on)return;o.on=on;const a=o.v;if(on&&!quick)AUD.fx('polar');anim(quick?1:1600,t=>{o.v=lerp(a,on?1:0,sm(t));o.g.traverse(m=>{if(m.material)m.material.uniforms.a.value=o.v})},()=>{o.g.visible=o.on||o.v>0})
+  o.g.visible=true}
+
+/* ---- Expresszug: rauscht auf einer Lichtspur über das Brett ---- */
+function express(k){const[x,y]=xy(k),L=820,n=6,g=new T.Group(),s=3.1,h=30;for(let i=0;i<n;i++){const m=new T.Mesh(geoOf('tokyo','mover',0),matProp);m.userData.keep=true;m.scale.setScalar(s);m.position.z=-i*9.45*s;g.add(m)}
+  const tr=new T.Mesh(new T.PlaneGeometry(15,L*2).rotateX(-Math.PI/2),addMat({a:{value:0},q:{value:0},c:{value:C3('#ff8fb0',1.5)}},VS,'uniform float a,q,uT;uniform vec3 c;varying vec2 v;varying vec3 w;void main(){float x=abs(v.x*2.-1.),l=smoothstep(.62,.72,x)*smoothstep(.95,.85,x)+.22*(1.-x);float y=1.-v.y,k=smoothstep(q,q-.05,y);gl_FragColor=vec4(c,a*l*k*smoothstep(0.,.1,v.y)*smoothstep(1.,.9,v.y));}'));tr.position.set(x*100,h-.4,y*100);tr.rotation.y=Math.PI/2+.0;tr.renderOrder=7;const G_=new T.Group();G_.add(g,tr);
+  // Der Zug fährt von links nach rechts durchs Bild, egal wie die Kamera steht
+  const ya=V.yaw+Math.PI/2+.18;tr.rotation.y=ya;g.rotation.y=ya;scene.add(G_);RV.tr=G_;AUD.fx('train');const c=Math.cos(ya),q=Math.sin(ya);
+  anim(1500,t=>{const e=t<.5?2*t*t:1-2*(1-t)*(1-t),z=lerp(-L*.75,L*.75+170,lerp(t,e,.25));g.position.set(x*100+q*z,h,y*100+c*z);tr.material.uniforms.a.value=Math.min(1,t*6)*(t>.8?(1-t)*5:1);tr.material.uniforms.q.value=clamp(t*2.6)},()=>{scene.remove(G_);tr.geometry.dispose();tr.material.dispose();if(RV.tr===G_)RV.tr=null;kick()})}
+
+/* ---- Jeder Frame ---- */
+ruleTick=(dt,t)=>{for(const k in RV.tz){const o=RV.tz[k];o.on=Math.min(1,o.on+dt*1.8);const up=hold&&hold.k===k?HOV+13:Z.tiles[k]?10:-11.2;o.h+=(up-o.h)*(1-Math.exp(-dt*9));o.g.position.y=o.h+(up>0?1.6*Math.sin(t*2.2):0);o.spot.visible=up<0;o.tag.y=o.h+46;o.pop=Math.max(0,o.pop-dt*1.6);const s=sm(o.on)*(1+.35*Math.sin(o.pop*Math.PI));o.c.scale.setScalar(TZS*Math.max(.01,s));o.ray.material.uniforms.a.value=o.on;o.spot.material.uniforms.a.value=o.on}
+  if(RV.au&&RV.au.g.visible){const b=tabR,o=RV.au,cx=(b[0]+b[1])/2,cz=(b[2]+b[3])/2,rx=(b[1]-b[0])*.47,rz=(b[3]-b[2])*.47;o.g.children.forEach((m,i)=>{if(i<2){m.position.set(cx,-6,cz);m.scale.set(rx,135,rz);m.material.uniforms.ce.value.set(cx,0,cz)}else{m.position.x=cx;m.position.z=cz;m.scale.set(rx*1.9,1,rz*1.9)}})}};
+
+/* ---- Ereignisse eines Zugs vorführen. ev = Schätze aus dem Protokoll ---- */
+async function ruleShow(we,rs,ev,fast){if(!rs)return;const id=GM.game,on=()=>GM.game===id&&S,sm_=!!S.sim,pos=k=>xy(k).map(v=>v*100);
+  if(fast||document.hidden){for(const e of ev)if(e.k==='S')score(e.w[0],e.v,1);for(const e of we)if(e.t==='truhe'&&Z.tiles[e.k])Z.tiles[e.k].t=2;if(we.some(e=>e.t==='truhe'))syncTiles();ruleSync(rs,true);rail();return}
+  for(const e of we){if(!on())return;const p=e.p,me=p===who();
+    if(e.t==='schatz'){const[x,z]=pos(e.k);AUD.fx('treasure',0,sm_&&!me);tzOff(e.k);puff(x,z,'#ffc24a',1100);floater(x,34,z,'+'+e.v,'big g');score(p,e.v,1);if(sm_&&!me)feed(ev.find(q=>q.k==='S'));else toast(`${ic('S')} ${solo()&&mine(p)?'Du findest':nm(p)+' findet'} einen Tempelschatz: ${pts(e.v)}`,2300);if(!sm_)await zz(900)}
+    if(e.t==='sturm'){if(CFG.follow&&!sm_&&!inView(e.x+','+e.y,40))bringIn(e.x+','+e.y,120);stormTo(rs.st);if(!sm_)await zz(1250)}
+    if(e.t==='truhe'){await zz(sm_?1250:150);if(!on())return;const[x,z]=pos(e.k);if(Z.tiles[e.k])Z.tiles[e.k].t=2;syncTiles();puff(x,z,'#ffc24a',900);AUD.fx('gold');toast(`${ic('S')} Der Sturm hat eine Truhe freigelegt.`,2200);if(!sm_)await zz(600)}
+    if(e.t==='polar'){if(e.on){toast(`${ic('polar')} Polarlicht! In dieser Runde zählt alles Fertige doppelt.`,3000)}aurora(e.on);if(!sm_)await zz(e.on?900:200)}
+    if(e.t==='zug'&&rs.rule==='express'){if(e.p!=null&&Z.last||S.h){const k=sm_?S.h[p].last||Z.last:Z.last;if(!sm_||me)express(k||'0,0');if(!sm_||me)toast(`${ic('train')} Expresszug! ${mine(p)&&(sm_||solo())?'Du ziehst':nm(p)+' zieht'} noch eine Karte.`,2300);if(!sm_)await zz(1050)}}
+    if(e.t==='chip'){const b=plate(p);if(b){const c=el(`<span class="bub">+1 ${ic('C')}</span>`);b.append(c);setTimeout(()=>c.remove(),1700)}if(me)AUD.fx('chip')}}
+  if(on()){ruleSync(rs);rail()}}
+
+/* ---- Anzeige im Ablagebereich und Erklärung ---- */
+function ruleLine(){const r=RV.rs;if(!r)return'';const n=4-r.rn%4;
+  if(r.rule==='schatz'){const v=r.tz.map(z=>z.v).sort();return v.length?`Schatz: ${v.join(' und ')} P.`:'Kein Schatz'}if(r.rule==='sturm')return'Sandsturm';if(r.rule==='polar')return n===4?'Alles zählt doppelt':`Polarlicht in ${pn(n,'Runde','Runden')}`;
+  if(r.rule==='chips'){const p=S&&who();return p>=0&&S?pn(S.pl[p].ch,'Chip','Chips'):'Chips'}
+  if(r.rule==='express'){const p=S&&(S.sim?who():S.cur);return S&&(S.sim?p>=0&&S.h[p].x&&S.h[p].ph!=='done':S.xt)?'Extrakarte':'Expresszug'}return''}
+function drawRule(){const b=$('rule');if(!b)return;const r=GM.mode&&RV.rs;b.hidden=!r;if(!r)return;const x=RTEXT[r.rule],h=ic(x.i)+`<span>${ruleLine()}</span>`;if(b._h!==h){b._h=h;b.innerHTML=h}b.classList.toggle('hot',r.rule==='polar'&&r.rn%4===0);b.setAttribute('aria-label',`Zusatzregel ${x.n}: ${ruleLine()}. Erklärung öffnen`);b.onclick=()=>{AUD.fx('ui');openRule(r.rule)}}
+function openRule(id){if(isOpen('weltregel'))return;const x=RTEXT[id],q=sheet(x.n,{id:'weltregel'});q.body.append(el(`<div class="wr">${ic(x.i)}<p>${x.t}</p></div>`),el('<p class="note" style="margin-top:14px">Das ist die Zusatzregel dieser Welt. Ihr habt sie beim Aufstellen der Runde eingeschaltet.</p>'))}
+// Zu Beginn einer Runde kurz sagen, was hier anders ist
+function ruleCard(){const c=$('rcard');if(!S||!S.rule){c.classList.remove('on');return}const x=RTEXT[S.rule];c.innerHTML=`${ic(x.i)}<div><h3>${x.n}</h3><p>${x.t}</p></div><button class="sub">Verstanden</button>`;c.classList.add('on');clearTimeout(RV.ct);const off=()=>c.classList.remove('on');c.onclick=off;RV.ct=setTimeout(off,14000)}
+
+/* =====================================================================
    MENÜS — Startbild, Aufstellung, Online-Raum, Einstellungen, Regeln,
    Punkteverlauf, Endstand
    ===================================================================== */
-const sheets=[],VERSION='2.1 vom 26.12.2026';
+const sheets=[],VERSION='2.2 vom 26.12.2026';
 function sheet(title,o={}){const v=el(`<div class="veil ${o.side?'side':''}" role="dialog" aria-modal="true" aria-label="${title}"><div class="sheet pan"><header><h2>${title}</h2>${o.fix?'':`<button class="sub" aria-label="Schließen">${ic('x')}</button>`}</header><div class="body"></div><footer></footer></div></div>`),q={v,body:v.querySelector('.body'),foot:v.querySelector('footer'),id:o.id,fix:o.fix,
     title(t){v.querySelector('h2').textContent=t},close(quiet){const i=sheets.indexOf(q);if(i<0)return;sheets.splice(i,1);v.classList.remove('on');setTimeout(()=>v.remove(),320);if(!quiet)AUD.fx('shut');o.onclose&&o.onclose()}};
   const x=v.querySelector('header button');if(x)x.onclick=()=>q.close();v.addEventListener('pointerdown',e=>{if(e.target===v&&!o.fix)q.close()});document.body.append(v);sheets.push(q);if(!o.quiet)AUD.fx('open');requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('on')));if(!o.foot)q.foot.remove();setTimeout(()=>x&&!COARSE&&x.focus({preventScroll:true}),60);return q}
@@ -2562,14 +2783,17 @@ let titleW=0,tStrip;
 function buildTitle(){$('logo').innerHTML=$('blogo').innerHTML=LOGO;$('logo').setAttribute('aria-label','Atollo');titleMenu();tStrip=strip(titleW,i=>{if(i===-1)i=(titleW+1+(Math.random()*(WORLDS.length-1)|0))%WORLDS.length;tStrip.set(i);demo(i)},false);tStrip.id='tw';$('tw').replaceWith(tStrip);
   const t=$('ttools');t.innerHTML='';[['full','Vollbild',fullscreen],['gear','Einstellungen',openSettings]].forEach(([i,l,f])=>{if(i==='full'&&!document.documentElement.requestFullscreen)return;const b=el(`<button class="icb" aria-label="${l}" title="${l}">${ic(i)}</button>`);b.onclick=()=>{AUD.fx('ui');f()};t.append(b)})}
 function titleMenu(){const m=$('menu'),r=store.get('runde');m.innerHTML='';const add=(t,s,f,c='')=>{const b=el(`<button class="${c}"><span>${t}${s?`<small>${s}</small>`:''}</span></button>`);b.onclick=()=>{AUD.fx('ui');f()};m.append(b)};
-  add('Spielen','An einem Gerät, mit Freunden oder gegen den Computer',openLocal,'hero');const lr=store.get('letzter');if(lr&&Date.now()-lr.t<108e5&&NET.able())add(`Zurück in Raum ${lr.code}`,'Deine letzte Online-Runde',()=>openOnline(lr.code));add('Online mit Freunden','Raum öffnen und Code verschicken',()=>openOnline());
+  add('Spielen','An einem Gerät, mit Freunden oder gegen den Computer',openLocal,'hero');if(NET.able())RUNS.all().sort((a,b)=>(RUNS.now[b.code]?.dran?1:0)-(RUNS.now[a.code]?.dran?1:0)).slice(0,innerHeight<700?1:innerHeight<840?2:3).forEach(x=>add(`Raum ${x.code}`,RUNS.text(x),()=>openOnline(x.code),RUNS.now[x.code]?.dran?'dran':''));add('Online mit Freunden','Raum öffnen und Code verschicken',()=>openOnline());
   if(r&&r.S&&r.S.v===7&&r.S.ph!=='end')add('Runde fortsetzen',`${WORLDS[r.S.map]?.name}, ${r.S.sim?`Runde ${r.S.rd} von ${r.S.rds}`:`noch ${pn(r.S.deck.length,'Karte','Karten')}`}`,()=>{closeAll();openGame(r.S,'local')});add('So geht’s','',openRules);add('Einstellungen','',openSettings)}
+// Startmenü mit dem neuesten Stand der laufenden Partien
+async function freshMenu(){titleMenu();if(await RUNS.ask()&&GM.mode==null)titleMenu()}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden&&GM.mode==null&&R&&$('title').classList.contains('on')&&!sheets.length)freshMenu()});
 function fullscreen(){const d=document;if(d.fullscreenElement)d.exitFullscreen?.();else d.documentElement.requestFullscreen?.().catch(()=>toast('Vollbild ist hier nicht erlaubt.'))}
 let demoN=0;
 async function demo(i,first){const n=++demoN;titleW=i;store.set('welt',i);if(!first){await dark(true);if(n!==demoN)return}
   GM.mode=null;S=null;clearFigs();clearBoard();setPreview(null);setSlots([]);Z=JSON.parse(JSON.stringify(DEMO));Z.map=i;setWorld(i);applyTheme(Wd);AUD.world(Wd.id);AUD.mood(.15);lifeWorld();syncTiles.all=true;syncTiles();syncTiles.all=false;if(!figG){figG=new T.Group();scene.add(figG)}syncFigs();lifeTiles();
   const b=boardBox(),cx=(b[0]+b[1])/2,cz=(b[2]+b[3])/2;orbit={t:i*1.3,f(t){const up=W/H<1,yaw=.5+t*.020,d=(up?900:700)+Math.sin(t*.05)*90,p=1.05+Math.sin(t*.037)*.09,k=d*Math.tan(cam.fov*Math.PI/360),ox=up?0:-k*cam.aspect*.30,oz=up?k*.40:0;goal.d=d;goal.p=p;goal.yaw=yaw;goal.x=cx+Math.cos(yaw)*ox+Math.sin(yaw)*oz;goal.z=cz-Math.sin(yaw)*ox+Math.cos(yaw)*oz}};orbit.f(orbit.t);Object.assign(V,goal);shC.x=1e9;gather();kick();if(!first&&n===demoN)await dark(false)}
-async function toTitle(){if(GM.end&&GM.mode==='online')store.del('letzter');closeAll();if(NET.on)NET.close();location.hash&&history.replaceState(null,'',location.pathname+location.search);await dark(true);leaveGame();titleMenu();$('title').classList.add('on');$('shade').classList.add('on');resizeAll();await demo(Wd?WORLDS.indexOf(Wd):0,true);tStrip.set(titleW);await dark(false)}
+async function toTitle(){if(GM.end&&GM.mode==='online')RUNS.drop(NET.code);closeAll();if(NET.on)NET.close();location.hash&&history.replaceState(null,'',location.pathname+location.search);await dark(true);leaveGame();freshMenu();$('title').classList.add('on');$('shade').classList.add('on');resizeAll();await demo(Wd?WORLDS.indexOf(Wd):0,true);tStrip.set(titleW);await dark(false)}
 
 /* ---- Leute und Farben ---- */
 const BOTN=['Smilla','Jonte','Frida','Anouk','Levin','Matilda','Ruben','Ylva','Noah','Thea'];
@@ -2585,15 +2809,19 @@ function lengthPick(v,f){const w=el('<div></div>'),own=v!==72&&v!==200,box=el('<
 
 // Reihum oder gleichzeitig, dazu die Uhr. can = gleichzeitig ist hier möglich
 const LIMS=[[0,'Ohne'],[30,'30 s'],[60,'60 s'],[90,'90 s']];
-function modePick(o,can,f){const w=el('<div></div>'),lab=el('<div class="sublab"></div>'),how=el('<p class="note" style="margin-top:8px"></p>'),name=()=>{const s=o.sim&&can;lab.textContent=s?'Zeit je Runde':'Zeit je Zug';how.textContent=!can?'Gleichzeitig geht an einem Gerät nur mit einem Menschen. Online geht es mit allen.':s?'Jede Person bekommt pro Runde eine Karte. Wer einen Platz zuerst belegt, hat ihn.':'Wer anfängt, wird ausgelost.'};name();
-  w.append(seg([[0,'Reihum','nacheinander'],[1,'Gleichzeitig','alle auf einmal',!can]],can&&o.sim?1:0,v=>{o.sim=v;name();f()}),how,lab,seg(LIMS,o.lim||0,v=>{o.lim=v;f()}));return w}
+function modePick(o,can,f,days){const w=el('<div></div>'),lab=el('<div class="sublab"></div>'),how=el('<p class="note" style="margin-top:8px"></p>'),name=()=>{const s=o.sim&&can;lab.textContent=s?'Zeit je Runde':'Zeit je Zug';how.textContent=!can?'Gleichzeitig geht an einem Gerät nur mit einem Menschen. Online geht es mit allen.':s?'Jede Person bekommt pro Runde eine Karte. Wer einen Platz zuerst belegt, hat ihn.':'Wer anfängt, wird ausgelost.'};name();
+  w.append(seg([[0,'Reihum','nacheinander'],[1,'Gleichzeitig','alle auf einmal',!can]],can&&o.sim?1:0,v=>{o.sim=v;name();f()}),how);if(!o.wait||!days)w.append(lab,seg(LIMS,o.lim||0,v=>{o.lim=v;f()}));if(days)w.append(toggle('Partie über mehrere Tage','Ohne Uhr. Ihr könnt jederzeit gehen und später weiterspielen. Wer weg ist, wird nicht vom Computer ersetzt.',o.wait,v=>{o.wait=v?1:0;if(v)o.lim=0;f()}));return w}
+
+// Zusatzregel der Welt, nur auf Wunsch. map = -1: Zufall
+const ruleRow=(map,on,f)=>map>=0&&!RULES[map]?el('<div class="row"><div class="l">Zusatzregel<small>In dieser Welt gelten nur die normalen Regeln.</small></div></div>'):toggle(map<0?'Zusatzregel der Welt':`Zusatzregel: ${RTEXT[RULES[map]].n}`,map<0?'Fast jede Welt hat eine eigene kleine Regel, zum Beispiel einen Sandsturm. Aus: nur die normalen Regeln.':RTEXT[RULES[map]].t,on,f);
 
 /* ---- Runde an einem Gerät ---- */
 function openLocal(){const L=store.get('lokal')||{map:-1,len:72,pl:[{name:store.get('name')||'Spieler 1',c:0,bot:false},{name:'Smilla',c:2,bot:true}]};if(L.map>=WORLDS.length)L.map=-1;const q=sheet('Neue Runde',{side:1,foot:1,id:'lokal'}),sv=()=>store.set('lokal',L),hum=()=>L.pl.filter(p=>!p.bot).length===1;
   const draw=()=>{const st=q.body.scrollTop;q.body.innerHTML='';const g=grp('Wer spielt mit?',people(L.pl,{can:()=>true,kind:1,canRm:()=>L.pl.length>2,rm:i=>{L.pl.splice(i,1);sv();draw()},change:(i,w)=>{if(w==='kind'){const p=L.pl[i];if(p.bot&&/^Spieler \d$/.test(p.name))p.name=BOTN.find(n=>!L.pl.some(x=>x.name===n));else if(!p.bot&&BOTN.includes(p.name))p.name='Spieler '+(i+1)}sv();draw()}}));
     if(L.pl.length<6){const r=el('<div style="display:flex;gap:4px;margin-top:6px"></div>'),add=b=>{const n=b?BOTN.find(n=>!L.pl.some(x=>x.name===n)):'Spieler '+(L.pl.length+1);L.pl.push({name:n,c:freeC(L.pl),bot:b});sv();draw()};r.append(btn('Person',()=>add(false),'sub','plus'),btn('Computer',()=>add(true),'sub','plus'));g.append(r)}
-    q.body.append(...[g,grp('Welt',strip(L.map,i=>{L.map=i;sv()})),grp('Wie lang?',lengthPick(L.len,n=>{L.len=n;sv()})),grp('Wie spielt ihr?',modePick(L,hum(),sv)),hum()?null:el('<p class="note">Reicht das Gerät einfach weiter, wenn die nächste Person dran ist.</p>')].filter(Boolean));q.body.scrollTop=st};draw();
-  q.foot.append(btn('Runde starten',()=>{document.activeElement?.blur?.();const h=L.pl.find(p=>!p.bot);if(h&&!/^Spieler \d$/.test(h.name))store.set('name',h.name);const used=new Set;L.pl.forEach(p=>{if(used.has(p.c))p.c=freeC(L.pl);used.add(p.c)});sv();closeAll();const m=L.map<0?Math.random()*WORLDS.length|0:L.map;openGame(newGame(L.pl.map(p=>({name:p.name,c:p.c,bot:p.bot?1:0})),L.len,m,{sim:L.sim&&hum()?1:0,lim:L.lim||0}),'local')}))}
+    let rr=ruleRow(L.map,L.rule??0,v=>{L.rule=v?1:0;sv()});const wg=grp('Welt',strip(L.map,i=>{L.map=i;sv();const n=ruleRow(i,L.rule??0,v=>{L.rule=v?1:0;sv()});rr.replaceWith(n);rr=n}),rr);
+    q.body.append(...[g,wg,grp('Wie lang?',lengthPick(L.len,n=>{L.len=n;sv()})),grp('Wie spielt ihr?',modePick(L,hum(),sv)),hum()?null:el('<p class="note">Reicht das Gerät einfach weiter, wenn die nächste Person dran ist.</p>')].filter(Boolean));q.body.scrollTop=st};draw();
+  q.foot.append(btn('Runde starten',()=>{document.activeElement?.blur?.();const h=L.pl.find(p=>!p.bot);if(h&&!/^Spieler \d$/.test(h.name))store.set('name',h.name);const used=new Set;L.pl.forEach(p=>{if(used.has(p.c))p.c=freeC(L.pl);used.add(p.c)});sv();closeAll();const m=L.map<0?Math.random()*WORLDS.length|0:L.map;openGame(newGame(L.pl.map(p=>({name:p.name,c:p.c,bot:p.bot?1:0})),L.len,m,{sim:L.sim&&hum()?1:0,lim:L.lim||0,rule:L.rule??0}),'local')}))}
 
 /* ---- QR-Code für den Einladungslink ---- */
 function qr(text){const b=[...new TextEncoder().encode(text)],cap=[0,19,34,55,80,108],en=[0,7,10,15,20,26];let v=1;while(v<6&&b.length+2>cap[v])v++;if(v>5)return null;const n=17+4*v,bits=[],put=(x,l)=>{for(let i=l-1;i>=0;i--)bits.push(x>>i&1)};put(4,4);put(b.length,8);b.forEach(x=>put(x,8));put(0,Math.min(4,cap[v]*8-bits.length));while(bits.length%8)bits.push(0);const cw=[];for(let i=0;i<bits.length;i+=8)cw.push(parseInt(bits.slice(i,i+8).join(''),2));for(let p=0xEC;cw.length<cap[v];p^=0xFD)cw.push(p);
@@ -2616,26 +2844,29 @@ const needName=q=>{if(myName())return true;const i=q.body.querySelector('input[t
 function drawRoom(q){const r=NET.room,st=q.body.scrollTop;const act_=document.activeElement;if(act_&&q.body.contains(act_)&&act_.matches('input[type=text]')&&NET.on&&r){q.late=true;act_.addEventListener('blur',()=>setTimeout(()=>{if(q.late){q.late=false;drawRoom(q)}},30),{once:true});return}
   q.body.innerHTML='';q.foot.innerHTML='';
   if(!NET.on){q.title('Online mit Freunden');const cd=el('<div class="code"></div>');for(let i=0;i<6;i++){const x=el(`<input maxlength="6" inputmode="text" autocapitalize="characters" autocomplete="off" spellcheck="false" aria-label="Zeichen ${i+1}">`);x.value=q.want[i]||'';x.classList.toggle('f',!!x.value);cd.append(x)}const I=[...cd.children],val=()=>I.map(x=>x.value).join('');I.forEach((x,i)=>{x.oninput=()=>{const s=cleanCode(x.value);if(s.length>1){[...s].forEach((c,j)=>{if(I[i+j])I[i+j].value=c});I[Math.min(5,i+s.length)].focus()}else{x.value=s;if(s&&I[i+1])I[i+1].focus()}I.forEach(y=>y.classList.toggle('f',!!y.value));if(val().length===6&&myName())joinRoom(val())};x.onkeydown=e=>{if(e.key==='Backspace'&&!x.value&&I[i-1]){I[i-1].focus();I[i-1].value='';I[i-1].classList.remove('f')}if(e.key==='Enter')joinRoom(val())};x.onfocus=()=>x.select()});
-    q.body.append(grp('So heißt du im Spiel',nameField(q)),grp('Freunde einladen',el('<p class="note" style="margin-bottom:12px">Du öffnest einen Raum und verschickst den Code oder den Link. Bis zu sechs Leute spielen mit.</p>'),btn('Raum öffnen',()=>{if(needName(q))hostRoom()},'go')),grp('Code bekommen?',cd,btn('Beitreten',()=>joinRoom(val()),'go')),el('<p class="note">Kostenlos und ohne Konto. Die Züge laufen verschlüsselt über mehrere öffentliche Vermittlungsserver. Dafür gibt es keine Garantie, normalerweise merkst du davon nichts.</p>'));q.foot.style.display='none';return}
-  q.foot.style.display='';const up=NET.up,dot=`<i class="dot ${up>1?'ok':up?'mid':''}"></i>`;
-  if(!r){q.title('Raum '+NET.code);q.body.append(el(`<p style="display:flex;gap:10px;align-items:center">${dot}<span>${up?'Verbunden. Warte auf den Raum …':'Verbinde mit den Vermittlungsservern …'}</span></p>`),el(`<p class="note" style="margin-top:12px">${up?'Wenn nichts passiert: Stimmt der Code, und hat die einladende Person das Spiel noch offen?':'Das dauert meist ein bis drei Sekunden.'}</p>`));q.foot.append(btn('Abbrechen',()=>{if(store.get('letzter')?.code===NET.code)store.del('letzter');NET.close();q.want='';drawRoom(q)},'sub'));return}
+    q.body.append(grp('So heißt du im Spiel',nameField(q)),grp('Freunde einladen',el('<p class="note" style="margin-bottom:12px">Du öffnest einen Raum und verschickst den Code oder den Link. Bis zu sechs Leute spielen mit.</p>'),btn('Raum öffnen',()=>{if(needName(q))hostRoom()},'go')),grp('Code bekommen?',cd,btn('Beitreten',()=>joinRoom(val()),'go')),el('<p class="note">Kostenlos und ohne Konto. Eure Züge laufen verschlüsselt über den eigenen Spielserver von Atollo. Fällt er aus, springen zwei öffentliche Server ein.</p>'));q.foot.style.display='none';return}
+  q.foot.style.display='';const up=NET.up,own_=!!NET.srv?.ok,dot=`<i class="dot ${own_||up>1?'ok':up?'mid':''}"></i>`;
+  if(!r){q.title('Raum '+NET.code);q.body.append(el(`<p style="display:flex;gap:10px;align-items:center">${dot}<span>${up?'Verbunden. Warte auf den Raum …':'Verbinde mit dem Spielserver …'}</span></p>`),el(`<p class="note" style="margin-top:12px">${up?'Wenn nichts passiert: Stimmt der Code, und hat die einladende Person das Spiel noch offen?':'Das dauert meist ein bis drei Sekunden.'}</p>`));q.foot.append(btn('Abbrechen',()=>{RUNS.drop(NET.code);NET.close();q.want='';drawRoom(q)},'sub'));return}
   const host=NET.host,hn=r.seats.find(s=>s.id===r.host);q.title(host?'Dein Raum':`Raum von ${hn?hn.name:'Freunden'}`);
   const cd=el(`<div class="code" aria-label="Code ${NET.code}">${[...NET.code].map(c=>`<b>${c}</b>`).join('')}</div>`),L=linkOf(NET.code),web=location.protocol!=='file:',row=el('<div style="display:flex;flex-wrap:wrap;justify-content:center;gap:2px"></div>');if(web)row.append(btn('Link kopieren',async()=>{try{await navigator.clipboard.writeText(L);toast('Link kopiert. Schick ihn deinen Leuten.')}catch{prompt('Link zum Kopieren:',L)}},'sub','copy'));if(navigator.share&&web)row.append(btn('Teilen',()=>navigator.share({title:'Atollo',text:'Spiel mit! Code: '+NET.code,url:L}).catch(()=>{}),'sub','share'));
   if(web)row.append(btn('QR-Code',()=>{q.qr=!q.qr;drawRoom(q)},'sub','full'));else row.append(el('<p class="note">Du hast das Spiel als Datei geöffnet. Die anderen brauchen dieselbe Datei und geben dort den Code ein.</p>'));const g0=grp('',cd,row);if(q.qr&&web){const c=qrCanvas(L);if(c){const w=el('<div id="qr"></div>');w.append(c,el('<small class="note">Mit der Handykamera scannen</small>'));g0.append(w)}}q.body.append(g0);
   const own=i=>r.seats[i].id===NET.id&&!r.seats[i].bot;
   const g=grp('Wer ist da?');const copy=r.seats.map(s=>({...s}));const list=people(copy,{can:i=>own(i)||host&&r.seats[i].bot,sub:p=>p.bot?'Computer':p.id===r.host?(NET.isOn(p.id)?(p.id===NET.id?'du leitest den Raum':'leitet den Raum'):'gerade nicht verbunden'):p.id===NET.id?'du':NET.isOn(p.id)?'dabei':'gerade nicht verbunden',canRm:i=>host&&(r.seats[i].bot||r.seats[i].id!==NET.id),rm:i=>{const s=r.seats[i];r.seats.splice(i,1);if(!s.bot)NET.send({k:'kick'},s.id);NET.push()},change:i=>setSeat(i,copy[i].name,copy[i].c)});g.append(list);
   if(host&&r.seats.length<6)g.append(btn('Computer dazu',()=>{r.seats.push({id:'bot'+Date.now().toString(36),name:BOTN.find(n=>!r.seats.some(s=>s.name===n)),c:freeC(r.seats),bot:1});NET.push()},'sub','plus'));q.body.append(g);
-  if(host)q.body.append(grp('Welt',strip(r.map,i=>{r.map=i;NET.push()})),grp('Wie spielt ihr?',modePick(r,true,()=>{store.set('raumwahl',{sim:r.sim,lim:r.lim});NET.push()})),grp('Wie lang?',lengthPick(r.len,n=>{r.len=n;NET.push()})));else q.body.append(grp('Runde',el(`<div class="row"><div class="l">Welt</div><b>${r.map<0?'Zufall':WORLDS[r.map].name}</b></div>`),el(`<div class="row"><div class="l">Spielweise</div><b>${r.sim?'Gleichzeitig':'Reihum'}</b></div>`),el(`<div class="row"><div class="l">${r.sim?'Zeit je Runde':'Zeit je Zug'}</div><b>${r.lim?r.lim+' Sekunden':'Ohne Uhr'}</b></div>`),el(`<div class="row"><div class="l">Karten</div><b class="num">${r.len}</b></div>`)));
-  q.body.append(el(`<p class="note" style="display:flex;gap:9px;align-items:center">${dot}<span>${up?`Verbunden über ${pn(up,'Server','Server')}`:'Verbindung unterbrochen, versuche es weiter …'}</span></p>`));
-  if(host){const b=btn('Spiel starten',()=>startOnline());b.disabled=r.seats.length<2;q.foot.append(btn('Raum schließen',()=>q.close(),'sub'),b);if(r.seats.length<2)q.foot.prepend(el('<span class="note" style="flex:1;min-width:150px">Es fehlt noch jemand.</span>'))}else q.foot.append(el(`<span class="note" style="flex:1;min-width:150px">${hn?esc(hn.name):'Die Raumleitung'} startet das Spiel.</span>`),btn('Verlassen',()=>q.close(),'sub'));q.body.scrollTop=st}
+  const sv_=()=>store.set('raumwahl',{sim:r.sim,lim:r.lim,wait:r.wait,rule:r.rule});
+  if(host)q.body.append(grp('Welt',strip(r.map,i=>{r.map=i;NET.push()}),ruleRow(r.map,r.rule??0,v=>{r.rule=v?1:0;sv_();NET.push()})),grp('Wie spielt ihr?',modePick(r,true,()=>{sv_();if(r.wait)BELL.tell();NET.push()},!!NET.srv)),grp('Wie lang?',lengthPick(r.len,n=>{r.len=n;NET.push()})));else q.body.append(grp('Runde',el(`<div class="row"><div class="l">Welt</div><b>${r.map<0?'Zufall':WORLDS[r.map].name}</b></div>`),el(`<div class="row"><div class="l">Zusatzregel${r.rule&&RULES[r.map]?`<small>${RTEXT[RULES[r.map]].t}</small>`:''}</div><b>${!r.rule||r.map>=0&&!RULES[r.map]?'Keine':r.map<0?'An':RTEXT[RULES[r.map]].n}</b></div>`),el(`<div class="row"><div class="l">Spielweise</div><b>${r.sim?'Gleichzeitig':'Reihum'}</b></div>`),el(`<div class="row"><div class="l">${r.sim?'Zeit je Runde':'Zeit je Zug'}</div><b>${r.lim?r.lim+' Sekunden':'Ohne Uhr'}</b></div>`),...(r.wait?[el('<div class="row"><div class="l">Partie über mehrere Tage<small>Ihr könnt jederzeit gehen und später weiterspielen.</small></div><b>Ja</b></div>')]:[]),el(`<div class="row"><div class="l">Karten</div><b class="num">${r.len}</b></div>`)));
+  if(r.wait){const b=BELL.row();if(b)q.body.append(grp('Damit du nichts verpasst',b))}
+  q.body.append(el(`<p class="note" style="display:flex;gap:9px;align-items:center">${dot}<span>${own_?`Verbunden mit dem eigenen Server${up>1?`, dazu ${pn(up-1,'Ersatzserver','Ersatzserver')}`:''}`:up?`Verbunden über ${pn(up,'Ersatzserver','Ersatzserver')}`:'Verbindung unterbrochen, versuche es weiter …'}</span></p>`));
+  if(host){const b=btn('Spiel starten',()=>startOnline());b.disabled=r.seats.length<2;q.foot.append(btn('Raum schließen',()=>{RUNS.drop(NET.code);NET.wipe();q.close()},'sub'),b);if(r.seats.length<2)q.foot.prepend(el('<span class="note" style="flex:1;min-width:150px">Es fehlt noch jemand.</span>'))}else q.foot.append(el(`<span class="note" style="flex:1;min-width:150px">${hn?esc(hn.name):'Die Raumleitung'} startet das Spiel.</span>`),btn('Verlassen',()=>{RUNS.drop(NET.code);q.close()},'sub'));q.body.scrollTop=st}
 function setSeat(i,name,c){const r=NET.room,s=r.seats[i];if(!s)return;if(s.id===NET.id&&!s.bot){store.set('name',name);store.set('farbe',c)}if(NET.host){s.name=name;if(!r.seats.some((x,j)=>j!==i&&x.c===c))s.c=c;NET.push()}else{NET.send({k:'me',me:{name,c}},r.host);s.name=name}}
-async function hostRoom(){await NET.open(newCode(),true);const w=store.get('raumwahl',{});NET.room={host:NET.id,ep:1,ph:'lobby',map:-1,len:72,sim:w.sim??1,lim:w.lim||0,seats:[{id:NET.id,name:myName(),c:store.get('farbe')??0}]};history.replaceState(null,'','#'+NET.code);NET.push();isOpen('raum')?.draw()}
+async function hostRoom(){await NET.open(newCode(),true);const w=store.get('raumwahl',{});NET.room={host:NET.id,ep:1,ph:'lobby',map:-1,len:72,sim:w.sim??1,lim:w.lim||0,wait:NET.srv&&w.wait?1:0,rule:w.rule??0,seats:[{id:NET.id,name:myName(),c:store.get('farbe')??0}]};history.replaceState(null,'','#'+NET.code);NET.push();isOpen('raum')?.draw()}
 async function joinRoom(code){code=cleanCode(code);const q=isOpen('raum');if(code.length!==6){toast('Der Code hat sechs Buchstaben.');return}if(q)q.want=code;if(q&&!needName(q))return;
-  const old=store.get('leitung');history.replaceState(null,'','#'+code);
-  // Raumleitung hat neu geladen: Stand wieder aufnehmen
-  if(old&&old.code===code&&Date.now()-old.at<9e5&&old.S){await NET.open(code,true);NET.room=old.room;NET.room.host=NET.id;NET._seq=(old.q||0);NET.room.ph=old.S.ph==='end'?'lobby':'game';if(old.S.ph!=='end'){closeKeep();openGame(old.S,'online');netLine();return}q?.draw();return}
-  await NET.open(code,false);isOpen('raum')?.draw()}
-function startOnline(){const r=NET.room;if(!NET.host||r.seats.length<2)return;const m=r.map<0?Math.random()*WORLDS.length|0:r.map;const s=newGame(r.seats.map(p=>({name:p.name,c:p.c,bot:p.bot?1:0,id:p.id})),r.len,m,{sim:r.sim?1:0,lim:r.lim||0});r.ph='game';NET._seq++;NET._log=[];closeKeep();NET.state=()=>S;S=s;store.set('letzter',{code:NET.code,t:Date.now()});NET.push();NET.snap();openGame(s,'online').then(()=>{keep();netLine()})}
+  let old=store.get('leitung');history.replaceState(null,'','#'+code);
+  // Raumleitung hat neu geladen: Stand wieder aufnehmen. Bei einer Partie über Tage weiß der Server mehr als dieses Gerät
+  if(old&&(old.code!==code||!old.S||Date.now()-old.at>(old.room.wait?30*864e5:9e5)))old=null;
+  if(old&&!old.room.wait){await NET.open(code,true);NET.room=old.room;NET.room.host=NET.id;NET._seq=(old.q||0);NET.room.ph=old.S.ph==='end'?'lobby':'game';if(old.S.ph!=='end'){closeKeep();openGame(old.S,'online');netLine();return}q?.draw();return}
+  await NET.open(code,false,old?{r:old.room,q:old.q||0,S:old.S.ph==='end'&&old.room.ph!=='game'?null:old.S}:null);isOpen('raum')?.draw()}
+function startOnline(){const r=NET.room;if(!NET.host||r.seats.length<2)return;const m=r.map<0?Math.random()*WORLDS.length|0:r.map;const s=newGame(r.seats.map(p=>({name:p.name,c:p.c,bot:p.bot?1:0,id:p.id})),r.len,m,{sim:r.sim?1:0,lim:r.wait?0:r.lim||0,wait:r.wait?1:0,rule:r.rule??0});r.ph='game';NET._seq++;NET._log=[];closeKeep();NET.state=()=>S;S=s;RUNS.put();NET.push();NET.snap();openGame(s,'online').then(()=>{keep();netLine();if(s.wait)BELL.offer()})}
 function netLine(){if(GM.mode!=='online'){$('nete').innerHTML='';return}const off=!NET.up;$('nete').innerHTML=off?'<i class="dot"></i>Verbindung unterbrochen, ich versuche es weiter':''}
 NET.state=()=>S;NET.left=()=>GM.tl?Math.max(0,Math.round(GM.tl.t1-performance.now())):null;
 const seat=f=>S?S.pl.findIndex(x=>x.id===f):-1;
@@ -2643,12 +2874,15 @@ NET.hook=(e,m)=>{const q=isOpen('raum');
   if(e==='see'){if(GM.mode==='online')onSee(seat(m.f),m.w,m.tn);return}
   if(e==='ping'){if(GM.mode==='online')onPing(seat(m.f),m.x,m.z);return}
   if(e==='nope'){if(GM.pend&&GM.pend.n===m.n)refused();return}
-  if(e==='link'||e==='peers'){netLine();if(q&&(e==='link'||NET.room))q.draw();if(S&&GM.mode==='online')rail();return}
-  if(e==='room'){if(NET.room.ph==='lobby'&&GM.mode==='online'&&GM.end&&!NET.host)backToLobby();else if(q)q.draw();else if(NET.room.ph==='lobby'&&GM.mode==null&&NET.on)openOnline();return}
+  if(e==='link'||e==='peers'){netLine();if(q&&(e==='link'||NET.room))q.draw();if(S&&GM.mode==='online'){rail();absence()}if(e==='link'&&NET.srv?.ok&&!NET._told){NET._told=true;if(NET.room)BELL.tell()}if(!NET.srv?.ok)NET._told=false;return}
+  if(e==='word')return BELL.got(m);
+  if(e==='room'){const w=NET.room.wait&&NET.room.seats.some(s=>s.id===NET.id);if(w&&NET._rung!==NET.code+NET.id){NET._rung=NET.code+NET.id;BELL.tell()}if(NET.room.ph==='lobby')RUNS.put();if(NET.room.ph==='lobby'&&GM.mode==='online'&&GM.end&&!NET.host)backToLobby();else if(q)q.draw();else if(NET.room.ph==='lobby'&&GM.mode==null&&NET.on)openOnline();return}
   if(e==='host'){if(NET.host){toast('Du leitest jetzt den Raum.');NET._log=[];
       // Was ich eben noch bei der alten Leitung angefragt habe, entscheide ich jetzt selbst
       if(S){keep();const x=GM.pend;GM.pend=null;if(x&&x.n===(S.sim?S.h[x.p].n:S.n))order(x.a);else if(S.sim){if(x)settleSim()}else if(!GM.run)settle();simBots()}}if(q)q.draw();return}
-  if(e==='snap'){if(!m.S){if(q)q.draw();return}GM.pend=null;const soft=!!S&&GM.mode==='online'&&S.map===m.S.map;closeAll2();store.set('letzter',{code:NET.code,t:Date.now()});openGame(m.S,'online',{soft,tl:m.tl}).then(netLine);if(!m.S.pl.some(p=>p.id===NET.id))toast('Das Spiel läuft schon. Du schaust zu.');return}
+  if(e==='snap'){if(!m.S){if(q)q.draw();return}GM.pend=null;const soft=!!S&&GM.mode==='online'&&S.map===m.S.map;closeAll2();const in_=m.S.pl.some(p=>p.id===NET.id&&!p.bot);if(in_){RUNS.put();isOpen('platz')?.close(true)}openGame(m.S,'online',{soft,tl:m.tl}).then(()=>{netLine();if(!in_){if(!soft)openSeats()}else if(S&&S.wait&&S.ph!=='end')BELL.offer()});return}
+  // Jemand möchte auf einen freien Platz
+  if(e==='sit'){if(S&&seatTo(m.id,m.f,m.name)){toast(`${esc(S.pl.find(p=>p.id===m.f).name)} spielt jetzt mit.`,2200);spreadSeat();drawRail();if(S.sim)settleSim();else if(!GM.run)settle()}else NET.snap(m.f);return}
   if(e==='do'){if(!S)return NET.need(true);if(!S.sim)GM.pend=null;if(m.n!==S.n||!step(m.p,m.a)||stamp(S)!==m.st){NET._ask=0;NET.need(true)}return}
   // Wunsch eines Gasts: nur für den eigenen Platz und nur, wenn er zum aktuellen Schritt gehört
   if(e==='act'){const p=m.p;if(!S||!S.pl[p]||S.pl[p].id!==m.f||m.n!==(S.sim?S.h[p].n:S.n)||!S.sim&&S.cur!==p)return;if(!commit(p,m.a))NET.send({k:'nope',n:m.n},m.f);return}
@@ -2657,7 +2891,7 @@ NET.hook=(e,m)=>{const q=isOpen('raum');
   if(e==='me'){const r=NET.room,s=r&&r.seats.find(x=>x.id===m.f);if(!s||r.ph!=='lobby')return;s.name=String(m.me.name||s.name).slice(0,14);const c=m.me.c;if(Number.isInteger(c)&&c>=0&&c<10&&!r.seats.some(x=>x!==s&&x.c===c))s.c=c;NET.push();return}
   if(e==='bye'){const r=NET.room;if(!r)return;const s=r.seats.find(x=>x.id===m);if(!s)return;toast(`${esc(s.name)} ist gegangen.`,1900);if(NET.host&&r.ph==='lobby'){r.seats=r.seats.filter(x=>x!==s);NET.push()}else if(S)rail();return}
   if(e==='say'){const p=S?S.pl.findIndex(x=>x.id===m.f):-1,x=PHR[m.x];if(!x)return;AUD.fx('chat');if(p>=0)bubble(p,x);return}
-  if(e==='no'){toast('Der Raum ist schon voll.');NET.close();q&&q.draw();return}if(e==='kick'){NET.close();store.del('letzter');toast('Du bist nicht mehr in diesem Raum.');if(GM.mode==='online')toTitle();else q&&q.draw();return}
+  if(e==='no'){toast('Der Raum ist schon voll.');NET.close();q&&q.draw();return}if(e==='kick'){RUNS.drop(NET.code);NET.close();toast('Du bist nicht mehr in diesem Raum.');if(GM.mode==='online')toTitle();else q&&q.draw();return}
   if(e==='version'&&!(performance.now()-NET._vt<15000)){NET._vt=performance.now();toast('Jemand spielt mit einer anderen Version. Bitte ladet alle die Seite neu.',4200)}};
 const closeAll2=()=>{keepNet=true;sheets.filter(q=>q.id==='raum'||q.id==='ende').forEach(q=>q.close(true));keepNet=false};
 function backToLobby(){closeKeep();GM.end=false;leaveGame();$('title').classList.add('on');$('shade').classList.add('on');demo(Wd?WORLDS.indexOf(Wd):0).then(()=>openOnline())}
@@ -2669,13 +2903,14 @@ function openChat(){const q=sheet('Zuruf',{id:'chat'});const g=el('<div style="d
 function openSettings(){if(isOpen('set'))return;const q=sheet('Einstellungen',{id:'set'}),b=q.body;const s=(k,t,n)=>slider(t,CFG[k],v=>setCfg(k,v),()=>n&&AUD.fx(n));
   b.append(grp('Ton',s('master','Gesamt','ui'),s('music','Musik'),s('sfx','Effekte','place'),s('amb','Umgebung')),
     grp('Wertung erklären',seg([['kurz','Kurz','nur das Ergebnis'],['lang','Ausführlich','mit Rechnung'],['warten','Bis ich tippe','bleibt stehen']],CFG.explain,v=>setCfg('explain',v))),
-    grp('Bild',seg([['auto','Auto'],['low','Niedrig'],['mid','Mittel'],['high','Hoch'],['ultra','Ultra']],CFG.quality,v=>setCfg('quality',v)),el('<p class="note" style="margin:8px 0 6px">Auto senkt die Qualität von selbst, wenn es ruckelt.</p>'),toggle('Kinolook','Tiefenschärfe, Filmkorn und stärkeres Leuchten',CFG.film,v=>setCfg('film',v)),toggle('Kamera folgt dem Spiel','Fährt zu neuen Karten und Wertungen',CFG.follow,v=>setCfg('follow',v)),toggle('Farbmarken über Figuren','Zeigt immer, wem eine Figur gehört',CFG.owners,v=>setCfg('owners',v)),toggle('Bewegung','Aus: weniger Animationen, ruhigeres Bild',CFG.motion,v=>setCfg('motion',v))),el(`<p class="note">Fassung ${VERSION}. Online brauchen alle dieselbe Fassung. Neu laden holt immer die neueste.</p>`))}
+    grp('Bild',seg([['auto','Auto'],['low','Niedrig'],['mid','Mittel'],['high','Hoch'],['ultra','Ultra']],CFG.quality,v=>setCfg('quality',v)),el('<p class="note" style="margin:8px 0 6px">Auto senkt die Qualität von selbst, wenn es ruckelt.</p>'),toggle('Kinolook','Tiefenschärfe, Filmkorn und stärkeres Leuchten',CFG.film,v=>setCfg('film',v)),toggle('Kamera folgt dem Spiel','Fährt zu neuen Karten und Wertungen',CFG.follow,v=>setCfg('follow',v)),toggle('Farbmarken über Figuren','Zeigt immer, wem eine Figur gehört',CFG.owners,v=>setCfg('owners',v)),toggle('Bewegung','Aus: weniger Animationen, ruhigeres Bild',CFG.motion,v=>setCfg('motion',v))),...[BELL.row(),appRow()].some(Boolean)?[grp('Dieses Gerät',BELL.row(),appRow())]:[],el(`<p class="note">Fassung ${VERSION}. Online brauchen alle dieselbe Fassung. Neu laden holt immer die neueste.</p>`))}
 cfgHooks.push((k,v)=>{if(k==='quality'){RES=1;store.del('res');DYN.done=DYN.noRes=false;DYN.t=null;if(v==='auto')store.del('tier');regrade()}if(k==='owners')syncPins();kick()});
 
 /* ---- Regeln ---- */
 function openRules(){if(isOpen('regeln'))return;const q=sheet('So geht’s',{id:'regeln'});const li=(i,h)=>`<li>${ic(i)}<div>${h}</div></li>`;
   q.body.innerHTML=`<section class="grp"><h3>Ein Zug hat drei Schritte</h3><ol class="rl">${li('E','<b>Karte ziehen.</b> Tippe auf den Stapel.')}${li('cw','<b>Karte anlegen.</b> Tippe einen leuchtenden Platz an und dreh sie, bis sie dir gefällt. Land muss an Land, Wasser an Wasser und Brücke an Brücke liegen.')}${li('user','<b>Figur aufstellen, wenn du magst.</b> Nur auf die Karte, die du gerade gelegt hast, und nur, wenn auf diesem Gebiet noch niemand steht. Du hast sieben Figuren.')}</ol></section>
   <section class="grp"><h3>Reihum oder gleichzeitig</h3><ul class="rl">${li('clock','<b>Reihum</b> macht eine Person nach der anderen ihren Zug.')}${li('users','<b>Gleichzeitig</b> bekommt in jeder Runde jede Person eine Karte, und alle legen, wann sie wollen. Wer einen Platz zuerst belegt, hat ihn. Sind alle fertig, kommt die nächste Runde.')}${li('eye','Online siehst du, wohin die anderen gerade ihre Karte halten. Mit langem Drücken oder Rechtsklick zeigst du ihnen eine Stelle auf dem Brett.')}</ul></section>
+  <section class="grp"><h3>Zusatzregeln, wenn ihr mögt</h3><p class="note" style="margin-bottom:12px">Beim Aufstellen einer Runde könnt ihr sie einschalten. Sonst gelten nur die normalen Regeln.</p><ul class="rl">${RULES.map((r,i)=>r&&li(RTEXT[r].i,`<b>${WORLDS[i].name}: ${RTEXT[r].n}.</b> ${RTEXT[r].t}`)).filter(Boolean).join('')}</ul></section>
   <section class="grp"><h3>Dafür gibt es Punkte</h3><table class="tb"><thead><tr><th>Gebiet</th><th>fertig</th><th>am Schluss unfertig</th></tr></thead><tbody>
   <tr><td>Insel</td><td style="font-weight:500;font-size:1rem">2 je Karte<br>2 je Truhe</td><td style="font-weight:500;font-size:1rem">1 je Karte<br>1 je Truhe</td></tr><tr><td>Brücke</td><td style="font-weight:500;font-size:1rem">1 je Karte</td><td style="font-weight:500;font-size:1rem">1 je Karte</td></tr><tr><td>Leuchtturm</td><td style="font-weight:500;font-size:1rem">${LIGHT}</td><td style="font-weight:500;font-size:1rem">2 je belegter Karte</td></tr><tr><td>Gewässer</td><td style="font-weight:500;font-size:1rem">1 je Karte<br>3 je fertiger Insel am Ufer</td><td style="font-weight:500;font-size:1rem">3 je fertiger Insel am Ufer</td></tr></tbody></table></section>
   <section class="grp"><h3>Wann ist etwas fertig?</h3><ul class="rl">${li('I','Eine <b>Insel</b>, wenn ihr Ufer rundum geschlossen ist.')}${li('R','Eine <b>Brücke</b>, wenn sie an beiden Enden irgendwo ankommt.')}${li('L','Ein <b>Leuchtturm</b>, wenn alle acht Felder um ihn herum belegt sind.')}${li('W','Ein <b>Gewässer</b>, wenn es ringsum eingeschlossen ist.')}</ul></section>
@@ -2684,22 +2919,81 @@ function openRules(){if(isOpen('regeln'))return;const q=sheet('So geht’s',{id:
 
 /* ---- Punkteverlauf ---- */
 function evRow(e,name){const b=el(`<button class="ev ${e.w.length?'':'z'}">${ic(e.k)}<span><b>${titel(e)}</b><small>${formel(e)}${Object.keys(e.c).length?'':'. Niemand stand hier.'}${Object.keys(e.c).length>1?(e.w.length>1?'. Gleichstand.':`. Mehrheit: ${nm(e.w[0])}.`):''}</small></span><span class="p num">${e.w.map(p=>`<span><i class="sw" style="--c:${colOf(p)}"></i>${name?`<em>${nm(p)}</em>`:''}+${e.v}</span>`).join('')||'<span>0</span>'}</span></button>`);b.onclick=()=>{if(W<=760)closeAll();showEv(e)};return b}
-async function showEv(e){const F=featAt(e);if(!F)return;AUD.fx('ui');killRegs();clearInfo();pads();focusTiles([...F.tiles]);const h=region(Z.tiles,F.ids,e.k,e.w.length?e.w.map(colOf):'#ffffff',{});setTimeout(()=>h.kill(),3600)}
+async function showEv(e){const F=featAt(e);if(!F){if(e.at&&Z.tiles[e.at]){AUD.fx('ui');clearInfo();pads();focusTiles([e.at]);const[x,y]=xy(e.at);puff(x*100,y*100,e.k==='S'?'#ffc24a':'#ff5a1e',1200)}return}AUD.fx('ui');killRegs();clearInfo();pads();focusTiles([...F.tiles]);const h=region(Z.tiles,F.ids,e.k,e.w.length?e.w.map(colOf):'#ffffff',{});setTimeout(()=>h.kill(),3600)}
 function openLog(){if(!S)return;const o=isOpen('verlauf');if(o)return o.close();const q=sheet('Punkteverlauf',{side:1,id:'verlauf'}),n=GM.q.length||GM.run?S.log.filter(e=>!GM.q.some(s=>s.ev.includes(e))):S.log;if(!n.length){q.body.append(el('<p class="note">Noch ist nichts gewertet. Sobald ein Gebiet fertig wird, steht hier die Rechnung dazu.</p>'));return}
   q.body.append(el('<p class="note" style="margin-bottom:10px">Tippe auf einen Eintrag, um das Gebiet auf dem Brett zu sehen.</p>'));let tn=null;[...n].reverse().forEach(e=>{const k=e.e?'e':e.tn;if(k!==tn){tn=k;q.body.append(el(`<h3 style="margin:16px 0 4px;font-size:1.02rem">${e.e?'Schlusswertung':S.sim?`Runde ${e.tn}`:`Zug ${e.tn}, ${nm(e.by)}`}</h3>`))}q.body.append(evRow(e))})}
-const KIN=[['I','Inseln'],['R','Brücken'],['L','Leuchttürme'],['W','Gewässer'],['E','Schluss']];
-function openPlayer(p){if(!S||isOpen('spieler'))return;const q=sheet(S.pl[p].name,{id:'spieler',side:1}),n=GM.run||GM.q.length?S.log.length-GM.q.reduce((a,s)=>a+s.ev.length,0):1e9,k=byKind(S,p,n);q.body.append(grp(`${Z.pl[p].score} Punkte`,...KIN.map(([i,t])=>el(`<div class="row">${ic(i,'')}<div class="l">${t}</div><b class="num">${k[i]}</b></div>`))));
+const KINDS=[['I','Inseln'],['R','Brücken'],['L','Leuchttürme'],['W','Gewässer'],['X','Weltregel'],['E','Schluss']],kin=()=>KINDS.filter(k=>k[0]!=='X'||S.rule==='schatz'||S.rule==='chips').map(k=>k[0]==='X'?[S.rule==='schatz'?'S':'C',S.rule==='schatz'?'Schätze':'Chips','X']:[k[0],k[1],k[0]]);
+function openPlayer(p){if(!S||isOpen('spieler'))return;const q=sheet(S.pl[p].name,{id:'spieler',side:1}),n=GM.run||GM.q.length?S.log.length-GM.q.reduce((a,s)=>a+s.ev.length,0):1e9,k=byKind(S,p,n);q.body.append(grp(`${Z.pl[p].score} Punkte`,...kin().map(([i,t,q])=>el(`<div class="row">${ic(i,'')}<div class="l">${t}</div><b class="num">${k[q]}</b></div>`))));
   const F=[],seen=new Set();for(const id in figs){const f=figs[id];if(f.p!==p||seen.has(id))continue;const I=inspect(Z,f.k,f.s);I.F.ids.forEach(x=>seen.add(x));F.push([I,f])}
   q.body.append(grp(`Auf dem Brett: ${pn(FL-Z.pl[p].fl,'Figur','Figuren')}`,...(F.length?F.map(([I,f])=>{const b=el(`<button class="ev">${ic(I.k)}<span><b>${NAME[I.k]}</b><small>${I.k==='L'?`${I.n-1} von 8 Feldern belegt`:pn(I.open,'offene Stelle','offene Stellen')}${I.w.includes(p)?'':'. Hier hat jemand anderes mehr Figuren.'}</small></span><span class="p num"><span>${I.w.includes(p)?I.now.v:0}</span></span></button>`);b.onclick=()=>{if(W<=760)closeAll();showEv({at:f.k+'|'+f.s,k:I.k,w:[p]})};return b}):[el('<p class="note">Gerade steht keine Figur auf dem Brett.</p>')]),F.length?el('<p class="note" style="margin-top:8px">Rechts steht, was das Gebiet bei Spielende wert wäre.</p>'):null))}
 
 /* ---- Endstand ---- */
 function showEnd(){calm();if(isOpen('ende'))return;acts(['Endstand zeigen',showEnd,'go']);deckVis(true);say();const O=S.pl.map((p,i)=>i).sort((a,b)=>S.pl[b].score-S.pl[a].score),m=S.pl[O[0]].score,w=O.filter(p=>S.pl[p].score===m);AUD.fx('win');keep();
-  const q=sheet('Endstand',{id:'ende',foot:1,quiet:1});const t=`<table class="tb num"><thead><tr><th></th>${KIN.map(([i,n])=>`<th title="${n}" aria-label="${n}">${ic(i)}</th>`).join('')}<th>Summe</th></tr></thead><tbody>${O.map(p=>{const k=byKind(S,p);return`<tr class="${w.includes(p)?'win':''}"><td><i class="sw" style="--c:${colOf(p)}"></i>${nm(p)}</td>${KIN.map(([i])=>`<td style="font-weight:500;font-size:1rem">${k[i]}</td>`).join('')}<td>${S.pl[p].score}</td></tr>`}).join('')}</tbody></table>`;
+  const q=sheet('Endstand',{id:'ende',foot:1,quiet:1});const t=`<table class="tb num"><thead><tr><th></th>${kin().map(([i,n])=>`<th title="${n}" aria-label="${n}">${ic(i)}</th>`).join('')}<th>Summe</th></tr></thead><tbody>${O.map(p=>{const k=byKind(S,p);return`<tr class="${w.includes(p)?'win':''}"><td><i class="sw" style="--c:${colOf(p)}"></i>${nm(p)}</td>${kin().map(([,,i])=>`<td style="font-weight:500;font-size:1rem">${k[i]}</td>`).join('')}<td>${S.pl[p].score}</td></tr>`}).join('')}</tbody></table>`;
   const wn=w.map(nm);q.body.innerHTML=`<div class="podium"><h3>${wn.length>1?wn.slice(0,-1).join(', ')+' und '+wn.at(-1)+' gewinnen':wn[0]+' gewinnt'}</h3><p class="note" style="margin:6px auto 0">${wn.length>1?`Alle mit ${pts(m)}.`:O[1]!=null?`${pts(m)}, das sind ${m-S.pl[O[1]].score} mehr als ${nm(O[1])}.`:''}</p></div>${t}`;
-  const S0=S,again=()=>{if(GM.mode==='local'){closeAll();const L=store.get('lokal');openGame(newGame(S0.pl.map(p=>({name:p.name,c:p.c,bot:p.bot})),S0.len,L&&L.map<0?Math.random()*WORLDS.length|0:S0.map,{sim:S0.sim,lim:S0.lim}),'local')}else if(NET.host){NET.room.ph='lobby';store.del('leitung');NET.push();backToLobby()}};
+  const S0=S,again=()=>{if(GM.mode==='local'){closeAll();const L=store.get('lokal');openGame(newGame(S0.pl.map(p=>({name:p.name,c:p.c,bot:p.bot})),S0.len,L&&L.map<0?Math.random()*WORLDS.length|0:S0.map,{sim:S0.sim,lim:S0.lim,rule:S0.rule?1:0}),'local')}else if(NET.host){NET.room.ph='lobby';store.del('leitung');NET.push();backToLobby()}};
   q.foot.append(btn('Zum Start',()=>toTitle(),'sub'),btn('Verlauf',()=>{q.close(true);openLog()},'sub','list'));if(GM.mode==='local'||NET.host)q.foot.append(btn(GM.mode==='local'?'Nochmal':'Neue Runde',again));else q.foot.append(el('<span class="note">Die Raumleitung kann eine neue Runde öffnen.</span>'));const bb=boardBox();frameBox(bb,{min:620,p:1.0})}
-function askLeave(){if(GM.end||S?.ph==='end')return toTitle();const on=GM.mode==='online',q=sheet(on?'Raum verlassen?':'Runde verlassen?',{id:'weg',foot:1});q.body.append(el(`<p>${on?(NET.host?'Die anderen können weiterspielen, das nächste Gerät übernimmt die Leitung.':'Die anderen spielen weiter. Mit dem Code kommst du jederzeit zurück.'):'Der Stand ist gespeichert. Auf dem Startbild geht es mit „Runde fortsetzen“ genau hier weiter.'}</p>`));q.foot.append(btn('Weiterspielen',()=>q.close(),'sub'),btn('Verlassen',()=>{if(on&&NET.host&&S.pl.some(p=>!p.bot&&p.id!==NET.id&&NET.isOn(p.id)))store.del('leitung');toTitle()}))}
+function askLeave(){if(GM.end||S?.ph==='end')return toTitle();const on=GM.mode==='online',q=sheet(on?'Raum verlassen?':'Runde verlassen?',{id:'weg',foot:1});q.body.append(el(`<p>${on?(S.wait?'Die Partie bleibt gespeichert. Du findest sie auf dem Startbild und kannst jederzeit weiterspielen.':NET.host?'Die anderen können weiterspielen, das nächste Gerät übernimmt die Leitung.':'Die anderen spielen weiter. Auf dem Startbild kommst du jederzeit zurück.'):'Der Stand ist gespeichert. Auf dem Startbild geht es mit „Runde fortsetzen“ genau hier weiter.'}</p>`));q.foot.append(btn('Weiterspielen',()=>q.close(),'sub'),btn('Verlassen',()=>{if(on&&NET.host&&S.pl.some(p=>!p.bot&&p.id!==NET.id&&NET.isOn(p.id)))store.del('leitung');toTitle()}))}
 function buildTools(){const t=$('tools');t.innerHTML='';const L=[['list','Punkteverlauf',openLog],['help','So geht’s',openRules],['gear','Einstellungen',openSettings],['exit','Runde verlassen',askLeave]];if(GM.mode==='online')L.unshift(['chat','Zuruf',openChat]);L.forEach(([i,l,f])=>{const b=el(`<button class="icb" aria-label="${l}" title="${l}">${ic(i)}</button>`);b.onclick=()=>{AUD.fx('ui');f()};t.append(b)})}
+
+/* =====================================================================
+   PARTIEN ÜBER TAGE — meine laufenden Räume, „Du bist dran“ aufs Gerät
+   und Atollo als App auf dem Startbildschirm.
+   ===================================================================== */
+const HTTP=MYSRV.replace(/^ws/,'http'),STAND=matchMedia('(display-mode:standalone),(display-mode:fullscreen)').matches||navigator.standalone===true,IOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;
+
+/* ---- Räume, in denen ich mitspiele. Partien über mehrere Tage bleiben 30 Tage in der Liste, andere drei Stunden ---- */
+const RUNS={now:{},
+  all(){const t=Date.now();return store.get('partien',[]).filter(x=>x&&x.code&&t-x.t<(x.wait?30*864e5:108e5))},
+  save(L){store.set('partien',L.slice(0,8))},
+  put(){const r=NET.room;if(!NET.on||!r||!r.seats.some(q=>q.id===NET.id))return;const x={code:NET.code,ort:NET.ort,id:NET.id,t:Date.now(),wait:r.wait?1:0,ph:r.ph,who:r.seats.filter(q=>q.id!==NET.id).map(q=>q.name)};
+    RUNS.save([x,...RUNS.all().filter(q=>q.code!==x.code)]);if(self.caches)caches.open('atollo-raeume').then(c=>c.put('./raum/'+x.ort,new Response(JSON.stringify({code:x.code,who:x.who})))).catch(()=>{})},
+  drop(code){RUNS.save(RUNS.all().filter(q=>q.code!==code));delete RUNS.now[code]},
+  // Den Server fragen, wo ich dran bin
+  async ask(){const L=RUNS.all();if(!L.length||!HTTP||!NET.able())return false;try{const a=await(await fetch(HTTP+'/partien?q='+L.map(x=>x.ort+'.'+x.id).join(','),{cache:'no-store'})).json();for(const q of a){const x=L.find(x=>x.ort===q.r);if(!x)continue;
+      // Der Raum wurde geschlossen, der Server weiß nichts mehr davon
+      if(x.wait&&!q.zeit&&!q.da&&Date.now()-x.t>6e4)RUNS.drop(x.code);else RUNS.now[x.code]=q}return true}catch{return false}},
+  text(x){const q=RUNS.now[x.code],w=x.who.length?' mit '+und(x.who.map(esc)):'';if(q&&q.zeit){if(q.ende)return`Fertig gespielt${w}`;if(q.dran)return`<b>Du bist dran!</b> Runde${w}`}return x.ph==='lobby'?`Warteraum${w}`:`Runde${w} läuft`}};
+
+/* ---- Bescheid aufs Gerät ---- */
+const BELL={on:!!store.get('glocke'),sub:null,ack:null,
+  // ja = geht hier, app = auf dem iPhone erst vom Startbildschirm aus, nein = geht hier nicht
+  can(){if(!HTTP||!NET.able())return'nein';if('serviceWorker'in navigator&&'PushManager'in self&&'Notification'in self)return'ja';return IOS&&!STAND?'app':'nein'},
+  async reg(){await navigator.serviceWorker.register('sw.js');return navigator.serviceWorker.ready},
+  async subscribe(){const r=await BELL.reg(),{k}=await(await fetch(HTTP+'/glocke',{cache:'no-store'})).json(),key=Uint8Array.from(atob(k.replace(/-/g,'+').replace(/_/g,'/')),c=>c.charCodeAt(0));let s=await r.pushManager.getSubscription();
+    const o=s&&s.options&&s.options.applicationServerKey;if(o&&new Uint8Array(o).join()!==key.join()){await s.unsubscribe();s=null}return(s||await r.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:key})).toJSON()},
+  async set(v){if(!v){BELL.on=false;store.set('glocke',false);NET.srv?.word({t:'glocke',sub:null});try{(await(await navigator.serviceWorker.getRegistration())?.pushManager.getSubscription())?.unsubscribe()}catch{}return true}
+    let p='denied';try{p=await Notification.requestPermission()}catch{}if(p!=='granted'){toast(p==='denied'?'Dein Browser blockt Mitteilungen für diese Seite. Erlaube sie in den Einstellungen des Browsers.':'Ohne deine Erlaubnis geht es nicht.',4200);return false}
+    try{BELL.sub=await BELL.subscribe()}catch(e){console.info('Bescheid',e.message);toast('Das hat gerade nicht geklappt. Versuch es später noch einmal.',3200);return false}
+    BELL.on=true;store.set('glocke',true);return BELL.tell()},
+  // Dem Server sagen, wohin der Bescheid gehen soll. Das gilt je Raum und nur für Partien über mehrere Tage
+  async tell(){if(!BELL.on)return false;if(!NET.on||!NET.room?.wait||!NET.srv?.ok)return true;try{BELL.sub=BELL.sub||await BELL.subscribe()}catch{return false}return new Promise(r=>{BELL.ack=r;NET.srv.word({t:'glocke',sub:BELL.sub});setTimeout(()=>r(false),6000)})},
+  got(j){if(j.t==='glocke'&&BELL.ack){BELL.ack(!!j.ok);BELL.ack=null}},
+  // Schalter für Warteraum und Einstellungen
+  row(){const c=BELL.can();if(c==='nein')return null;if(c==='app')return el(`<div class="row"><div class="l">Bescheid, wenn du dran bist<small>${APPTIPP} Von dort aus kannst du den Bescheid einschalten.</small></div></div>`);
+    const r=toggle('Bescheid, wenn du dran bist','Eine Mitteilung auf dieses Gerät, auch wenn das Spiel zu ist',BELL.on,async v=>{const ok=await BELL.set(v);if(v&&ok)toast('Alles klar, du bekommst Bescheid.');if(v&&!ok){BELL.on=false;store.set('glocke',false);r.replaceWith(BELL.row())}});return r},
+  // Einmal fragen, wenn eine Partie über mehrere Tage beginnt
+  offer(){if(BELL.on||store.get('glocke-frage')||BELL.can()==='nein'||isOpen('glocke'))return;store.set('glocke-frage',1);const q=sheet('Bescheid, wenn du dran bist?',{id:'glocke',foot:1}),app=BELL.can()==='app';q.body.append(el(`<p>${app?`Du kannst Atollo jederzeit schließen, die Partie bleibt gespeichert. ${APPTIPP} Dann kann es dir auch Bescheid geben, sobald du dran bist.`:'Du kannst Atollo jederzeit schließen, die Partie bleibt gespeichert. Soll dieses Gerät dir eine Mitteilung schicken, sobald du dran bist?'}</p>`));
+    if(app)q.foot.append(btn('Verstanden',()=>q.close()));else q.foot.append(btn('Nein danke',()=>q.close(),'sub'),btn('Ja, gib mir Bescheid',async()=>{q.close();if(await BELL.set(true))toast('Alles klar, du bekommst Bescheid.')}))}};
+
+/* ---- Als App auf den Startbildschirm ---- */
+const APPTIPP='Auf dem iPhone geht das so: unten auf das Teilen-Zeichen tippen, dann „Zum Home-Bildschirm“, und Atollo dort öffnen.';
+let inst=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();inst=e});addEventListener('appinstalled',()=>{inst=null;toast('Atollo liegt jetzt bei deinen Apps.')});
+function appRow(){if(STAND||!NET.able())return null;if(inst){const r=el('<div class="row"><div class="l">Atollo als App<small>Eigenes Symbol, ganzer Bildschirm, startet schneller</small></div></div>');r.append(btn('Hinzufügen',async()=>{const p=inst;inst=null;if(!p)return;p.prompt();const c=await p.userChoice;if(c.outcome==='accepted')r.remove();else inst=p},'sub','plus'));return r}return IOS?el(`<div class="row"><div class="l">Atollo als App<small>${APPTIPP}</small></div></div>`):null}
+function initApp(){if(!NET.able()||location.protocol!=='https:'||!('serviceWorker'in navigator))return;navigator.serviceWorker.register('sw.js').catch(()=>{});
+  // Auf die Mitteilung getippt, während das Spiel offen ist
+  navigator.serviceWorker.addEventListener('message',e=>{const c=cleanCode(e.data&&e.data.raum);if(c.length!==6||c===NET.code&&NET.on)return;if(GM.mode==null)openOnline(c);else toast(`In Raum ${c} bist du dran.`,4000)})}
+
+/* ---- Einsteigen: Das Spiel läuft schon, und ich habe noch keinen Platz ---- */
+const freeSeats=()=>S?S.pl.filter(p=>p.bot||!NET.isOn(p.id)):[];
+function openSeats(){if(!S||GM.mode!=='online'||isOpen('platz')||S.ph==='end'||who()>=0&&S.pl.some(p=>p.id===NET.id&&!p.bot))return;const L=freeSeats();if(!L.length){toast('Das Spiel läuft schon. Du schaust zu.');return}
+  const q=sheet('Das Spiel läuft schon',{id:'platz',foot:1});q.body.append(el('<p style="margin-bottom:12px">Hast du schon mitgespielt, zum Beispiel an einem anderen Gerät? Dann tippe auf deinen Namen.</p>'));
+  L.forEach(p=>{const b=el(`<button class="ev" style="grid-template-columns:34px 1fr auto;align-items:center"><i class="sw" style="--c:${COL[p.c]}"></i><span><b>${esc(p.name)}</b><small>${p.bot?'Computer. Du kannst für ihn einsteigen.':'gerade nicht verbunden'}</small></span><span class="p">${pts(p.score)}</span></button>`);b.onclick=()=>{AUD.fx('ui');q.close(true);sitDown(p.id)};q.body.append(b)});
+  q.foot.append(btn('Nur zuschauen',()=>q.close(),'sub'))}
+// Ist eine Leitung da, entscheidet sie. Sonst setze ich mich selbst und übernehme die Leitung
+function sitDown(id){if(!S||!NET.room)return;const n=myName()||'Gast';if(!NET.host&&NET.isOn(NET.room.host))return void NET.send({k:'sit',id,name:n},NET.room.host);const host=NET.host;if(!seatTo(id,NET.id,n))return;NET.ghost=false;if(host)spreadSeat();else NET.takeOver();openGame(S,'online',{soft:true}).then(netLine);RUNS.put();BELL.tell()}
+function seatTo(id,neu,name){const p=S.pl.find(q=>q.id===id),s=NET.room.seats.find(q=>q.id===id);if(!p||!p.bot&&NET.isOn(id)||S.pl.some(q=>q.id===neu&&!q.bot))return false;if(p.bot){let n=String(name||'Gast').slice(0,14),i=2;while(S.pl.some(q=>q!==p&&q.name===n))n=String(name||'Gast').slice(0,12)+' '+i++;p.name=n;p.bot=0;if(s){s.name=n;delete s.bot}}p.id=neu;if(s)s.id=neu;return true}
+function spreadSeat(){NET._seq++;NET._log=[];NET.push();NET.snap();keep()}
 
 /* =====================================================================
    START
@@ -2712,12 +3006,12 @@ async function boot(){const bar=v=>$('bar').firstElementChild.style.transform=`s
   const w0=clamp(store.get('welt',0)|0,0,WORLDS.length-1);W=innerWidth;H=innerHeight;Z=JSON.parse(JSON.stringify(DEMO));Z.map=w0;initStage();setWorld(w0);applyTheme(Wd);bar(.6);await tick();initLife();buildTitle();$('rl').innerHTML=ic('ccw');$('rr').innerHTML=ic('cw');$('rl').onclick=()=>turn_(-1);$('rr').onclick=()=>turn_(1);$('deck').querySelector('button').onclick=drawCard;turnBtns(false);buildTools();initInput($('c'));
   resizeAll();await demo(w0,true);tStrip.set(w0);bar(.85);await tick();POST.fade=1;frame(performance.now());bench();bar(1);await tick();
   const code=cleanCode(location.hash.slice(1)),b=$('boot'),g=b.querySelector('button');msg(code.length===6?`Einladung in Raum ${code}`:'');g.hidden=false;g.className='sub';g.textContent=code.length===6?'Tippen zum Beitreten':'Tippen zum Starten';b.classList.add('rdy');
-  let once=false;const go=()=>{if(once)return;once=true;AUD.unlock();AUD.world(Wd.id);b.classList.add('off');setTimeout(()=>b.remove(),800);$('title').classList.add('on');$('shade').classList.add('on');dark(false);if(code.length===6)openOnline(code)};b.addEventListener('click',go);const key=e=>{if(once)return removeEventListener('keydown',key);if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();go()}};addEventListener('keydown',key,true)}
+  let once=false;const go=()=>{if(once)return;once=true;AUD.unlock();AUD.world(Wd.id);b.classList.add('off');setTimeout(()=>b.remove(),800);$('title').classList.add('on');$('shade').classList.add('on');dark(false);initApp();if(code.length===6)openOnline(code);else freshMenu()};b.addEventListener('click',go);const key=e=>{if(once)return removeEventListener('keydown',key);if(e.key==='Enter'||e.key===' '){e.preventDefault();e.stopImmediatePropagation();go()}};addEventListener('keydown',key,true)}
 let rsT=0;addEventListener('resize',()=>{if(!R)return;resizeAll();clearTimeout(rsT);rsT=setTimeout(()=>{if(GM.mode){pads();if(GM.ph==='flag')spread()}},60)});
 addEventListener('pointerdown',()=>{if(AUD.ctx&&AUD.ctx.state!=='running')AUD.unlock()},true);
 addEventListener('hashchange',()=>{const c=cleanCode(location.hash.slice(1));if(c.length===6&&c!==NET.code&&GM.mode==null){if(isOpen('raum'))joinRoom(c);else openOnline(c)}});
 document.addEventListener('visibilitychange',()=>AUD.ctx&&(document.hidden?AUD.ctx.suspend():AUD.ctx.resume()));
-addEventListener('pagehide',()=>{if(NET.on&&!NET.host)NET.send({k:'bye'})});
+addEventListener('pagehide',()=>{if(NET.on&&!NET.host)NET.send({k:'bye'})});document.addEventListener('visibilitychange',()=>{if(document.hidden&&NET._kt)NET.keepNow()});
 addEventListener('online',()=>NET.wake());addEventListener('pageshow',()=>NET.wake());document.addEventListener('visibilitychange',()=>{if(!document.hidden)NET.wake()});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',boot);else boot();
 </script>

@@ -1,0 +1,10 @@
+{
+  // Atollo-Spielserver. Alles hier läuft im kostenlosen Tarif (Workers Free)
+  "name": "atollo",
+  "main": "server.js",
+  "compatibility_date": "2026-12-17",
+  "workers_dev": true,
+  "preview_urls": false,
+  "durable_objects": { "bindings": [{ "name": "RAUM", "class_name": "Raum" }, { "name": "TRESOR", "class_name": "Tresor" }] },
+  "exports": { "Raum": { "type": "durable-object", "storage": "sqlite" }, "Tresor": { "type": "durable-object", "storage": "sqlite" } }
+}
