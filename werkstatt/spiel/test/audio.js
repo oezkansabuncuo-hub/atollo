@@ -1,0 +1,12 @@
+// Rendert Musik und Effekte jeder Welt ohne Lautsprecher und misst sie
+const {chromium}=require('playwright-core'),fs=require('fs'),path=require('path');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});const p=await b.newPage();p.on('pageerror',e=>console.log('FEHLER',e.stack.slice(0,600)));p.on('console',m=>/warn|error/i.test(m.type())&&console.log('LOG',m.text().slice(0,300)));
+  await p.setContent('<div></div>');await p.addScriptTag({content:['core','audio'].map(f=>fs.readFileSync(path.join(__dirname,'../src/'+f+'.js'),'utf8')).join('\n')});
+  fs.mkdirSync('/tmp/wav',{recursive:true});
+  const only=process.argv[2]?process.argv[2].split(','):['jungle','sahara','ice','dragon','neon','tokyo'];
+  for(const id of only){const r=await p.evaluate(async id=>{const sr=32000,bars=26,S=AUD.SONG[id],s=60/S.bpm/4,len=Math.ceil(bars*16*s+3),c=new OfflineAudioContext(2,sr*len,sr);AUD.test(id,c);const t0=performance.now();for(let i=0;i<bars;i++)S.f(i,.1+i*16*s,s);const buf=await c.startRendering(),L=buf.getChannelData(0),Rr=buf.getChannelData(1);
+      let pk=0;const rms=[];for(let i=0;i<bars;i++){let q=0,n=0;for(let j=Math.floor((.1+i*16*s)*sr);j<(.1+(i+1)*16*s)*sr;j++){pk=Math.max(pk,Math.abs(L[j]),Math.abs(Rr[j]));q+=L[j]*L[j]+Rr[j]*Rr[j];n+=2}rms.push(+(10*Math.log10(q/n+1e-12)).toFixed(1))}
+      const o=new Int16Array(L.length*2);for(let i=0;i<L.length;i++){o[i*2]=L[i]*32767;o[i*2+1]=Rr[i]*32767}let bin='';const u=new Uint8Array(o.buffer);for(let i=0;i<u.length;i+=32768)bin+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return{pk:+pk.toFixed(3),rms,ms:Math.round(performance.now()-t0),len,wav:btoa(bin)}},id);
+    fs.writeFileSync('/tmp/wav/'+id+'.raw',Buffer.from(r.wav,'base64'));console.log(id,'Spitze',r.pk,'Länge',r.len+'s','gerechnet in',r.ms+'ms','\n  Lautheit je Takt dB:',r.rms.join(' '));
+    const f=await p.evaluate(async id=>{const o={};for(const n of['draw','rot','place','figure','close','light','nopts','turn','win','back','no']){const c=new OfflineAudioContext(2,32000*4,32000);AUD.test(id,c);AUD.testFx(n,.05,n==='figure'?'W':undefined);const b=await c.startRendering(),L=b.getChannelData(0);let p=0,q=0;for(let i=0;i<L.length;i++){p=Math.max(p,Math.abs(L[i]));q+=L[i]*L[i]}o[n]=[+p.toFixed(3),+(10*Math.log10(q/L.length+1e-12)).toFixed(0)]}return o},id);console.log('  Effekte [Spitze, dB]:',JSON.stringify(f))}
+  await b.close()})().catch(e=>{console.log(e.message.slice(0,900));process.exit(1)});

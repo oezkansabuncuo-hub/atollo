@@ -1,0 +1,28 @@
+{
+  "name": "g",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@fontsource-variable/sora": "^6.0.0",
+    "@fontsource/barlow": "^6.0.0",
+    "@fontsource/barlow-semi-condensed": "^6.0.0",
+    "@fontsource/chakra-petch": "^6.0.0",
+    "@fontsource/cinzel": "^6.0.0",
+    "@fontsource/cormorant-sc": "^6.0.0",
+    "@fontsource/marcellus": "^6.0.0",
+    "@fontsource/zen-antique": "^6.0.0",
+    "aedes": "^2.2.1",
+    "aedes-server-factory": "^0.2.1",
+    "mqtt": "^5.18.1",
+    "playwright-core": "^1.66.1",
+    "three": "^0.159.0",
+    "ws": "^8.23.4"
+  }
+}

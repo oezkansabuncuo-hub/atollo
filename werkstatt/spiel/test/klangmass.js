@@ -1,0 +1,10 @@
+// Misst, wie laut Aufnahmen und Geräusche bei Standardreglern wirklich ankommen
+const {chromium}=require('playwright-core'),fs=require('fs'),path=require('path');
+(async()=>{const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--autoplay-policy=no-user-gesture-required']});const p=await b.newPage();p.on('pageerror',e=>console.log('FEHLER',e.stack.slice(0,600)));const K=JSON.parse(fs.readFileSync(path.join(__dirname,'../build/klang.json')));
+  await p.setContent('<div></div>');await p.addScriptTag({content:'const KLANG='+JSON.stringify(K)+';\n'+['core','audio'].map(f=>fs.readFileSync(path.join(__dirname,'../src/'+f+'.js'),'utf8')).join('\n')});fs.mkdirSync('/tmp/fxn',{recursive:true});
+  const roh=(w,d,n)=>{fs.writeFileSync(`/tmp/fxn/${w}_${n}.s16`,Buffer.from(d,'base64'))};
+  for(const id of Object.keys(K)){const D=n=>fs.readFileSync(path.join(__dirname,'../src/',n)).toString('base64');
+    await p.evaluate(([m,t])=>{const f=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0)).buffer;window._m=f(m);window._t=f(t);window._aus=b=>{const o=new Int16Array(b.length*2);for(let i=0;i<b.length;i++){o[i*2]=Math.max(-1,Math.min(1,b.getChannelData(0)[i]))*32767;o[i*2+1]=Math.max(-1,Math.min(1,b.getChannelData(1)[i]))*32767}let s='';const u=new Uint8Array(o.buffer);for(let i=0;i<u.length;i+=32768)s+=String.fromCharCode.apply(null,u.subarray(i,i+32768));return btoa(s)}},[D(K[id].m),D(K[id].t)]);
+    roh(id,await p.evaluate(async id=>{const c=new OfflineAudioContext(2,44100*140,44100),b=await c.decodeAudioData(_m.slice(0));AUD.test(id,c,b);return _aus(await c.startRendering())},id),'musik');
+    for(const n of['draw','flip','rot','pick','place','figure','close','light','win','turn','start','treasure'])roh(id,await p.evaluate(async([id,n])=>{const c=new OfflineAudioContext(2,44100*7,44100),b=await c.decodeAudioData(_t.slice(0));AUD.test(id,c,null,b);AUD.testFx(n,.05,n==='figure'?'L':undefined);return _aus(await c.startRendering())},[id,n]),n)}
+  await b.close()})().catch(e=>{console.log(e.message.slice(0,900));process.exit(1)});
