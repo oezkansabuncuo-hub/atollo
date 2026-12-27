@@ -2,7 +2,7 @@
 //   node test/handy.js <welten> <titel,hoch,quer,nah> <kürzel> <stufe,fahrtstufe>   -> shots/
 const u=require('./util');const[,,wl='0,1,2,3,4,5',was='titel,hoch,quer,nah',tag='h',st='0,0']=process.argv;(async()=>{const s=await u.serve(8143),b=await u.launch(),[r,f]=st.split(',').map(Number);let bad=0;
   for(const[n,W,H]of[['titel',896,414],['hoch',414,896],['quer',896,414],['nah',414,896]]){if(!was.split(',').includes(n))continue;
-    const p=await u.page(b,{w:W,h:H,dpr:2,touch:true,gap:120,seed:7,url:'http://localhost:8143/?mq=&srv=',cfg:{quality:'auto',master:0,explain:'kurz'},store:{welt:0,bild:{r,f}}});await u.start(p);
+    const p=await u.page(b,{w:W,h:H,dpr:2,touch:true,gap:120,seed:7,url:'http://localhost:8143/?mq=&srv=',cfg:{quality:'auto',master:0,explain:'kurz'},store:{welt:0,bild2:{r,f}}});await u.start(p);
     for(const w of wl.split(',').map(Number)){
       if(n==='titel')await p.evaluate(async w=>{await demo(w,true)},w);
       else await p.evaluate(async([w,nah])=>{const S1=newGame([{name:'Özkan',c:0},{name:'Max',c:2}],72,w);let g=0;

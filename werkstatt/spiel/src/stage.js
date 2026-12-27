@@ -127,21 +127,24 @@ class Regler{constructor(n,art,gehe,vor){Object.assign(this,{n,art,gehe,vor,i:0,
     if(p&&p.i<p.von){if(m>20.5){this.warte*=4;return this.stelle(p.von)}merkBild()}else if(p)merkBild();
     if(m>20.5){this.gut=0;if(this.fest||++this.zuviel<2&&m<34)return;this.zuviel=0;let j=this.i+1;if(this.ohne)while(j<this.n&&this.art(j)===this.art(this.i))j++;this.ohne=false;if(this.vor?.(j))return;if(j>=this.n){this.fest=true;return}this.probe={von:this.i,i:j,ms:m};return this.stelle(j)}
     this.zuviel=0;if(m<18.4&&this.i>this.dach&&++this.gut>=this.warte){this.gut=0;this.probe={von:this.i,i:this.i-1,ms:m};this.stelle(this.i-1)}}}
-const STUFEN=COARSE?[['high',1],['mid',1],['mid',.86],['mid',.74],['low',.74],['low',.62],['low',.5]]:[['high',1],['high',.86],['high',.74],['mid',1],['mid',.86],['mid',.74],['low',1],['low',.86],['low',.74]],FAHRTEN=[.72,.62,.54,.46,.38];
+const STUFEN=COARSE?[['high',1],['mid',1],['mid',.86],['mid',.74],['low',.74],['low',.62],['low',.5]]:[['high',1],['high',.86],['high',.74],['mid',1],['mid',.86],['mid',.74],['low',1],['low',.86],['low',.74]],FAHRTEN=[1,.86,.72,.62,.54,.46,.38];
 const ruhe=new Regler(STUFEN.length,i=>STUFEN[i][0],i=>{RES=STUFEN[i][1];if(STUFEN[i][0]!==tier)regrade();else resizeAll()});
 // Handy: Bevor Kamerafahrten arg grob werden, lieber etwas weniger Bewuchs. Die volle Ausstattung kommt dann nicht mehr von selbst zurück (x)
-const tempo=new Regler(FAHRTEN.length,()=>'',i=>{FAHRT=FAHRTEN[i];resizeAll()},j=>{if(!COARSE||ruhe.i||j<3)return false;ruhe.dach=1;ruhe.x=1;ruhe.neu();ruhe.stelle(1);tempo.neu();tempo.stelle(0);merkBild();return true});
-const merkBild=()=>CFG.quality==='auto'&&store.set('bild',{r:ruhe.i,f:tempo.i,d:ruhe.dach,x:ruhe.x|0});
+const tempo=new Regler(FAHRTEN.length,()=>'',i=>{FAHRT=FAHRTEN[i];resizeAll()},j=>{if(!COARSE||ruhe.i||j<5)return false;ruhe.dach=1;ruhe.x=1;ruhe.neu();ruhe.stelle(1);tempo.neu();merkBild();return true});
+const merkBild=()=>CFG.quality==='auto'&&store.set('bild2',{r:ruhe.i,f:tempo.i,d:ruhe.dach,x:ruhe.x|0});
 function pace(ms,faehrt){if(CFG.quality!=='auto'||ms<4||ms>250)return;(COARSE&&faehrt?tempo:ruhe).bild(ms)}
 // Neue Runde: Was vorhin nicht ging, darf noch einmal versucht werden
 function freshPace(){for(const r of[ruhe,tempo])if(!r.probe)r.neu()}
 // Beim Start gilt die gemerkte Stufe. Handys fangen in der Mitte an, die volle Ausstattung (dach 0) gibt es nur mit gemessener Reserve
-function bildStart(){store.del('tier');store.del('res');const b=CFG.quality==='auto'&&store.get('bild')||{r:COARSE?1:0,f:0,d:COARSE?1:0};ruhe.i=clamp(b.r|0,0,STUFEN.length-1);tempo.i=clamp(b.f|0,0,FAHRTEN.length-1);ruhe.dach=b.d?1:0;ruhe.x=b.x|0;RES=CFG.quality==='auto'?STUFEN[ruhe.i][1]:1;FAHRT=FAHRTEN[tempo.i];ruhe.neu();tempo.neu()}
-// Aus der Zeit für ein Bild in voller Schärfe: Stufe r, Schärfe bei Kamerafahrten f, höchste erlaubte Stufe d
-function einstufen(ms){if(!COARSE)return{r:ms>70?6:ms>26?3:0,f:0,d:0};const reich=ms<13,f=FAHRTEN.findIndex(q=>ms*(reich?2:1)*q*q<14);return{r:reich?0:ms<30?1:ms<40?2:ms<54?3:ms<90?5:6,f:f<0?FAHRTEN.length-1:f,d:reich?0:1}}
+function bildStart(){for(const k of['tier','res','bild'])store.del(k);const b=CFG.quality==='auto'&&store.get('bild2')||{r:COARSE?1:0,f:0,d:COARSE?1:0};ruhe.i=clamp(b.r|0,0,STUFEN.length-1);tempo.i=clamp(b.f|0,0,FAHRTEN.length-1);ruhe.dach=b.d?1:0;ruhe.x=b.x|0;RES=CFG.quality==='auto'?STUFEN[ruhe.i][1]:1;FAHRT=FAHRTEN[tempo.i];ruhe.neu();tempo.neu()}
+// Aus der Zeit für ein Bild in voller Schärfe: Stufe r, Schärfe bei Kamerafahrten f, höchste erlaubte Stufe d.
+// Auf einem Apple-Chip gemessen: 38 % der Zeit hängen an der Zahl der Einzelteile, 62 % an der Zahl der Bildpunkte. Die volle Ausstattung kostet ein Viertel mehr
+function einstufen(ms){if(!COARSE)return{r:ms>70?6:ms>26?3:0,f:0,d:0};const reich=ms<13,dp=devicePixelRatio||1,p=reich?(Math.min(dp,2.6)/Math.min(dp,2))**2*1.1:1,f=FAHRTEN.findIndex(q=>ms*((reich?.48:.38)+.62*p*q*q)<14),grob=FAHRTEN.indexOf(.54);
+  return{r:reich?0:ms<27?1:ms<32?2:ms<37.5?3:ms<43?4:ms<50?5:6,f:f<0?grob:Math.min(f,grob),d:reich?0:1}}
 // Kurz messen, wie schnell dieses Gerät zeichnet. Läuft ein Handy in der Mitte gut, wird bei jedem Start noch einmal nach Reserve geschaut
-function bench(){const b=store.get('bild');if(CFG.quality!=='auto'||b&&!(COARSE&&ruhe.i===1&&ruhe.dach&&!ruhe.x))return;const g=R.getContext(),px=new Uint8Array(4),sync=()=>g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);renderFrame();sync();const t=performance.now();for(let i=0;i<3;i++)renderFrame();sync();
-  const q=einstufen((performance.now()-t)/3);if(b&&q.d)return;ruhe.i=q.r;ruhe.dach=q.d;tempo.i=q.f;FAHRT=FAHRTEN[q.f];merkBild();RES=STUFEN[ruhe.i][1];if(STUFEN[ruhe.i][0]!==tier)regrade();else resizeAll()}
+function bench(){const b=store.get('bild2');if(CFG.quality!=='auto'||b&&!(COARSE&&ruhe.i===1&&ruhe.dach&&!ruhe.x))return;const g=R.getContext(),px=new Uint8Array(4),sync=()=>g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px),mess=n=>{const t=performance.now();for(let i=0;i<n;i++)renderFrame();sync();return(performance.now()-t)/n};mess(1);
+  // Ein Grafikchip taktet erst unter Last hoch. Also kurz warmlaufen lassen, danach zählt der bessere von zwei Versuchen
+  const t0=performance.now();while(performance.now()-t0<220)mess(1);const q=einstufen(Math.min(mess(3),mess(3)));if(b&&q.d)return;ruhe.i=q.r;ruhe.dach=q.d;tempo.i=q.f;FAHRT=FAHRTEN[q.f];merkBild();RES=STUFEN[ruhe.i][1];if(STUFEN[ruhe.i][0]===tier)return resizeAll();for(const k in built)built[k].id='';syncTiles.all=true;regrade();syncTiles.all=false}
 // Neue Qualitätsstufe übernehmen, ohne das Spiel zu unterbrechen
 function regrade(){const t0=tier;setTier();if(t0!==tier||true){resizeAll();if(pv){pv.m.dispose();pv.b.forEach(q=>q.dispose());pv=null}if(Z&&!orbit&&t0!==tier){for(const k in built)built[k].id='';}if(Z)syncTiles();if(lifeG)lifeWorld();shC.x=1e9;poolDirty=shadowDirty=true;ruhe.pause=tempo.pause=40}kick()}
 function resizeAll(){resize(innerWidth,innerHeight);cam.aspect=W/H;cam.fov=W<H?40:32;cam.updateProjectionMatrix();shC.x=1e9;poolDirty=true;kick()}

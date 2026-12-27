@@ -153,7 +153,7 @@ function openSettings(){if(isOpen('set'))return;const q=sheet('Einstellungen',{i
   b.append(grp('Ton',s('master','Gesamt','ui'),s('music','Musik'),s('sfx','Effekte','place'),s('amb','Umgebung'),lage(lageTon)),
     grp('Wertung erklären',seg([['kurz','Kurz','nur das Ergebnis'],['lang','Ausführlich','mit Rechnung'],['warten','Bis ich tippe','bleibt stehen']],CFG.explain,v=>setCfg('explain',v))),
     grp('Bild',seg([['auto','Auto'],['low','Niedrig'],['mid','Mittel'],['high','Hoch'],['ultra','Ultra']],CFG.quality,v=>setCfg('quality',v)),lage(()=>(CFG.quality==='auto'?'Auto stellt sich auf dein Gerät ein. ':'')+lageBild()),toggle('Kinolook','Tiefenschärfe, Filmkorn und stärkeres Leuchten',CFG.film,v=>setCfg('film',v)),toggle('Kamera folgt dem Spiel','Fährt zu neuen Karten und Wertungen',CFG.follow,v=>setCfg('follow',v)),toggle('Farbmarken über Figuren','Zeigt immer, wem eine Figur gehört',CFG.owners,v=>setCfg('owners',v)),toggle('Bewegung','Aus: weniger Animationen, ruhigeres Bild',CFG.motion,v=>setCfg('motion',v))),...[BELL.row(),appRow()].some(Boolean)?[grp('Dieses Gerät',BELL.row(),appRow())]:[],el(`<p class="note">Fassung ${VERSION}. Online brauchen alle dieselbe Fassung. Neu laden holt immer die neueste.</p>`))}
-cfgHooks.push((k,v)=>{if(k==='master'&&$('ttools').children.length)titleTools();if(k==='quality'){store.del('bild');bildStart();regrade();bench()}if(k==='owners')syncPins();kick()});
+cfgHooks.push((k,v)=>{if(k==='master'&&$('ttools').children.length)titleTools();if(k==='quality'){store.del('bild2');bildStart();regrade();bench()}if(k==='owners')syncPins();kick()});
 
 /* ---- Regeln ---- */
 function openRules(){if(isOpen('regeln'))return;const q=sheet('So geht’s',{id:'regeln'});const li=(i,h)=>`<li>${ic(i)}<div>${h}</div></li>`;

@@ -4,7 +4,7 @@
    Leuchten, Farbstimmung und Vignette.
    ===================================================================== */
 const T=self.THREE;
-let R=null,scene,cam,sun,hemi,W=1,H=1,PX=1,RES=1,FAHRT=.72,tier='high',HDR=true; // RES: Anteil der vollen Auflösung, FAHRT: derselbe Anteil auf Handys, während die Kamera fährt
+let R=null,scene,cam,sun,hemi,W=1,H=1,PX=1,RES=1,FAHRT=1,tier='high',HDR=true; // RES: Anteil der vollen Auflösung, FAHRT: derselbe Anteil auf Handys, während die Kamera fährt
 const TIERS={
   low:  {px:.75e6,pr:1,  ms:0,bloom:3,dof:0,ao:0,sh:1024,dens:.45,lod:300,near:0},
   mid:  {px:1.5e6,pr:1.5,ms:4,bloom:4,dof:0,ao:0,sh:2048,dens:.7, lod:230,near:0},
