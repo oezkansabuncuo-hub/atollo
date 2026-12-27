@@ -732,8 +732,8 @@ function backdrop(){ // unscharfer Raum hinter dem Tisch
       void main(){vec3 n=normalize(d);float y=n.y;vec3 q=y>0.?mix(b,a,pow(min(1.,y*1.4),.6)):mix(b,c,pow(min(1.,-y*1.7),.5));
         float az=atan(n.z,n.x);vec4 z=texture2D(tN,vec2(az*.32+uT*.0006,y*.8));q*=.82+.36*z.r;
         // weiche Lichtkreise in der Tiefe
-        vec2 p=vec2(az*7.,y*11.);for(int i=0;i<3;i++){vec2 ci=floor(p),cf=fract(p)-.5;float r=h(ci+float(i)*7.3);vec2 o=(vec2(h(ci+1.7),h(ci+9.1))-.5)*.5;float rad=.12+.24*h(ci+4.4);
-          float dd=length(cf-o);float disc=smoothstep(rad,rad*.80,dd)*(.6+.4*smoothstep(rad*.4,rad,dd));q+=mix(g,g2,step(.5,h(ci+6.3)))*disc*step(.66,r)*(1.-cl)*(.15+.85*h(ci+2.2)*h(ci+5.))*k*smoothstep(-.8,-.2,y)*smoothstep(.6,.05,y);p=p*.62+3.3;}
+        vec2 p=vec2(az*7.,y*11.);for(int i=0;i<3;i++){vec2 ci=floor(p),cf=fract(p)-.5;float r=h(ci+float(i)*7.3);float rad=.12+.24*h(ci+4.4);vec2 o=(vec2(h(ci+1.7),h(ci+9.1))-.5)*2.*(.48-rad); // ganz in seiner Zelle, sonst wäre der Kreis abgeschnitten
+          float dd=length(cf-o)/rad;float disc=smoothstep(1.,.74,dd)*(.55+.45*smoothstep(.25,.95,dd))*(1.-.27*float(i));q+=mix(g,g2,step(.5,h(ci+6.3)))*disc*step(.66,r)*(1.-cl)*(.15+.85*h(ci+2.2)*h(ci+5.))*k*smoothstep(-.8,-.2,y)*smoothstep(.6,.05,y);p=p*.62+3.3;}
         if(au>0.){float w=texture2D(tN,vec2(az*.5+uT*.002,.3)).r,w2=texture2D(tN,vec2(az*3.1-uT*.012,.7)).g;float b0=.10+.20*(w-.5)+.05*sin(az*3.+uT*.05);float cu=smoothstep(b0-.012,b0+.01,y)*exp(-max(y-b0,0.)*9.)*(.35+.9*w2)*smoothstep(.32,.62,w);q+=mix(vec3(.05,.75,.42),vec3(.32,.20,.80),smoothstep(0.,.22,y-b0))*cu*au;}
         if(cl>0.){ // gemalte Haufenwolken: große weiche Ballen, oben im Licht, unten violett
           for(int i=0;i<3;i++){float fi=float(i),ba=-.03+.10*fi;vec2 u=vec2(az*(.30+.13*fi)+uT*.0009*(1.+fi)+fi*.37,y*(.80+.25*fi)+fi*.21);
