@@ -37,6 +37,7 @@ WORLDS.push({id:'sahara',name:'Sahara',tag:'Karawanen, Gräber und grüne Ufer',
   sky:{top:'#6f97c4',mid:'#f0cfa0',bot:'#6b4a2c',sun:'#ffd9a0',sk:18,k:.9,box:'#fff0d8',bk:1.5},
   back:['#1c1413','#8a5a38','#1b120d','#ffc078',.6],wind:.9,rough:4,em:1,
   post:{exp:1.02,sat:1.02,con:1.03,tint:[1.03,1,.95],lo:[.010,.007,.006],vig:.34,bloom:.32,thr:1.6},
+  pier:3.3,
   water:{shal:'#5fa79a',deep:'#0e4a5c',rough:.08,wave:.28,foam:.55,spd:.7,env:.5},
   // Dünen: scharfe Kämme, sanfte Luvseite
   relief:(X,Z)=>{const p=X*.0165+Z*.0095+1.5*fbm(X*.0085,Z*.0085,2),t=p-Math.floor(p),s=t<.64?Math.pow(t/.64,1.35):1-sm((t-.64)/.36);return s*(7.5+5*fbm(X*.013+9,Z*.013,2))+2*fbm(X*.02,Z*.02+4,2)-.6},
@@ -54,8 +55,10 @@ WORLDS.push({id:'sahara',name:'Sahara',tag:'Karawanen, Gräber und grüne Ufer',
     vec3 sand=mix(vec3(.40,.28,.15),vec3(.56,.41,.24),nB.r);alb=mix(sand,alb,smoothstep(1.2,3.4,inl));alb*=mix(.45,1.,smoothstep(-.6,1.4,vL));rough=mix(.45,.97,smoothstep(-.4,1.8,vL));
     if(vL<0.){float d=smoothstep(0.,12.,-vL);vec3 bed=mix(vec3(.34,.28,.15),vec3(.02,.09,.10),d);float ca=pow(1.-abs(nz(p*.021+uT*.006).b-nz(p*.024-uT*.005+.3).b),7.)*(1.-d);alb=bed*(.8+.4*nC.g)+vec3(.18,.18,.10)*ca*.7;}
     bump=mix(.3,.42,smoothstep(1.,5.,vL));
-    if(vL>97.){float y=vWP.y+(nB.g-.5)*1.4+(nA.r-.5)*2.6;alb=y>1.?vec3(.50,.30,.14):mix(vec3(.34,.165,.08),vec3(.55,.33,.18),step(.5,fract(y*.32))*.7+nC.g*.3);bump=.45;rough=.95;
-      if(vWP.y<-7.9){alb=vec3(.030,.020,.013);rough=.4;bump=.02;}}`},
+    if(cut){ // Dünensand, darunter bunte Sandsteinbänke
+      float d=tf+(nB.g-.5)*1.1,y=vWP.y+(nA.r-.5)*2.4+sin(p.x*.05)*.5,b=y*.34,ib=floor(b);vec3 c=mix(vec3(.46,.20,.09),vec3(.66,.38,.19),h21(vec2(ib,3.7)));
+      c=mix(c,vec3(.78,.56,.34),step(.72,h21(vec2(ib,9.1)))*.8)*(.84+.26*smoothstep(0.,.25,fract(b))-.12*nC.g);alb=mix(mix(vec3(.66,.45,.24),vec3(.74,.55,.32),smoothstep(.4,.6,fract(y*1.7+p.x*.03))),c,smoothstep(1.2,1.9,d));bump=.35;rough=.95;
+      if(vWP.y<-10.5){alb=vec3(.030,.020,.013);rough=.4;bump=.02;}}`},
   table:{env:.7,s:`
     // Travertinplatte mit Bronzeintarsien
     vec4 a=nz(p*.0021),b=nz(vec2(p.x*.0035,p.y*.024)),c=nz(p*.03);float ve=smoothstep(.45,.75,b.r*.6+a.g*.5);

@@ -3,25 +3,34 @@
    ===================================================================== */
 const NG=36,FN=2*Math.PI;let DENS=1;
 const COR=[[0,0],[100,0],[100,100],[0,100]],EC=[[0,1],[1,2],[2,3],[3,0]]; // Ecken NW NO SO SW; Ecken je Kante
-const landC={},landGrid=d=>landC[d]||(landC[d]=(()=>{const a=new Float32Array((NG+1)*(NG+1));for(let i=0;i<=NG;i++)for(let j=0;j<=NG;j++)a[i*(NG+1)+j]=G[d].land(i*100/NG,j*100/NG);return a})());
-// Was liegt ringsum? Offene Ränder und Landecken, im Rahmen der ungedrehten Karte
-function surround(Z,k,t){const[x,y]=xy(k),un=(u,v)=>unrot(u,v,t.r),at=(a,b)=>Z.tiles[(x+a)+','+(y+b)],cor=[0,0,0,0],open=[0,1,2,3].map(e=>Z.tiles[nb(k,(e+t.r)%4)]?0:1);
-  const ty=(o,dx,dy)=>o?edge(o,dx?(dx>0?1:3):(dy>0?2:0)):null;
-  for(const sx of[-1,1])for(const sy of[-1,1]){const o=at(sx,0),q=at(0,sy),z=at(sx,sy),E=[ty(t,sx,0),ty(t,0,sy),ty(o,0,sy)||ty(z,0,-sy),ty(q,sx,0)||ty(z,-sx,0)],[u,v]=un(sx,sy);
-    cor[u<0?(v<0?0:3):(v<0?1:2)]=E.every(c=>c==='I')?2:E.includes('I')?1:0}
+const gitter=f=>{const C={};return d=>C[d]||(C[d]=(()=>{const a=new Float32Array((NG+1)*(NG+1));for(let i=0;i<=NG;i++)for(let j=0;j<=NG;j++)a[i*(NG+1)+j]=f(G[d],i*100/NG,j*100/NG);return a})())},landGrid=gitter((g,x,y)=>g.land(x,y)),kanalGrid=gitter((g,x,y)=>g.kanal(x,y));
+// Was liegt ringsum? Offene Ränder und die vier Ecken, im Rahmen der ungedrehten Karte.
+// Eine Ecke gehört vier Karten gemeinsam, also muss für alle vier dasselbe herauskommen:
+//   0 = tiefes Wasser, 2 = Land läuft durch, 1 = hier kommt Land in die Nähe, der Eckpunkt selbst liegt aber unter Wasser.
+// Durchlaufen darf das Land nur, wenn es ringsum eine einzige Insel ist. Sonst sähen zwei getrennte Inseln wie eine aus
+const ecke=C=>{let land=0,nass=0,zwei=0;for(const[t,a,b]of C){const p=edge(t,a),q=edge(t,b);for(const v of[p,q])v==='I'?land++:nass++;if(p==='I'&&q==='I'&&!segs(t).some(g=>g.k==='I'&&g.e.includes(a)&&g.e.includes(b)))zwei++}
+  return!land?0:!nass&&(!zwei||zwei===1&&C.length===4)?2:1};
+function surround(Z,k,t){const[x,y]=xy(k),cor=[0,0,0,0],open=[0,1,2,3].map(e=>Z.tiles[nb(k,(e+t.r)%4)]?0:1);
+  for(const sx of[-1,1])for(const sy of[-1,1]){const C=[[t,sx>0?1:3,sy>0?2:0]];for(const[a,b]of[[sx,0],[0,sy],[sx,sy]]){const o=Z.tiles[(x+a)+','+(y+b)];if(o)C.push([o,(a?-sx:sx)>0?1:3,(b?-sy:sy)>0?2:0])}
+    const[u,v]=unrot(sx,sy,t.r);cor[u<0?(v<0?0:3):(v<0?1:2)]=ecke(C)}
   return{cor,open,pos:[x*100,y*100]}}
-const alone=(t,pos=[0,0])=>{const e=D[t.d].e;return{open:[1,1,1,1],cor:[[3,0],[0,1],[1,2],[2,3]].map(q=>q.some(i=>e[i]==='I')?1:0),pos}};
+const alone=(t,pos=[0,0])=>({open:[1,1,1,1],cor:[[3,0],[0,1],[1,2],[2,3]].map(q=>ecke([[{...t,r:0},...q]])),pos});
+const TIEF=5; // so tief unter der Uferlinie liegt eine Ecke, an der Wasser durchläuft
 const baseH=l=>{const u=1-Math.min(1,Math.abs(l)/(l<0?11:20));return l<0?1-9*(1-u*u):1+6*(1-u*u)};
 
 function makeTile(w,t,cx,opt={}){
-  const g=G[t.d],d=D[t.d],n=NG,st=100/n,LG=landGrid(t.d),V=n+1,pos=cx.pos,L=new Float32Array(V*V),Y=new Float32Array(V*V),B0=new Float32Array(V*V),SN=[];
+  const g=G[t.d],d=D[t.d],n=NG,st=100/n,LG=landGrid(t.d),KG=d.i.length>1?kanalGrid(t.d):null,V=n+1,pos=cx.pos,L=new Float32Array(V*V),Y=new Float32Array(V*V),B0=new Float32Array(V*V),SN=[];
   const world=(x,y)=>{const[u,v]=rot(x-50,y-50,t.r);return[u+pos[0],v+pos[1]]},H0=w.height||baseH,rel=w.relief,id=(i,j)=>i*V+j;
   const flat=(x,y)=>{let k=1;for(const a of g.at)k=Math.min(k,sm((Math.hypot(x-a[0],y-a[1])-5)/9));return k};
   for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const x=i*st,y=j*st,q=id(i,j);let l=LG[q];const[X,Z]=world(x,y),R4=COR.map(c=>Math.hypot(x-c[0],y-c[1]));
-    R4.forEach((a,c)=>{if(cx.cor[c]===1)l=Math.max(l,-.6*a);if(cx.cor[c]===2)l=Math.max(l,34-a)});
-    // Am Rand gilt für beide Nachbarkarten dasselbe Profil, dadurch passen sie nahtlos
-    [y,100-x,100-y,x].forEach((ds,e)=>{const k=1-sm(ds/15);if(k<=0)return;let c;if(d.e[e]==='I')c=Math.min(60,...EC[e].map(z=>cx.cor[z]===2?60:.8*R4[z]));else c=Math.max(-60,...EC[e].map(z=>cx.cor[z]?-.6*R4[z]:-60));l+=(c-l)*k});
-    if(w.rough&&!d.l)l+=(fbm(X*.055+31,Z*.055+7,3)-.5)*w.rough*sm((14-Math.abs(l))/10);
+    R4.forEach((a,c)=>{if(cx.cor[c]===1)l=Math.max(l,-TIEF-.6*a);if(cx.cor[c]===2)l=Math.max(l,34-a)});
+    // Am Rand gilt für beide Nachbarkarten dasselbe Profil. In der Ecke treffen sich zwei Ränder: Dort zählt der nähere, und genau auf dem Rand nur er.
+    // Sonst sähe die Karte nebenan, die dort andere Ränder hat, eine andere Höhe, und es klaffte ein Spalt
+    let gs=0,cs=0,frei=1;[y,100-x,100-y,x].forEach((ds,e)=>{const k=1-sm(ds/15);if(k<=0)return;const c=d.e[e]==='I'?Math.min(60,...EC[e].map(z=>cx.cor[z]===2?60:.8*R4[z]-TIEF)):Math.max(-60,...EC[e].map(z=>cx.cor[z]?-TIEF-.6*R4[z]:-60)),g=1/(ds*ds+1e-9);gs+=g;cs+=c*g;frei*=1-k});
+    if(gs)l=lerp(cs/gs,l,frei);
+    if(w.rough)l+=(fbm(X*.055+31,Z*.055+7,3)-.5)*w.rough*sm((14-Math.abs(l))/10)*(d.l?1-frei:1)*sm(Math.min(...R4)/16);
+    // Zwei Inseln auf einer Karte: Das Wasser dazwischen bleibt offen. Nur wo das Land ringsum zusammenhängt, endet es vor der Ecke
+    if(KG){if(i&&j&&i<n&&j<n)l=Math.min(l,KG[q]);R4.forEach((a,c)=>{if(cx.cor[c]===2)l=Math.max(l,34-a)})}
     L[q]=l;B0[q]=H0(l,X,Z);const f=sm((l-6)/15)*(d.l?.25:1);Y[q]=B0[q]+(f&&rel?f*flat(x,y)*rel(X,Z):0)}
   const OX=new Float32Array(V*V),OY=new Float32Array(V*V);
   if(w.snap!=null)for(let i=0;i<=n;i++)for(let j=0;j<=n;j++){const q=id(i,j),e=w.snap-L[q];if(Math.abs(e)>4||Math.abs(e)<1e-4)continue;
@@ -61,9 +70,10 @@ function makeTile(w,t,cx,opt={}){
     const le=Math.hypot(nx,1,nz);tp.push(x-50+OX[q],Y[q],y-50+OY[q]);tn.push(nx/le,1/le,nz/le);tl.push(L[q]);tx.push(ao[q],pth[q],frs[q],0);tg.push(glow[q*3],glow[q*3+1],glow[q*3+2])}
   for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=id(i,j),b=id(i+1,j),c=id(i,j+1),e=id(i+1,j+1);if((i+j)%2)ix.push(a,c,b,b,c,e);else ix.push(a,c,e,a,e,b)}
   for(let i=0;i<n;i+=3)for(let j=0;j<n;j+=3){const a=id(i,j),b=id(i+3,j),c=id(i,j+3),e=id(i+3,j+3);ifar.push(a,c,b,b,c,e)}
-  // Seitenwand der Karte, nur wo nichts anliegt. aL=99 sagt dem Shader: Schichtgestein
-  const wall=(P0,nx,nz)=>{const b=tp.length/3,m=P0.length;for(let lv=0;lv<3;lv++)for(const q of P0){const y=Y[q],h=lv===0?y:lv===1?Math.min(y,-7.6):-11.4;tp.push(tp[q*3],h,tp[q*3+2]);tn.push(nx,0,nz);tl.push(lv===2||lv===1&&0?98:99);tx.push(1,0,0,0);tg.push(0,0,0)}
-    for(let lv=0;lv<2;lv++)for(let i=0;i<m-1;i++){const a=b+lv*m+i,c=a+m;ix.push(a,a+1,c,a+1,c+1,c);ifar.push(a,a+1,c,a+1,c+1,c)}};
+  // Schnittfläche an jeder Seite, an der nichts anliegt: von der Oberfläche bis unter die Tischplatte.
+  // aL=99 sagt dem Shader: Erdschichten zeigen. aX.w ist die Tiefe unter der Oberfläche
+  const wall=(P0,nx,nz)=>{const b=tp.length/3,m=P0.length;for(let lv=0;lv<3;lv++)for(const q of P0){const y=Y[q],h=lv===0?y:lv===1?Math.min(y,-7.6):-12.6;tp.push(tp[q*3],h,tp[q*3+2]);tn.push(nx,0,nz);tl.push(99);tx.push(1,0,0,y-h);tg.push(0,0,0)}
+    for(let lv=0;lv<2;lv++){const a=b+lv*m;for(let i=0;i<m-1;i++)ix.push(a+i,a+m+i,a+i+1,a+i+1,a+m+i,a+m+i+1);for(let i=0;i<m-1;i+=3)ifar.push(a+i,a+m+i,a+i+3,a+i+3,a+m+i,a+m+i+3)}};
   const row=f=>Array.from({length:V},(_,i)=>f(i));
   if(cx.open[0])wall(row(i=>id(n-i,0)),0,-1);if(cx.open[2])wall(row(i=>id(i,n)),0,1);if(cx.open[3])wall(row(i=>id(0,i)),-1,0);if(cx.open[1])wall(row(i=>id(n,n-i)),1,0);
   const f32=(a,k)=>new T.Float32BufferAttribute(a,k),geo=new T.BufferGeometry();geo.setAttribute('position',f32(tp,3));geo.setAttribute('normal',f32(tn,3));geo.setAttribute('aL',f32(tl,1));geo.setAttribute('aX',f32(tx,4));geo.setAttribute('aG',f32(tg,3));geo.setIndex(ix);
@@ -73,8 +83,10 @@ function makeTile(w,t,cx,opt={}){
   let any=false;for(let q=0;q<V*V;q++)if(L[q]<1.5){any=true;break}
   if(any){const wp=[],wn=[],wl=[],wg=[],wi=[],M=n/2,wid=(i,j)=>i*(M+1)+j;for(let i=0;i<=M;i++)for(let j=0;j<=M;j++){const q=id(i*2,j*2);wp.push(i*100/M-50,0,j*100/M-50);wn.push(0,1,0);wl.push(L[q]);wg.push(glow[q*3],glow[q*3+1],glow[q*3+2])}
     for(let i=0;i<M;i++)for(let j=0;j<M;j++){const a=wid(i,j),b=wid(i+1,j),c=wid(i,j+1),e=wid(i+1,j+1);if(Math.min(wl[a],wl[b],wl[c],wl[e])<2.5)wi.push(a,c,b,b,c,e)}
-    const side=(a,b,c,e)=>{const o=wp.length/3,sn=a===c?[Math.sign(a),0,0]:[0,0,Math.sign(b)];for(let i=0;i<=10;i++){const X=a+(c-a)*i/10,Zz=b+(e-b)*i/10,lv=lq(X+50,Zz+50);wp.push(X,0,Zz,X,-7.8,Zz);wn.push(...sn,...sn);wl.push(Math.min(lv,-14),-60);wg.push(0,0,0,0,0,0)}for(let i=0;i<10;i++){const q=o+i*2;wi.push(q,q+2,q+1,q+2,q+3,q+1)}};
-    if(cx.open[0]&&d.e[0]!=='I')side(50,-50,-50,-50);if(cx.open[2]&&d.e[2]!=='I')side(-50,50,50,50);if(cx.open[3]&&d.e[3]!=='I')side(-50,-50,-50,50);if(cx.open[1]&&d.e[1]!=='I')side(50,50,50,-50);
+    // Schnittfläche durch das Wasser: vom Wasserspiegel bis auf den Grund, damit niemand in die Karte hineinschaut
+    const side=(a,b,c,e)=>{const o=wp.length/3,sn=a===c?[Math.sign(a),0,0]:[0,0,Math.sign(b)];for(let i=0;i<=n;i++){const X=a+(c-a)*i/n,Zz=b+(e-b)*i/n;wp.push(X,0,Zz,X,Math.min(0,Y[id(Math.round((X+50)/st),Math.round((Zz+50)/st))]),Zz);wn.push(...sn,...sn);wl.push(i%2?-15:-14,-99);wg.push(0,0,0,0,0,0)}for(let i=0;i<n;i++){const q=o+i*2;wi.push(q,q+1,q+2,q+2,q+1,q+3)}};
+    // Auch eine Landseite kann an ihrer Ecke unter Wasser liegen
+    [[50,-50,-50,-50],[50,50,50,-50],[-50,50,50,50],[-50,-50,-50,50]].forEach((q,e)=>{if(cx.open[e]&&(d.e[e]!=='I'||EC[e].some(z=>cx.cor[z]===1)))side(...q)});
     const wgeo=new T.BufferGeometry();wgeo.setAttribute('position',f32(wp,3));wgeo.setAttribute('normal',f32(wn,3));wgeo.setAttribute('aL',f32(wl,1));wgeo.setAttribute('aG',f32(wg,3));wgeo.setIndex(wi);
     const wm=new T.Mesh(wgeo,matWater);wm.receiveShadow=true;wm.rotation.y=-t.r*Math.PI/2;wm.renderOrder=2;grp.add(wm)}
   for(const k in inst){const q=inst[k];q.m=new Float32Array(q.m);q.c=new Float32Array(q.c)}
@@ -89,7 +101,9 @@ function bridges(P){const{g,d,hq,r}=P;
     const at=z=>{z=clamp(z,0,tot);let i=1;while(i<cum.length-1&&cum[i]<z)i++;const u=(z-cum[i-1])/(cum[i]-cum[i-1]||1),a=pt[i-1],b=pt[i];return[a[0]+(b[0]-a[0])*u,a[1]+(b[1]-a[1])*u]};
     const ang=z=>{const a=at(z-1.5),b=at(z+1.5);return Math.atan2(b[0]-a[0],b[1]-a[1])},ey=dock?hq(...at(tot))+.5:6,yy=z=>dock?6+(ey-6)*sm((z-tot+17)/15):6;
     for(let i=0;i<m;i++){const z=(i+.5)*sl,[x,y]=at(z),a=ang(z),sl2=Math.atan2(yy(z+sl/2)-yy(z-sl/2),sl);P.put('br_deck',x,y,{abs:yy(z),ry:a,rx:-sl2,sz:sl/5,sx:1,sy:1});P.occ(x,y,5,.18)}
-    for(let i=0;i<=m;i+=2){const z=i*sl,[x,y]=at(z);P.put('br_post',x,y,{abs:yy(z),ry:ang(z)})}
+    // Am offenen Kartenrand rückt der Pfeiler nach innen, sonst steht er zur Hälfte in der Luft
+    const rand=([x,y])=>{const e=y<.6?0:x>99.4?1:y>99.4?2:x<.6?3:-1;return e>=0&&P.cx.open[e]?P.w.pier??1.4:0};
+    for(let i=0;i<=m;i+=2){const z=clamp(i*sl,rand(pt[0]),tot-(dock?0:rand(pt[pt.length-1]))),[x,y]=at(z);P.put('br_post',x,y,{abs:yy(z),ry:ang(z)})}
     P.fx.push({k:'way',p:Array.from({length:m+1},(_,i)=>{const z=i*sl,q=at(z);return[q[0],yy(z)+1,q[1]]}),dock});
     if(dock){const e=at(tot),a=ang(tot);P.put('br_gate',e[0],e[1],{abs:ey,ry:a});
       if(!d.l){// Weg vom Steg ins Land

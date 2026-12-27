@@ -58,8 +58,11 @@ WORLDS.push({id:'ice',name:'Eiswelt',tag:'Blaue Stunde zwischen Gletschern',
     // Glitzern
     float gl=step(.985,nz(p*.9+vViewPosition.xy*.004).a)*smoothstep(3.,6.,vL)*(1.-ic);emi+=vec3(.55,.65,.8)*gl*.5;
     bump=mix(.18,.34,smoothstep(1.,5.,vL));
-    if(vL>97.){float y=vWP.y+(nB.g-.5)*2.+(nA.r-.5)*3.;alb=y>2.5?vec3(.70,.80,.90):mix(vec3(.10,.28,.38),vec3(.34,.60,.72),clamp((y+8.)/10.+nC.g*.3-.1,0.,1.));rough=.2;bump=.25;
-      if(vWP.y<-7.9){alb=vec3(.020,.022,.026);rough=.4;bump=.02;}}`},
+    if(cut){ // Schneedecke, darunter Gletschereis mit Jahresschichten und Rissen, ganz unten Fels
+      float d=tf+(nB.g-.5)*1.2,y=vWP.y+(nA.r-.5)*2.2,h=clamp((y+9.)/13.,0.,1.),sn=smoothstep(1.3,2.,d);alb=mix(vec3(.055,.20,.33),vec3(.42,.68,.80),h*h);
+      alb=mix(alb,vec3(.72,.86,.93),smoothstep(.80,.97,fract(y*.36+nC.r*.25))*.55);alb=mix(alb,vec3(.80,.92,.98),smoothstep(.09,.02,nB.b)*smoothstep(.50,.66,nA.g)*.55);alb=mix(vec3(.80,.87,.95),alb,sn);
+      alb=mix(vec3(.050,.056,.070)*(.8+.5*nC.g),alb,smoothstep(-8.4,-7.4,y));rough=mix(.75,.22,sn);bump=.22;
+      if(vWP.y<-10.5){alb=vec3(.020,.022,.026);rough=.4;bump=.02;}}`},
   table:{env:.7,s:`
     // Schieferplatte mit Raureif am Rand und Silberlinie
     vec4 a=nz(p*.0030),b=nz(vec2(p.x*.006+a.r*.4,p.y*.019)),c=nz(p*.041);float la=smoothstep(.42,.62,b.r*.6+a.g*.4);

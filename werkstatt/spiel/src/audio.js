@@ -18,8 +18,9 @@ const AUD=(()=>{
     const cs=C.createConvolver();cs.buffer=ir(1.5,2.2,.6);B.revS=gain(1);B.revS.connect(cs);cs.connect(gain(.5,B.sfx));
     const dl=C.createDelay(1.5),fb=gain(.42),dlp=C.createBiquadFilter();dlp.type='lowpass';dlp.frequency.value=2600;dl.delayTime.value=.42;B.dly=gain(1);B.dly.connect(dl);dl.connect(dlp);dlp.connect(fb);fb.connect(dl);dlp.connect(gain(.5,B.duck));B.dl=dl;
     levels(0)}
-  const cur=v=>v*v,EIGEN={jungle:2.3,sahara:2.5,ice:2.1,dragon:1.45,neon:1.5,tokyo:1.6};
-  function levels(t=.12){if(!C)return;const s=(g,v)=>g.gain.setTargetAtTime(v,now(),Math.max(.01,t));s(B.master,muteAll?0:cur(CFG.master)*1.1);s(B.music,on?cur(CFG.music)*EIGEN[ID]:0);s(B.sfx,cur(CFG.sfx)*1.05);s(B.amb,cur(CFG.amb)*.9)}
+  // GRUND: Grundlautstärke. Handylautsprecher sind viel leiser als Boxen am Computer und bekommen deshalb mehr, sonst geht die Musik dort unter
+  const cur=v=>v*v,EIGEN={jungle:2.3,sahara:2.5,ice:2.1,dragon:1.45,neon:1.5,tokyo:1.6},GRUND=COARSE?{musik:.95,effekt:.76,umgebung:.9}:{musik:.56,effekt:.54,umgebung:.56};
+  function levels(t=.12){if(!C)return;const s=(g,v)=>g.gain.setTargetAtTime(v,now(),Math.max(.01,t));s(B.master,muteAll?0:cur(CFG.master)*1.1);s(B.music,on?cur(CFG.music)*EIGEN[ID]*GRUND.musik:0);s(B.sfx,cur(CFG.sfx)*1.05*GRUND.effekt);s(B.amb,cur(CFG.amb)*.9*GRUND.umgebung)}
 
   /* ---- Bausteine ---- */
   const ev=(p,t,a,pk,d,e=.0001)=>{p.setValueAtTime(.0001,t);p.exponentialRampToValueAtTime(Math.max(.0002,pk),t+a);p.exponentialRampToValueAtTime(e,t+a+d)};
@@ -105,8 +106,15 @@ const AUD=(()=>{
   const TAFEL=typeof KLANG==='undefined'?null:KLANG,vor={},zuletzt={};let holt=null,band=null,ton=null,warte=0,zahl=0,nr=0;
   const darf=id=>!!(TAFEL&&TAFEL[id]&&location.protocol!=='file:'&&!navigator.connection?.saveData);
   const hole=(u,signal)=>fetch(u,{signal}).then(r=>{if(!r.ok)throw new Error(r.status);return r.arrayBuffer()});
-  // Auf Handys mit 32 kHz entpackt: ein Drittel weniger Speicher, am Handy nicht zu hören
-  const entpacke=b=>new Promise((ja,nein)=>{let D=C;if(COARSE)try{D=new OfflineAudioContext(2,1,32000)}catch{}const p=D.decodeAudioData(b,ja,nein);p&&p.catch&&p.catch(nein)});
+  // Auf Handys mit 32 kHz entpackt: ein Drittel weniger Speicher, am Handy nicht zu hören. Klappt das nicht, geht es auf dem normalen Weg
+  const auspacken=(D,b)=>new Promise((ja,nein)=>{const p=D.decodeAudioData(b,ja,nein);p&&p.catch&&p.catch(nein)});
+  async function entpacke(b){if(COARSE)try{return await Promise.race([auspacken(new OfflineAudioContext(2,1,32000),b.slice(0)),new Promise((_,n)=>setTimeout(()=>n(new Error('hängt')),5000))])}catch{}return auspacken(C,b)}
+  /* iPhone: Ist der Stummschalter an, bleibt eine Webseite still, solange sie dem Gerät nicht sagt, dass sie Musik spielt.
+     Ab iOS 17 gibt es dafür eine Einstellung, ältere Geräte brauchen einen stillen Dauerton. Beides nur, solange der Ton im Spiel an ist */
+  const IPHONE=/iPhone|iPad|iPod/.test(navigator.userAgent)||navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1;let still=null;
+  function stille(){const n=4000,b=new ArrayBuffer(44+n),d=new DataView(b),w=(o,s)=>{for(let i=0;i<s.length;i++)d.setUint8(o+i,s.charCodeAt(i))};w(0,'RIFF');d.setUint32(4,36+n,true);w(8,'WAVEfmt ');d.setUint32(16,16,true);d.setUint16(20,1,true);d.setUint16(22,1,true);d.setUint32(24,8000,true);d.setUint32(28,8000,true);d.setUint16(32,1,true);d.setUint16(34,8,true);w(36,'data');d.setUint32(40,n,true);for(let i=0;i<n;i++)d.setUint8(44+i,128);
+    const a=document.createElement('audio');a.src=URL.createObjectURL(new Blob([b],{type:'audio/wav'}));a.loop=true;a.setAttribute('playsinline','');a.setAttribute('x-webkit-airplay','deny');a.style.display='none';document.body.append(a);return a}
+  function kanal(){const an=CFG.master>0&&(CFG.music>0||CFG.sfx>0||CFG.amb>0)&&!document.hidden,S=navigator.audioSession;if(S){try{S.type=an?'playback':'auto'}catch{}}else if(IPHONE){if(an)(still||(still=stille())).play().catch(()=>{});else if(still)still.pause()}}
   function laden(){if(!C||!on||!darf(ID)||CFG.master<=0)return;const k=TAFEL[ID];if(!holt)holt={id:ID,ab:new AbortController(),m:0,t:0,mb:null};const H=holt,zieh=async u=>{const v=vor[u];delete vor[u];return entpacke((v&&await v)||await hole(u,H.ab.signal))};
     if(!H.t&&(CFG.sfx>0||CFG.amb>0)){H.t=1;zieh(k.t).then(b=>holt===H&&tonDa(b,k)).catch(()=>{})}
     if(!H.m&&CFG.music>0){H.m=1;warte=now()+5;zieh(k.m).then(b=>{if(holt!==H)return;H.mb=b;if(CFG.music>0)bandAn()}).catch(()=>{if(holt===H)warte=0})}else if(H.mb&&CFG.music>0&&!band)bandAn()}
@@ -179,11 +187,13 @@ const AUD=(()=>{
   return{
     get ctx(){return C},init,SONG,levels,tick,scale,
     // Browser erlauben Ton erst nach der ersten Berührung
-    unlock(){if(!C){const K=window.AudioContext||window.webkitAudioContext;if(!K)return;try{init(new K({latencyHint:'interactive'}))}catch{return}timer=setInterval(tick,90)}if(C.state!=='running')C.resume().catch(()=>{});levels()},
+    unlock(){kanal();if(!C){const K=window.AudioContext||window.webkitAudioContext;if(!K)return;try{init(new K({latencyHint:'interactive'}))}catch{return}timer=setInterval(tick,90)}if(C.state!=='running')C.resume().catch(()=>{});levels()},
     world(id){if(id===ID&&ambNodes.length)return;ID=id;if(!C)return;on=false;levels(.35);const n=++nr;setTimeout(()=>{if(n!==nr)return;bandAus();if(holt&&holt.id!==id){holt.ab.abort();holt=null}if(ton&&ton.id!==id)ton=null;bar=0;warte=0;nextT=now()+.1;B.dl.delayTime.value=60/SONG[id].bpm*.75;on=true;levels(.7);ambStart();laden()},ambNodes.length?900:60)},
     // Schon während des Startbilds holen, damit die Musik gleich nach dem ersten Tippen da ist
     vorab(id){if(!darf(id)||CFG.master<=0)return;const k=TAFEL[id];for(const u of[CFG.music>0&&k.m,(CFG.sfx>0||CFG.amb>0)&&k.t])if(u&&!vor[u])vor[u]=hole(u).catch(()=>null)},
-    regler(){levels();laden()},
+    regler(){levels();if(C)kanal();laden()},
+    // Tab verdeckt: Ton anhalten. Wieder sichtbar: weiter, notfalls beim nächsten Tippen
+    sicht(){if(!C)return;kanal();document.hidden?C.suspend():C.resume().catch(()=>{})},
     get stand(){return{id:ID,musik:band?'aufnahme':CFG.music<=0?'aus':on&&bar?'erzeugt':'wartet',klang:ton&&ton.id===ID?'aufnahme':'erzeugt',versatz:ton?ton.off:0,einzeln:zahl,zuletzt:{...zuletzt},geladen:[holt&&holt.mb&&holt.id,ton&&ton.id].filter(Boolean),starts:band?[...band.starts]:[]}},
     // weit = etwas, das jemand anderes nebenbei tut: leiser und weiter weg
     fx(n,o,weit){if(!C||C.state!=='running'||CFG.sfx<=0||!FX[n])return;far=!!weit;try{FX[n](now()+.005,o)}catch(e){console.warn(e)}far=false},

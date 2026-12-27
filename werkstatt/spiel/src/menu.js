@@ -2,7 +2,7 @@
    MENÜS — Startbild, Aufstellung, Online-Raum, Einstellungen, Regeln,
    Punkteverlauf, Endstand
    ===================================================================== */
-const sheets=[],VERSION='2.3 vom 26.12.2026';
+const sheets=[],VERSION='2.4 vom 27.12.2026';
 function sheet(title,o={}){const v=el(`<div class="veil ${o.side?'side':''}" role="dialog" aria-modal="true" aria-label="${title}"><div class="sheet pan"><header><h2>${title}</h2>${o.fix?'':`<button class="sub" aria-label="Schließen">${ic('x')}</button>`}</header><div class="body"></div><footer></footer></div></div>`),q={v,body:v.querySelector('.body'),foot:v.querySelector('footer'),id:o.id,fix:o.fix,
     title(t){v.querySelector('h2').textContent=t},close(quiet){const i=sheets.indexOf(q);if(i<0)return;sheets.splice(i,1);v.classList.remove('on');setTimeout(()=>v.remove(),320);if(!quiet)AUD.fx('shut');o.onclose&&o.onclose()}};
   const x=v.querySelector('header button');if(x)x.onclick=()=>q.close();v.addEventListener('pointerdown',e=>{if(e.target===v&&!o.fix)q.close()});document.body.append(v);sheets.push(q);if(!o.quiet)AUD.fx('open');requestAnimationFrame(()=>requestAnimationFrame(()=>v.classList.add('on')));if(!o.foot)q.foot.remove();setTimeout(()=>x&&!COARSE&&x.focus({preventScroll:true}),60);return q}
@@ -24,7 +24,9 @@ addEventListener('wheel',e=>{const s=e.target.closest?.('.worlds');if(s&&Math.ab
 /* ---- Startbildschirm ---- */
 let titleW=0,tStrip;
 function buildTitle(){$('logo').innerHTML=$('blogo').innerHTML=LOGO;$('logo').setAttribute('aria-label','Atollo');titleMenu();tStrip=strip(titleW,i=>{if(i===-1)i=(titleW+1+(Math.random()*(WORLDS.length-1)|0))%WORLDS.length;tStrip.set(i);demo(i)},false);tStrip.id='tw';$('tw').replaceWith(tStrip);
-  const t=$('ttools');t.innerHTML='';[['full','Vollbild',fullscreen],['gear','Einstellungen',openSettings]].forEach(([i,l,f])=>{if(i==='full'&&!document.documentElement.requestFullscreen)return;const b=el(`<button class="icb" aria-label="${l}" title="${l}">${ic(i)}</button>`);b.onclick=()=>{AUD.fx('ui');f()};t.append(b)})}
+  titleTools()}
+// Knöpfe oben rechts. Der Lautsprecher merkt sich, wie laut es vorher war
+function titleTools(){const t=$('ttools'),an=CFG.master>0;t.innerHTML='';[[an?'ton':'stumm',an?'Ton aus':'Ton an',()=>{if(an)store.set('laut',CFG.master);setCfg('master',an?0:store.get('laut')||.9)}],['full','Vollbild',fullscreen],['gear','Einstellungen',openSettings]].forEach(([i,l,f])=>{if(i==='full'&&!document.documentElement.requestFullscreen)return;const b=el(`<button class="icb" aria-label="${l}" title="${l}">${ic(i)}</button>`);b.onclick=()=>{AUD.fx('ui');f()};t.append(b)})}
 function titleMenu(){const m=$('menu'),r=store.get('runde');m.innerHTML='';const add=(t,s,f,c='')=>{const b=el(`<button class="${c}"><span>${t}${s?`<small>${s}</small>`:''}</span></button>`);b.onclick=()=>{AUD.fx('ui');f()};m.append(b)};
   add('Spielen','An einem Gerät, mit Freunden oder gegen den Computer',openLocal,'hero');if(NET.able())RUNS.all().sort((a,b)=>(RUNS.now[b.code]?.dran?1:0)-(RUNS.now[a.code]?.dran?1:0)).slice(0,innerHeight<700?1:innerHeight<840?2:3).forEach(x=>add(`Raum ${x.code}`,RUNS.text(x),()=>openOnline(x.code),RUNS.now[x.code]?.dran?'dran':''));add('Online mit Freunden','Raum öffnen und Code verschicken',()=>openOnline());
   if(r&&r.S&&r.S.v===7&&r.S.ph!=='end')add('Runde fortsetzen',`${WORLDS[r.S.map]?.name}, ${r.S.sim?`Runde ${r.S.rd} von ${r.S.rds}`:`noch ${pn(r.S.deck.length,'Karte','Karten')}`}`,()=>{closeAll();openGame(r.S,'local')});add('So geht’s','',openRules);add('Einstellungen','',openSettings)}
@@ -143,11 +145,15 @@ function bubble(p,t){const b=plate(p);if(!b)return;b.querySelector('.bub')?.remo
 function openChat(){const q=sheet('Zuruf',{id:'chat'});const g=el('<div style="display:grid;grid-template-columns:1fr 1fr;gap:4px"></div>');PHR.forEach((t,i)=>g.append(btn(t,()=>{NET.say(i);const p=S.pl.findIndex(x=>x.id===NET.id);if(p>=0)bubble(p,t);q.close(true)},'sub')));q.body.append(g)}
 
 /* ---- Einstellungen ---- */
+// Eine Zeile Selbstauskunft: So lässt sich aus der Ferne sagen, warum es auf einem Gerät unscharf oder still ist
+const lageBild=()=>`Gerade: ${{low:'niedrig',mid:'mittel',high:'hoch',ultra:'ultra'}[tier]}, ${RES>=1?'volle Schärfe':Math.round(RES*100)+' % Schärfe'}, ${taktM<21?'läuft flüssig':taktM<36?'läuft fast flüssig':'ruckelt'}.`;
+const lageTon=()=>CFG.master<=0?'Der Ton ist aus.':!AUD.ctx||AUD.ctx.state!=='running'?'Der Ton wartet auf dein nächstes Tippen.':{aufnahme:'Die Musik läuft.',erzeugt:'Ersatzmusik läuft, bis die Aufnahme geladen ist.',aus:'Die Musik ist aus.',wartet:'Die Musik lädt noch.'}[AUD.stand.musik];
+const lage=f=>{const e=el(`<p class="note lage" style="margin:8px 0 6px">${f()}</p>`),i=setInterval(()=>e.isConnected?e.textContent=f():clearInterval(i),700);return e};
 function openSettings(){if(isOpen('set'))return;const q=sheet('Einstellungen',{id:'set'}),b=q.body;const s=(k,t,n)=>slider(t,CFG[k],v=>setCfg(k,v),()=>n&&AUD.fx(n));
-  b.append(grp('Ton',s('master','Gesamt','ui'),s('music','Musik'),s('sfx','Effekte','place'),s('amb','Umgebung')),
+  b.append(grp('Ton',s('master','Gesamt','ui'),s('music','Musik'),s('sfx','Effekte','place'),s('amb','Umgebung'),lage(lageTon)),
     grp('Wertung erklären',seg([['kurz','Kurz','nur das Ergebnis'],['lang','Ausführlich','mit Rechnung'],['warten','Bis ich tippe','bleibt stehen']],CFG.explain,v=>setCfg('explain',v))),
-    grp('Bild',seg([['auto','Auto'],['low','Niedrig'],['mid','Mittel'],['high','Hoch'],['ultra','Ultra']],CFG.quality,v=>setCfg('quality',v)),el('<p class="note" style="margin:8px 0 6px">Auto senkt die Qualität von selbst, wenn es ruckelt.</p>'),toggle('Kinolook','Tiefenschärfe, Filmkorn und stärkeres Leuchten',CFG.film,v=>setCfg('film',v)),toggle('Kamera folgt dem Spiel','Fährt zu neuen Karten und Wertungen',CFG.follow,v=>setCfg('follow',v)),toggle('Farbmarken über Figuren','Zeigt immer, wem eine Figur gehört',CFG.owners,v=>setCfg('owners',v)),toggle('Bewegung','Aus: weniger Animationen, ruhigeres Bild',CFG.motion,v=>setCfg('motion',v))),...[BELL.row(),appRow()].some(Boolean)?[grp('Dieses Gerät',BELL.row(),appRow())]:[],el(`<p class="note">Fassung ${VERSION}. Online brauchen alle dieselbe Fassung. Neu laden holt immer die neueste.</p>`))}
-cfgHooks.push((k,v)=>{if(k==='quality'){RES=1;store.del('res');DYN.done=DYN.noRes=false;DYN.t=null;if(v==='auto')store.del('tier');regrade()}if(k==='owners')syncPins();kick()});
+    grp('Bild',seg([['auto','Auto'],['low','Niedrig'],['mid','Mittel'],['high','Hoch'],['ultra','Ultra']],CFG.quality,v=>setCfg('quality',v)),lage(()=>(CFG.quality==='auto'?'Auto stellt sich auf dein Gerät ein. ':'')+lageBild()),toggle('Kinolook','Tiefenschärfe, Filmkorn und stärkeres Leuchten',CFG.film,v=>setCfg('film',v)),toggle('Kamera folgt dem Spiel','Fährt zu neuen Karten und Wertungen',CFG.follow,v=>setCfg('follow',v)),toggle('Farbmarken über Figuren','Zeigt immer, wem eine Figur gehört',CFG.owners,v=>setCfg('owners',v)),toggle('Bewegung','Aus: weniger Animationen, ruhigeres Bild',CFG.motion,v=>setCfg('motion',v))),...[BELL.row(),appRow()].some(Boolean)?[grp('Dieses Gerät',BELL.row(),appRow())]:[],el(`<p class="note">Fassung ${VERSION}. Online brauchen alle dieselbe Fassung. Neu laden holt immer die neueste.</p>`))}
+cfgHooks.push((k,v)=>{if(k==='master'&&$('ttools').children.length)titleTools();if(k==='quality'){store.del('bild');bildStart();regrade();bench()}if(k==='owners')syncPins();kick()});
 
 /* ---- Regeln ---- */
 function openRules(){if(isOpen('regeln'))return;const q=sheet('So geht’s',{id:'regeln'});const li=(i,h)=>`<li>${ic(i)}<div>${h}</div></li>`;

@@ -88,7 +88,9 @@ function roundClock(){if(S.ph==='end'||GM.ct===S.tn)return;GM.ct=S.tn;clock(S.li
 const busy=()=>{const p=who();return p>=0&&(S.sim?S.h[p].ph!=='done':mine(S.cur))};
 function tickClock(){const c=GM.tl;if(!c||!S)return;const q=$('clk'),l=Math.max(0,c.t1-performance.now()),s=Math.ceil(l/1000);q.querySelector('circle:last-of-type').style.strokeDashoffset=(1-clamp(l/c.dur))*100;if(s!==c.s){c.s=s;q.querySelector('b').textContent=s;q.classList.toggle('hot',s<=10);if(s<=5&&s>0&&busy())AUD.fx('tock')}}
 // Zeit um: Was schon über einem Platz schwebt, gilt. Sonst legt der Computer die Karte
-function timeUp(){GM.tl=null;if(S.sim){const rd=S.rd;for(let p=0;p<S.pl.length;p++){if(S.rd!==rd||S.ph==='end')break;if(S.h[p].ph!=='done')force(p)}}else force(S.cur)}
+// Wer seine Karte über einen Platz hält, kommt zuerst dran. Sonst könnte der Computer mit der Karte einer anderen Person den Platz verbauen
+const haelt=p=>{const w=mine(p)?GM.hand:SIM.seen[p];return S.h[p].ph==='place'&&!!(w&&w.k&&legal(S,S.h[p].tile)[w.k]?.includes(w.r))};
+function timeUp(){GM.tl=null;if(S.sim){const rd=S.rd,H=S.pl.map((_,p)=>haelt(p));for(const p of[...H.keys()].sort((a,b)=>H[b]-H[a]||a-b)){if(S.rd!==rd||S.ph==='end')break;if(S.h[p].ph!=='done')force(p)}}else force(S.cur)}
 async function force(p){const id=GM.game,tn=S.tn,on=()=>GM.game===id&&S&&S.ph!=='end'&&S.tn===tn&&(S.sim||S.cur===p),ph=()=>S.sim?S.h[p].ph:S.ph;
   for(let n=0;n<5&&on();n++){const q=ph();if(q==='draw'){commit(p,{t:'draw'});await zz(document.hidden?0:650)}else if(q==='flag'){commit(p,{t:'flag',s:null,x:n?0:3});return}else if(q!=='place')return;
     else{const L=legal(S,cardOf(p));if(!Object.keys(L).length){commit(p,{t:'swap'});continue}const w=mine(p)?GM.hand:SIM.seen[p],held=w&&w.k&&L[w.k]?.includes(w.r),m=held?w:botMove(S,p,lookedAt());commit(p,{t:'place',k:m.k,r:m.r,x:held?1:2});await zz(document.hidden?0:700)}}}

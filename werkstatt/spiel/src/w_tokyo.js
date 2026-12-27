@@ -89,7 +89,7 @@ WORLDS.push({id:'tokyo',name:'Tokio',tag:'Kirschblüte im Abendlicht',urban:1,to
     float pr=1.-smoothstep(8.4,8.6,vL);vec3 pth=vec3(.72,.60,.50)*(.92+.16*nC.g);vec3 prm=mix(grs,pth,smoothstep(3.6,3.8,vL)*smoothstep(5.6,5.4,vL));alb=mix(alb,prm,pr);
     alb=mix(vec3(.74,.70,.70)*(.9+.2*nC.g),alb,smoothstep(3.15,3.25,vL));rough=.95;bump=.05;
     if(vL<2.38){vec2 br=vec2((abs(wN.x)>abs(wN.z)?p.y:p.x)*.42,vWP.y*.75);br.x+=.5*step(.5,fract(br.y*.5));vec2 bf=abs(fract(br)-.5);alb=mix(vec3(.42,.38,.42),vec3(.62,.57,.58),h21(floor(br)))*(.72+.28*smoothstep(.0,.08,.5-max(bf.x,bf.y)));if(vL<.2)alb=mix(vec3(.18,.50,.55),vec3(.07,.24,.42),smoothstep(0.,-10.,vL));}
-    if(vL>97.){float y=vWP.y+(nB.g-.5)*1.2+(nA.r-.5)*1.6;alb=y>1.1?vec3(.36,.45,.20):y>-1.6?vec3(.52,.34,.25):mix(vec3(.46,.38,.42),vec3(.60,.50,.50),step(.5,fract(y*.36)));if(vWP.y<-7.9)alb=vec3(.045,.018,.022);rough=vWP.y<-7.9?.35:.95;}`},
+    if(cut){emi=vec3(0.);float d=tf+(nB.g-.5)*1.,y=vWP.y+(nA.r-.5)*1.6;alb=d<1.?(ob>1.6?vec3(.36,.45,.20):vec3(.80,.68,.50)):d<3.4?vec3(.52,.34,.25):mix(vec3(.46,.38,.42),vec3(.60,.50,.50),step(.5,fract(y*.36)));if(vWP.y<-10.5)alb=vec3(.045,.018,.022);rough=vWP.y<-10.5?.35:.95;}`},
   table:{env:.22,s:`
     // Schwarzer Lack mit Goldstaub und Wellenmuster am Rand
     vec4 c=nz(p*.0042),f=nz(p*.05);alb=mix(vec3(.030,.010,.018),vec3(.046,.014,.022),c.r);rough=.20+.05*f.g;nm=vec2(0.);metal=0.;

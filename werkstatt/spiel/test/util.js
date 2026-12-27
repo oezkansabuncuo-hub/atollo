@@ -11,4 +11,5 @@ exports.page=async(b,o={})=>{const c=await b.newContext({viewport:{width:o.w||12
   await p.addInitScript(g=>{if(g)window.requestAnimationFrame=f=>setTimeout(()=>f(performance.now()),g)},o.gap??220);
   await p.addInitScript(o=>{if(o.cfg)localStorage.setItem('atollo7-cfg',JSON.stringify(o.cfg));for(const k in o.store||{})localStorage.setItem('atollo7-'+k,JSON.stringify(o.store[k]));if(o.seed){let s=o.seed;Math.random=()=>{s=(s*1103515245+12345)&0x7fffffff;return s/0x7fffffff}}},{cfg:o.cfg||{quality:'low'},store:o.store,seed:o.seed});
   await p.goto(o.url||'http://localhost:8123/'+(o.hash||''));return p};
-exports.start=async p=>{await p.waitForSelector('#boot.rdy',{timeout:90000});await p.evaluate(()=>document.querySelector('#boot button').click())};
+// sparsam: nur jedes vierte Bild wirklich zeichnen. Hier rechnet ein Prozessor die Grafik für alle Fenster, bei dreien verhungert sonst eines
+exports.start=async(p,sparsam)=>{await p.waitForSelector('#boot.rdy',{timeout:90000});await p.evaluate(s=>{if(s){const r=renderFrame;let n=0;renderFrame=()=>{if(n++%4===0)r()};const d=drawPreview;drawPreview=()=>{if(n%4===1)d()}}document.querySelector('#boot button').click()},!!sparsam)};

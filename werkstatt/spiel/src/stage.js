@@ -93,14 +93,17 @@ let shake=0;const bump=v=>{if(CFG.motion)shake=Math.max(shake,v)};
 function runAnims(now){for(let i=anims.length-1;i>=0;i--){const a=anims[i];if(!a)continue;const t=clamp((now-a.t)/a.dur);a.fn(t);if(t>=1){const j=anims.indexOf(a);if(j>=0)anims.splice(j,1);a.done&&a.done()}}}
 // Ist das Fenster verdeckt, liefert der Browser keine Bilder mehr. Der Spielablauf hängt aber an den Bewegungen, also laufen sie dann über die Uhr weiter
 setInterval(()=>{const n=performance.now();if(anims.length&&n-lastT>400)runAnims(n)},150);
-let lastT=0,idle=0,fcount=0,avg=16,nAvg=0,paused=false,onFrame=()=>{},moved=true,dynSh=0;
-const pfOn={v:true};
+let lastT=0,takt0=0,taktM=17,fcount=0,paused=false,onFrame=()=>{},fahrt=false; // fahrt: Kamera bewegt sich deutlich
 function frame(now){raf=0;if(paused||document.hidden||!Wd||!lifeG)return;
-  const raw=now-lastT;lastT=now;const dt=clamp(raw/1000,.001,.05);fcount++;pace(raw);
+  const takt=now-takt0;takt0=now;if(takt<2000)taktM+=(Math.min(takt,250)-taktM)*.04;pace(takt,fahrt);
+  // Handy: Bewegen sich nur Wasser und Leben, reichen 30 Bilder je Sekunde. Dafür ist jedes voll scharf, und das Gerät bleibt kühl
+  if(COARSE&&!fahrt&&!anims.length&&!ptr.size&&shake<.01&&Math.abs(pvGoal-pvRot)<.01&&now-lastT<29)return kick();
+  const raw=now-lastT;lastT=now;const dt=clamp(raw/1000,.001,.05);fcount++;
   U.uT.value+=dt*(CFG.motion?1:.3);
+  if(!(fcount&15)&&(innerWidth!==W||innerHeight!==H))resizeAll(); // Beim Drehen melden manche Handys die neue Größe zu spät
   if(orbit){orbit.t+=dt;orbit.f(orbit.t,dt)}
   const k=1-Math.exp(-dt*(orbit?2:6.5));let mv=0;for(const q of['x','z','d','yaw','p']){const e=goal[q]-V[q];if(Math.abs(e)>(q==='yaw'||q==='p'?1e-4:.02)){V[q]+=e*k;mv+=Math.abs(e)/(q==='yaw'||q==='p'?.001:1)}}
-  V.y=(goal.y||0);
+  V.y=(goal.y||0);fahrt=!orbit&&mv/V.d>(fahrt?.0012:.004);rt=rts[COARSE&&fahrt?1:0];
   runAnims(now);
   if(hold&&!hold.busy){hold.g.position.y=hold.y+Math.sin(U.uT.value*2.1)*1.1}
   if(Math.abs(pvGoal-pvRot)>.0005)pvRot+=(pvGoal-pvRot)*(1-Math.exp(-dt*13));else pvRot=pvGoal;
@@ -111,20 +114,36 @@ function frame(now){raf=0;if(paused||document.hidden||!Wd||!lifeG)return;
   // Im Spiel bleibt das Brett scharf, nur das Startbild nutzt die volle Tiefenschärfe
   POST.dofR=(Wd.post.dofR??9)*(orbit?1:.5);POST.range=orbit?.16:.25;R.info.reset();renderFrame();drawPreview();onFrame(dt,mv>.05);
   kick()}
-/* Flüssig halten: zuerst die Auflösung in kleinen Schritten senken, erst danach die Qualitätsstufe.
-   Bringt ein Schritt nichts, bremst etwas anderes, zum Beispiel der Stromsparmodus. Dann kommt er zurück. */
-const DYN={t:null,noRes:false,done:false},GRADE=['ultra','high','mid','low'];
-function setRes(v){RES=v;store.set('res',v);avg=16;nAvg=-40;resizeAll()}
-function pace(raw){if(CFG.quality!=='auto'||DYN.done||raw<4||raw>250)return;avg+=(raw-avg)*.04;if(++nAvg<110)return;nAvg=0;const t=DYN.t;DYN.t=null;
-  if(t&&avg>t.ms*.94){if(t.w==='res'){DYN.noRes=true;setRes(t.v)}else{DYN.done=true;store.set('tier',t.v);regrade()}return}
-  if(avg<=20.5)return;const i=GRADE.indexOf(tier);
-  if(!DYN.noRes&&RES>.68){DYN.t={w:'res',v:RES,ms:avg};setRes(RES*.86)}else if(i<3){DYN.t={w:'tier',v:tier,ms:avg};DYN.noRes=false;RES=1;store.set('res',1);store.set('tier',GRADE[i+1]);regrade()}else DYN.done=true}
-// Neues Spiel, neue Chance: wieder etwas schärfer versuchen
-function freshPace(){DYN.done=DYN.noRes=false;DYN.t=null;if(CFG.quality==='auto'&&RES<1)setRes(Math.min(1,RES*1.17))}
-// Beim ersten Start kurz messen, wie schnell dieses Gerät zeichnet
-function bench(){if(CFG.quality!=='auto'||store.get('tier'))return;const g=R.getContext(),px=new Uint8Array(4),sync=()=>g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);renderFrame();sync();const t=performance.now();for(let i=0;i<3;i++)renderFrame();sync();const ms=(performance.now()-t)/3,n=ms>70?'low':ms>26?(tier==='mid'?'low':'mid'):ms<7&&COARSE?'high':tier;store.set('tier',n);if(n!==tier)regrade()}
+/* ---- Bild so scharf wie möglich und trotzdem flüssig ----
+   Eine Leiter von ganz scharf bis ganz sparsam. Entschieden wird über den Schnitt vieler Bilder, die langsamsten zwölf Prozent zählen nicht:
+   Ein kurzer Hänger, etwa beim Weltwechsel, darf das Bild nicht unscharf machen. Bringt ein Schritt nichts, bremst etwas anderes,
+   zum Beispiel der Stromsparmodus. Dann kommt er zurück. Läuft es länger flüssig, wird es Schritt für Schritt wieder schärfer. */
+class Regler{constructor(n,art,gehe,vor){Object.assign(this,{n,art,gehe,vor,i:0,dach:0});this.neu()}
+  neu(){Object.assign(this,{v:[],pause:30,zuviel:0,gut:0,warte:3,probe:null,fest:false,ohne:false})}
+  stelle(i){this.i=i;this.v=[];this.pause=20;this.gehe(i)}
+  bild(ms){if(this.pause>0){this.pause--;return}this.v.push(ms);const n=this.v.length;if(n<90&&!(n===30&&Math.min(...this.v)>40))return;
+    const s=this.v.sort((a,b)=>a-b),m=s.slice(0,Math.ceil(n*.88)).reduce((a,b)=>a+b)/Math.ceil(n*.88),p=this.probe;this.v=[];this.probe=null;
+    if(p&&p.i>p.von&&m>p.ms*.94){const gleich=this.art(p.i)===this.art(p.von);this.stelle(p.von);gleich?this.ohne=true:this.fest=true;return} // Schritt nach unten brachte nichts
+    if(p&&p.i<p.von){if(m>20.5){this.warte*=4;return this.stelle(p.von)}merkBild()}else if(p)merkBild();
+    if(m>20.5){this.gut=0;if(this.fest||++this.zuviel<2&&m<34)return;this.zuviel=0;let j=this.i+1;if(this.ohne)while(j<this.n&&this.art(j)===this.art(this.i))j++;this.ohne=false;if(this.vor?.(j))return;if(j>=this.n){this.fest=true;return}this.probe={von:this.i,i:j,ms:m};return this.stelle(j)}
+    this.zuviel=0;if(m<18.4&&this.i>this.dach&&++this.gut>=this.warte){this.gut=0;this.probe={von:this.i,i:this.i-1,ms:m};this.stelle(this.i-1)}}}
+const STUFEN=COARSE?[['high',1],['mid',1],['mid',.86],['mid',.74],['low',.74],['low',.62],['low',.5]]:[['high',1],['high',.86],['high',.74],['mid',1],['mid',.86],['mid',.74],['low',1],['low',.86],['low',.74]],FAHRTEN=[.72,.62,.54,.46,.38];
+const ruhe=new Regler(STUFEN.length,i=>STUFEN[i][0],i=>{RES=STUFEN[i][1];if(STUFEN[i][0]!==tier)regrade();else resizeAll()});
+// Handy: Bevor Kamerafahrten arg grob werden, lieber etwas weniger Bewuchs. Die volle Ausstattung kommt dann nicht mehr von selbst zurück (x)
+const tempo=new Regler(FAHRTEN.length,()=>'',i=>{FAHRT=FAHRTEN[i];resizeAll()},j=>{if(!COARSE||ruhe.i||j<3)return false;ruhe.dach=1;ruhe.x=1;ruhe.neu();ruhe.stelle(1);tempo.neu();tempo.stelle(0);merkBild();return true});
+const merkBild=()=>CFG.quality==='auto'&&store.set('bild',{r:ruhe.i,f:tempo.i,d:ruhe.dach,x:ruhe.x|0});
+function pace(ms,faehrt){if(CFG.quality!=='auto'||ms<4||ms>250)return;(COARSE&&faehrt?tempo:ruhe).bild(ms)}
+// Neue Runde: Was vorhin nicht ging, darf noch einmal versucht werden
+function freshPace(){for(const r of[ruhe,tempo])if(!r.probe)r.neu()}
+// Beim Start gilt die gemerkte Stufe. Handys fangen in der Mitte an, die volle Ausstattung (dach 0) gibt es nur mit gemessener Reserve
+function bildStart(){store.del('tier');store.del('res');const b=CFG.quality==='auto'&&store.get('bild')||{r:COARSE?1:0,f:0,d:COARSE?1:0};ruhe.i=clamp(b.r|0,0,STUFEN.length-1);tempo.i=clamp(b.f|0,0,FAHRTEN.length-1);ruhe.dach=b.d?1:0;ruhe.x=b.x|0;RES=CFG.quality==='auto'?STUFEN[ruhe.i][1]:1;FAHRT=FAHRTEN[tempo.i];ruhe.neu();tempo.neu()}
+// Aus der Zeit für ein Bild in voller Schärfe: Stufe r, Schärfe bei Kamerafahrten f, höchste erlaubte Stufe d
+function einstufen(ms){if(!COARSE)return{r:ms>70?6:ms>26?3:0,f:0,d:0};const reich=ms<13,f=FAHRTEN.findIndex(q=>ms*(reich?2:1)*q*q<14);return{r:reich?0:ms<30?1:ms<40?2:ms<54?3:ms<90?5:6,f:f<0?FAHRTEN.length-1:f,d:reich?0:1}}
+// Kurz messen, wie schnell dieses Gerät zeichnet. Läuft ein Handy in der Mitte gut, wird bei jedem Start noch einmal nach Reserve geschaut
+function bench(){const b=store.get('bild');if(CFG.quality!=='auto'||b&&!(COARSE&&ruhe.i===1&&ruhe.dach&&!ruhe.x))return;const g=R.getContext(),px=new Uint8Array(4),sync=()=>g.readPixels(0,0,1,1,g.RGBA,g.UNSIGNED_BYTE,px);renderFrame();sync();const t=performance.now();for(let i=0;i<3;i++)renderFrame();sync();
+  const q=einstufen((performance.now()-t)/3);if(b&&q.d)return;ruhe.i=q.r;ruhe.dach=q.d;tempo.i=q.f;FAHRT=FAHRTEN[q.f];merkBild();RES=STUFEN[ruhe.i][1];if(STUFEN[ruhe.i][0]!==tier)regrade();else resizeAll()}
 // Neue Qualitätsstufe übernehmen, ohne das Spiel zu unterbrechen
-function regrade(){const t0=tier;setTier();if(t0!==tier||true){resizeAll();if(pv){pv.m.dispose();pv.b.forEach(q=>q.dispose());pv=null}if(Z&&!orbit&&t0!==tier){for(const k in built)built[k].id='';}if(Z)syncTiles();if(lifeG)lifeWorld();shC.x=1e9;poolDirty=shadowDirty=true;avg=16;nAvg=-90}kick()}
+function regrade(){const t0=tier;setTier();if(t0!==tier||true){resizeAll();if(pv){pv.m.dispose();pv.b.forEach(q=>q.dispose());pv=null}if(Z&&!orbit&&t0!==tier){for(const k in built)built[k].id='';}if(Z)syncTiles();if(lifeG)lifeWorld();shC.x=1e9;poolDirty=shadowDirty=true;ruhe.pause=tempo.pause=40}kick()}
 function resizeAll(){resize(innerWidth,innerHeight);cam.aspect=W/H;cam.fov=W<H?40:32;cam.updateProjectionMatrix();shC.x=1e9;poolDirty=true;kick()}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden){lastT=performance.now();kick()}else for(const a of anims.splice(0)){a.fn(1);a.done&&a.done()}});
 

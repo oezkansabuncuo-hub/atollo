@@ -69,8 +69,11 @@ WORLDS.push({id:'jungle',name:'Dschungel',tag:'Versunkene Tempel im Regenwald',
     alb=mix(sand,alb,smoothstep(1.8,4.6,inl));alb*=mix(.42,1.,smoothstep(-.6,1.6,vL));rough=mix(.45,.95,smoothstep(-.4,2.,vL));
     if(vL<0.){float d=smoothstep(0.,12.,-vL);vec3 bed=mix(vec3(.16,.15,.085),vec3(.018,.055,.052),d);float ca=pow(1.-abs(nz(p*.021+uT*.006).b-nz(p*.024-uT*.005+.3).b),7.)*(1.-d);alb=bed*(.8+.4*nC.g)+vec3(.12,.15,.10)*ca*.6;}
     bump=mix(.35,.62,smoothstep(1.,5.,vL));
-    if(vL>97.){float y=vWP.y+(nB.g-.5)*2.6+(nA.r-.5)*3.;alb=y>2.?vec3(.055,.040,.022):y>-2.4?mix(vec3(.13,.080,.045),vec3(.085,.055,.034),nC.r):mix(vec3(.12,.11,.095),vec3(.19,.175,.15),step(.5,fract(y*.45))*.6+nC.g*.4);bump=.55;rough=.95;
-      if(vWP.y<-7.9){alb=vec3(.030,.020,.013);rough=.4;bump=.02;}}`},
+    if(cut){ // Rasennarbe oder Strand, Humus, rote Erde mit Steinen, unten Kalkstein
+      float d=tf+(nB.g-.5)*1.3,y=vWP.y+(nA.r-.5)*3.2;vec3 fels=mix(vec3(.15,.135,.112),vec3(.27,.245,.205),smoothstep(.42,.58,fract(y*.40))*.6+nC.g*.4);
+      alb=mix(fels,mix(vec3(.17,.090,.042),vec3(.105,.056,.026),nC.r),smoothstep(-3.2,-2.4,y));alb=mix(alb,fels*1.1,smoothstep(.60,.68,nB.b*.7+nC.b*.3)*smoothstep(2.2,3.2,d)*.85);
+      alb=mix(vec3(.052,.032,.016),alb,smoothstep(1.5,2.6,d));alb=mix(mix(vec3(.42,.35,.23),vec3(.060,.110,.022),smoothstep(1.2,2.6,ob)),alb,smoothstep(.45,.85,d));bump=.5;rough=.95;
+      if(vWP.y<-10.5){alb=vec3(.030,.020,.013);rough=.4;bump=.02;}}`},
   table:{s:`
     // Nussbaumdielen, seidenmatt lackiert, Messingband am Rand
     float pw=118.;float id=floor(p.y/pw),f=fract(p.y/pw);float xo=p.x+id*411.;float seg=floor(xo/900.);vec2 g=vec2(xo*.0021+id*.37+seg*.61,p.y*.021+id*.19);

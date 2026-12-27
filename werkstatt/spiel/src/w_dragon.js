@@ -61,8 +61,11 @@ WORLDS.push({id:'dragon',name:'Drachenreich',tag:'Burgen, Glut und alte Banner',
     vec3 sh0=mix(vec3(.085,.083,.080),vec3(.19,.18,.165),step(.5,nC.b)*.5+nC.g*.5);alb=mix(sh0,alb,smoothstep(1.6,4.4,inl));alb*=mix(.40,1.,smoothstep(-.6,1.6,vL));rough=mix(.38,.95,smoothstep(-.4,2.2,vL));
     if(vL<0.){float d=smoothstep(0.,11.,-vL);alb=mix(vec3(.075,.078,.065),vec3(.010,.022,.028),d)*(.7+.5*nC.g);}
     bump=mix(.7,.62,smoothstep(1.,5.,vL));
-    if(vL>97.){float y=vWP.y+(nB.g-.5)*3.2+(nA.r-.5)*4.;alb=y>2.5?vec3(.045,.036,.024):mix(vec3(.050,.049,.052),vec3(.14,.135,.13),nC.g*.6+step(.6,fract(y*.3))*.35);bump=.7;rough=.92;
-      if(vWP.y<-7.9){alb=vec3(.016,.015,.016);rough=.4;bump=.02;}}`},
+    if(cut){ // Heide, dunkler Boden, Schiefer mit einer Eisenader
+      float d=tf+(nB.g-.5)*1.4,y=vWP.y+(nA.r-.5)*3.+p.x*.035;vec3 fels=mix(vec3(.060,.062,.072),vec3(.215,.212,.210),smoothstep(.30,.62,fract(y*.30))*.5+nC.g*.5);
+      fels=mix(fels,vec3(.24,.080,.042),smoothstep(.92,.97,fract(y*.085+.15))*.6);fels=mix(fels,vec3(.27,.262,.25),smoothstep(.62,.70,nB.b*.7+nC.b*.3)*.5);alb=mix(vec3(.050,.034,.021),fels,smoothstep(1.4,2.6,d));
+      alb=mix(mix(vec3(.20,.19,.17),vec3(.115,.125,.040),smoothstep(1.2,2.6,ob)),alb,smoothstep(.4,.8,d));bump=.6;rough=.92;
+      if(vWP.y<-10.5){alb=vec3(.016,.015,.016);rough=.4;bump=.02;}}`},
   table:{env:.55,s:`
     // Schwarzgebrannte Eiche mit Eisenbändern und Nieten
     float pw=150.;float id=floor(p.y/pw),f=fract(p.y/pw);float xo=p.x+id*517.;vec4 a=nz(vec2(xo*.0019+id*.31,p.y*.017+id*.7)),b=nz(vec2(xo*.0052,p.y*.052)+.3),c=nz(vec2(xo*.011,p.y*.15));

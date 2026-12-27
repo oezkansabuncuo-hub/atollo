@@ -70,8 +70,8 @@ WORLDS.push({id:'neon',name:'Neonstadt',tag:'Regennacht über der Megacity',urba
     alb=mix(vec3(.050,.053,.064)*(.7+.6*nC.g),alb,smoothstep(3.3,3.6,vL));emi+=qc*(smoothstep(.30,.10,abs(vL-2.9))*3.4+exp(-abs(vL-2.9)*.9)*.12);
     if(vL<1.){alb=mix(vec3(.030,.033,.042),alb,smoothstep(-1.,1.,vL));emi+=qc*.05*smoothstep(-6.,0.,vL);rough=.6;}
     alb*=mix(.5,1.,smoothstep(-1.,2.,vL));
-    if(vL>97.){float y=vWP.y;float a=abs(wN.x)>.5?p.y:p.x;vec2 c=vec2(a*.11,y*.42);vec2 ci=floor(c),cf=fract(c);alb=vec3(.030,.032,.040)*(.7+.6*nB.g);rough=.45;bump=.1;
-      float wi=step(.16,cf.x)*step(cf.x,.84)*step(.24,cf.y)*step(cf.y,.70);float on=step(.60,h21(ci+17.));vec3 wc=mix(vec3(1.,.50,.18),vec3(.12,.66,1.),step(.55,h21(ci+5.)));if(y<1.2&&y>-7.4)emi+=wc*wi*on*.55;
+    if(cut){emi=vec3(0.);float y=vWP.y;vec2 c=vec2(p.x*.11,y*.42);vec2 ci=floor(c),cf=fract(c);alb=vec3(.030,.032,.040)*(.7+.6*nB.g);rough=.45;bump=.1;
+      float wi=step(.16,cf.x)*step(cf.x,.84)*step(.24,cf.y)*step(cf.y,.70);float on=step(.60,h21(ci+17.));vec3 wc=mix(vec3(1.,.50,.18),vec3(.12,.66,1.),step(.55,h21(ci+5.)));if(ob>1.5&&y<1.2&&y>-7.4)emi+=wc*wi*on*.55;
       if(y<-7.9){alb=vec3(.012,.012,.016);rough=.3;emi+=qc*smoothstep(.22,.06,abs(y+9.6))*2.6;}}`},
   table:{env:.22,s:`
     // Rauchglas mit Leiterbahnen und umlaufendem Lichtband

@@ -21,7 +21,10 @@ const G=D.map((d,di)=>{
     br=d.r.map(g=>{if(g.length===1){const k=many?42:d.l?32:29;return[mid(g[0]),into(g[0],k)]}
       const[a,b]=g;if((b-a+4)%4===2)return[mid(a),mid(b)];
       const P=[];for(let t=0;t<=12;t++)P.push(bz(mid(a),into(a,29),into(b,29),mid(b),t/12));return P});
-  const land=(x,y)=>Math.max(...isl.map(P=>polyD(P,x,y)),d.l?20-Math.hypot(x-50,y-50):-99,-60);
+  // Liegen zwei verschiedene Inseln auf einer Karte, bleibt zwischen ihnen überall ein Streifen Wasser, auch wo sie sich in einer Ecke treffen
+  const kanal=(x,y)=>{if(isl.length<2)return 99;const v=isl.map(P=>polyD(P,x,y)).sort((a,b)=>b-a);return .75*(v[0]-v[1])-5};
+  const insel=(i,x,y)=>Math.min(polyD(isl[i],x,y),kanal(x,y));
+  const land=(x,y)=>Math.max(Math.min(Math.max(...isl.map(P=>polyD(P,x,y))),kanal(x,y)),d.l?20-Math.hypot(x-50,y-50):-99,-60);
   const pathD=(P,x,y)=>{let m=99;for(let i=1;i<P.length;i++)m=Math.min(m,segD(x,y,P[i-1],P[i]));return m};
   const brD=(x,y)=>Math.min(99,...br.map(P=>pathD(P,x,y)),many?Math.hypot(x-50,y-50)-8:99);
   const at=[];
@@ -41,11 +44,11 @@ const G=D.map((d,di)=>{
   // Welches Gebiet liegt an dieser Stelle? (Nummer wie in segs, -1 = keins)
   const reg=(x,y)=>{for(let i=0;i<br.length;i++)if(pathD(br[i],x,y)<BRW+1.5)return d.i.length+i;
     if(d.l&&Math.hypot(x-50,y-50)<20)return d.i.length+d.r.length;
-    for(let i=0;i<isl.length;i++)if(polyD(isl[i],x,y)>0)return i;return water(x,y)};
+    for(let i=0;i<isl.length;i++)if(insel(i,x,y)>0)return i;return water(x,y)};
   // Abstand zum Rand eines Gebiets, innen positiv: für die leuchtenden Umrisse
-  const dist=(s,x,y)=>{if(s<d.i.length)return polyD(isl[s],x,y);s-=d.i.length;if(s<br.length)return BRW-pathD(br[s],x,y);s-=br.length;
+  const dist=(s,x,y)=>{if(s<d.i.length)return insel(s,x,y);s-=d.i.length;if(s<br.length)return BRW-pathD(br[s],x,y);s-=br.length;
     if(d.l){if(!s)return 20-Math.hypot(x-50,y-50);s--}
     const v=water(x,y);return v===w0+s?Math.min(-land(x,y),brD(x,y)-BRW):-1};
-  return{isl,br,many,land,brD,at,reg,dist,pathD,water}});
+  return{isl,br,many,land,kanal,brD,at,reg,dist,pathD,water}});
 // Drehung einer Karte: Ortsangaben von der Vorlage auf das Feld und zurück (Mitte = 0)
 const rot=(u,v,r)=>{for(let i=0;i<r;i++)[u,v]=[-v,u];return[u,v]},unrot=(u,v,r)=>{for(let i=0;i<r;i++)[u,v]=[v,-u];return[u,v]};
