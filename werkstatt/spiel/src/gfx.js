@@ -219,7 +219,7 @@ function makePost(){
   PA.up=fsq(`uniform sampler2D t;uniform vec2 px;uniform float k;void main(){vec3 q=texture2D(t,v).rgb*4.;q+=(texture2D(t,v+px*vec2(-1,0)).rgb+texture2D(t,v+px*vec2(1,0)).rgb+texture2D(t,v+px*vec2(0,-1)).rgb+texture2D(t,v+px*vec2(0,1)).rgb)*2.;q+=texture2D(t,v+px*vec2(-1,-1)).rgb+texture2D(t,v+px*vec2(1,-1)).rgb+texture2D(t,v+px*vec2(-1,1)).rgb+texture2D(t,v+px*vec2(1,1)).rgb;gl_FragColor=vec4(q/16.*k,1.);}`,
     {t:tx(),px:v2(),k:{value:1}},{blending:T.AdditiveBlending,transparent:true});
   PA.ao=fsq(ZF+`uniform mat4 iP;uniform vec2 px;uniform float rad,pr;
-    vec3 P(vec2 u){float z=vz(u);vec4 q=iP*vec4(u*2.-1.,1.,1.);return q.xyz/q.w*(z/-(q.z/q.w));}
+    vec3 P(vec2 u){float z=vz(u);return vec3((u*2.-1.)*vec2(iP[0][0],iP[1][1])*z,-z);}
     void main(){float z=vz(v);if(z>nf.y*.6){gl_FragColor=vec4(1.);return;}vec3 p=P(v);
       vec3 dx1=P(v+vec2(px.x,0.))-p,dx2=p-P(v-vec2(px.x,0.)),dy1=P(v+vec2(0.,px.y))-p,dy2=p-P(v-vec2(0.,px.y));
       vec3 n=cross(abs(dx1.z)<abs(dx2.z)?dx1:dx2,abs(dy1.z)<abs(dy2.z)?dy1:dy2);float nl=length(n);if(!(nl>1e-9)){gl_FragColor=vec4(1.);return;}n/=nl;
@@ -270,13 +270,14 @@ function renderInset(camera,x,y,w,h,rad,bg,alpha=1,sx=1,neu=true){ // x,y,w,h in
   R.autoClear=false;for(let i=2;i>0;i--){up.uniforms.t.value=pv.b[i].texture;up.uniforms.px.value.set(1/pv.b[i].width,1/pv.b[i].height);up.uniforms.k.value=.9;blit(up,pv.b[i-1])}}
   R.autoClear=false;  const u=PA.out.uniforms,vg=u.vig.value;u.t.value=pv.m.texture;u.tB.value=pv.b[0].texture;u.tD.value=pv.m.depthTexture;u.nf.value.set(camera.near,camera.far);u.px.value.set(1/pw,1/ph);u.useA.value=0;u.useF.value=0;u.aa.value=Q.ms?0:1;u.asp.value=w/h;u.vig.value=.32;u.rnd.value.set(w,h,rad);u.al.value=alpha;
   const X=Math.round((x+w*(1-sx)/2)*PX),Y=Math.round((H-y-h)*PX),vw=Math.max(1,Math.round(pw*sx));R.setRenderTarget(null);R.setViewport(X,Y,vw,ph);R.setScissor(X,Y,pw,ph);R.setScissorTest(true);fsM.material=PA.out;R.render(fsS,fsC);R.setScissorTest(false);R.setViewport(0,0,Math.floor(W*PX),Math.floor(H*PX));R.autoClear=true;u.rnd.value.set(0,0,0);u.vig.value=vg;u.al.value=1}
-// Wie unscharf würde es an den Bildecken höchstens (in Bildpunkten)? Beim Blick von oben liegt der ganze Tisch im scharfen Bereich, dann entfällt der teure Schritt
+// Wie unscharf würde es an den Bildecken höchstens (in Bildpunkten)? Beim Blick von oben liegt der ganze Tisch im scharfen Bereich, dann entfällt der teure Schritt.
+// Weil die Unschärfe von null an wächst, sieht man das Zu- und Abschalten nicht
 const _tf=new T.Vector3(),_tr=new T.Vector3();
 function tiefe(){let m=0;cam.getWorldDirection(_tf);for(const x of[-1,1])for(const y of[-1,1]){_tr.set(x,y,.5).unproject(cam).sub(cam.position).normalize();if(_tr.y>-.02)return 99;for(const h of[-10,30]){const z=(h-cam.position.y)/_tr.y*_tr.dot(_tf);m=Math.max(m,(Math.abs(z-POST.focus)/POST.focus-POST.range)/POST.fall)}}return clamp(m)*POST.dofR*rt.main.height/900}
 function renderFrame(){
   const w=rt.main.width,h=rt.main.height,D=rt.main.depthTexture,nf=(m)=>m.uniforms.nf.value.set(cam.near,cam.far);
   R.setRenderTarget(rt.main);R.clear();R.render(scene,cam);
-  const cine=CFG.film,ao=Q.ao&&rt.a,dof=Q.dof&&rt.f&&cine&&POST.dofR>.5&&tiefe()>.6;
+  const cine=CFG.film,ao=Q.ao&&rt.a,dof=Q.dof&&rt.f&&cine&&POST.dofR>.5&&tiefe()>.05;
   if(ao){const m=PA.ao;m.uniforms.tD.value=D;nf(m);m.uniforms.iP.value.copy(cam.projectionMatrixInverse);m.uniforms.px.value.set(2/w,2/h);m.uniforms.pr.value=h*.5*cam.projectionMatrix.elements[5]*.5;blit(m,rt.a);const b=PA.aob;b.uniforms.tD.value=D;nf(b);b.uniforms.t.value=rt.a.texture;b.uniforms.px.value.set(2/w,2/h);blit(b,rt.a2)}
   const n=rt.b.length,dn=PA.down,up=PA.up;let src=rt.main;
   for(let i=0;i<n;i++){dn.uniforms.t.value=src.texture;dn.uniforms.px.value.set(1/src.width,1/src.height);dn.uniforms.first.value=i?0:1;dn.uniforms.thr.value=POST.thr;blit(dn,rt.b[i]);src=rt.b[i]}

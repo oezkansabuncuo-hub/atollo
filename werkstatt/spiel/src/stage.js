@@ -95,6 +95,8 @@ let shake=0;const bump=v=>{if(CFG.motion)shake=Math.max(shake,v)};
 function runAnims(now){for(let i=anims.length-1;i>=0;i--){const a=anims[i];if(!a)continue;const t=clamp((now-a.t)/a.dur);a.fn(t);if(t>=1){const j=anims.indexOf(a);if(j>=0)anims.splice(j,1);a.done&&a.done()}}}
 // Ist das Fenster verdeckt, liefert der Browser keine Bilder mehr. Der Spielablauf hängt aber an den Bewegungen, also laufen sie dann über die Uhr weiter
 setInterval(()=>{const n=performance.now();if(anims.length&&n-lastT>400)runAnims(n)},150);
+// Im Spiel ist das Brett überall scharf, erst ein flacher Blick über den Tisch verschwimmt hinten. Das Startbild nutzt die volle Tiefenschärfe
+const spielTiefe=()=>{POST.dofR=(Wd.post.dofR??9)*(orbit?1:.5);POST.range=orbit?.16:.62;POST.fall=orbit?.55:.40};
 let lastT=0,takt0=0,taktM=17,fcount=0,paused=false,onFrame=()=>{},fahrt=false; // fahrt: Kamera bewegt sich deutlich
 function frame(now){raf=0;if(paused||document.hidden||!Wd||!lifeG)return;
   const takt=now-takt0;takt0=now;if(takt<2000)taktM+=(Math.min(takt,250)-taktM)*.04;pace(takt,fahrt);
@@ -113,8 +115,7 @@ function frame(now){raf=0;if(paused||document.hidden||!Wd||!lifeG)return;
   if(shake>.01){cam.position.x+=Math.sin(now*.09)*shake;cam.position.y+=Math.cos(now*.11)*shake;cam.updateMatrixWorld();shake*=Math.exp(-dt*9)}
   const dz=Math.abs(V.d-lastG.d)/V.d;if(poolDirty||Math.hypot(V.x-lastG.x,V.z-lastG.z)>V.d*.02||dz>.02||Math.abs(V.yaw-lastG.yaw)>.02||Math.abs(V.p-lastG.p)>.02)gather();
   if(shadowDirty){R.shadowMap.needsUpdate=true;shadowDirty=false}
-  // Im Spiel bleibt das Brett scharf, nur das Startbild nutzt die volle Tiefenschärfe
-  POST.dofR=(Wd.post.dofR??9)*(orbit?1:.5);POST.range=orbit?.16:.25;R.info.reset();renderFrame();drawPreview();onFrame(dt,mv>.05);
+  spielTiefe();R.info.reset();renderFrame();drawPreview();onFrame(dt,mv>.05);
   kick()}
 /* ---- Bild so scharf wie möglich und trotzdem flüssig ----
    Eine Leiter von ganz scharf bis ganz sparsam. Entschieden wird über den Schnitt vieler Bilder, die langsamsten zwölf Prozent zählen nicht:
