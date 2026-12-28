@@ -233,8 +233,10 @@ function inspect(S,k,s){const F=feat(S,k,s),now=calc(S,F,true),c=count(F);
   return{F,k:F.k,open:F.open,gaps:F.gaps,n:F.tiles.size,tr:F.tr,sh:F.k==='W'?shores(S,F):null,c,w:owners(F),now,goal}}
 // Was ist noch im Stapel? Je Kartenart die Anzahl, davon mit Truhe, Palast oder Rasthaus. Die Reihenfolge verrät es nicht
 const rest=S=>D.map((_,d)=>{const L=S.deck.filter(c=>c.d===d),n=t=>L.filter(c=>c.t===t).length;return{d,n:L.length,truhe:n(1),pal:n(3),gast:n(4)}});
-// Freie Plätze, auf die keine der übrigen Karten mehr passt. Karten, die gerade jemand in der Hand hat, zählen noch mit
-function luecken(S){const A=new Set(S.deck.map(c=>c.d));if(S.tile)A.add(S.tile.d);if(S.h)for(const h of S.h)if(h.tile)A.add(h.tile.d);const L=[...A];return rim(S).filter(k=>!L.some(d=>[0,1,2,3].some(r=>fits(S,k,{d,r}))))}
+// Karten, die gerade jemand in der Hand hat. Liegt eine schon auf dem Tisch Z und es geht nur noch um die Figur, gehört sie nicht mehr dazu
+const inHand=(S,Z=S)=>(S.sim?S.h:[{tile:S.tile,ph:S.ph,last:S.last}]).filter(h=>h.tile&&!(h.ph==='flag'&&Z.tiles[h.last])).map(h=>h.tile);
+// Freie Plätze auf dem Tisch Z, auf die keine der übrigen Karten mehr passt
+function luecken(S,Z=S){const L=[...new Set([...S.deck,...inHand(S,Z)].map(c=>c.d))];return rim(Z).filter(k=>!L.some(d=>[0,1,2,3].some(r=>fits(Z,k,{d,r}))))}
 // Punkte einer Person nach Herkunft
 function byKind(S,p,upto=1e9){const o={I:0,R:0,L:0,W:0,X:0,E:0};for(const e of S.log)if(e.id<upto&&e.w.includes(p))o['SC'.includes(e.k)?'X':e.e?'E':e.k]+=e.v;return o}
 

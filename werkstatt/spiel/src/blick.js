@@ -14,11 +14,11 @@ function openStapel(){if(!S||isOpen('stapel'))return;const q=sheet('Noch im Stap
   q.body.append(w);const da=T_.filter(t=>R.some(x=>x[t[0]]));if(da.length)q.body.append(el(`<p class="note kbl">${da.map(t=>`<span>${ic(t[1])}davon mit ${t[2]}</span>`).join('')}</p>`))}
 // Farben je Gebiet, Zeichen für tote Lücken, Paläste und Rasthäuser. Baut sich neu auf, sobald sich am Brett etwas ändert
 function ubLeer(){UB.r.forEach(h=>h.kill(160));UB.m.forEach(a=>a.off());UB.r=[];UB.m=[];UB.k=''}
-function ubZeig(){if(!UB.an||!S||GM.mode==null)return;const F=Object.values(figs).filter(f=>!f.busy),k=Object.keys(Z.tiles).length+'|'+F.map(f=>f.id+f.p).sort().join()+'|'+S.deck.length;
+function ubZeig(){if(!UB.an||!S||GM.mode==null)return;const F=Object.values(figs).filter(f=>!f.busy),k=[Object.keys(Z.tiles).length,F.map(f=>f.id+f.p).sort(),S.deck.length,inHand(S,Z).map(t=>t.d)].join('|');
   if(k===UB.k&&!UB.r.some(h=>h.off))return;ubLeer();UB.k=k;const seen=new Set();
   for(const f of F){if(seen.has(f.id)||!Z.tiles[f.k])continue;const Q=feat(Z,f.k,f.s);Q.ids.forEach(x=>seen.add(x));const w=owners(Q);if(w.length)UB.r.push(region(Z.tiles,Q.ids,Q.k,w.map(colOf),{a:.88,fill:2.1,w:1.7,rand:.28,in:260}))}
   const an=(x,y,z,h,c)=>UB.m.push(attach(el(`<div class="mk ${c}"><i>${h}</i></div>`),x,y,z));
-  for(const q of luecken({tiles:Z.tiles,deck:S.deck,tile:S.tile,h:S.h})){const[x,y]=xy(q);an(x*100,-6,y*100,ic('x'),'tot')}
+  for(const q of luecken(S,Z)){const[x,y]=xy(q);an(x*100,-6,y*100,ic('x'),'tot')}
   const V_=new T.Vector3(),M_=new T.Matrix4();for(const k in Z.tiles){const t=Z.tiles[k];if(t.t<3||!built[k])continue;const q=built[k].inst[t.t===3?'palast':'gasthaus'];if(!q)continue;V_.setFromMatrixPosition(M_.fromArray(q.m,0));an(built[k].X+V_.x,V_.y+(t.t===3?24:18),built[k].Zz+V_.z,ic(t.t===3?'P':'T'),t.t===3?'P':'T')}
   const u=$('ub'),hat=c=>UB.m.some(a=>a.e.classList.contains(c)),z=u.querySelector('.sub span');if(z)z.textContent=S.deck.length+' im Stapel';for(const[c,q]of[['.tz','tot'],['.pz','P'],['.rz','T']])u.querySelector(c).hidden=!hat(q)}
 function ueberblick(v=!UB.an){if(v===UB.an)return;UB.an=v;const b=document.querySelector('#tools [data-i=karte]');if(b)b.setAttribute('aria-pressed',v);const u=$('ub');u.classList.toggle('on',v);AUD.fx(v?'open':'shut');clearInfo();
