@@ -1,7 +1,7 @@
 {
   "name": "Atollo",
   "short_name": "Atollo",
-  "description": "Legespiel in 3D für bis zu sechs Leute. Allein, an einem Gerät oder online mit Freunden.",
+  "description": "Legespiel in 3D für bis zu zwölf Leute. Allein, an einem Gerät oder online mit Freunden.",
   "lang": "de",
   "id": "./",
   "start_url": "./",

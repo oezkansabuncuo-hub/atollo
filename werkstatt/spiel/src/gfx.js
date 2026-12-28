@@ -42,6 +42,8 @@ vec3 wnorm(vec3 n){return normalize((vec4(n,0.)*viewMatrix).xyz);}
 vec3 vnorm(vec3 n){return normalize((viewMatrix*vec4(n,0.)).xyz);}
 float lum(vec3 c){return dot(c,vec3(.2126,.7152,.0722));}
 float h21(vec2 p){p=fract(p*vec2(123.34,456.21));p+=dot(p,p+45.32);return fract(p.x*p.y);}
+// Würfel aus ganzen Zahlen: rechnet hier genau wie hi() im Spielcode
+float hi(int x,int y,int s){uint h=uint(x)*374761393u+uint(y)*668265263u+uint(s)*1274126177u;h=(h^(h>>13))*1274126177u;return float((h^(h>>16))&1023u)/1024.;}
 `;
 const LIT=`
   if(uToon>0.){vec3 al=max(diffuseColor.rgb,vec3(.004));float k=reflectedLight.directDiffuse.g*PI/(al.g*uSunC.g);
@@ -79,7 +81,7 @@ function propMaterial(){
       vF=abs(normal.y)>.7?vec3(-1.):vec3((abs(normal.x)>.5?position.z*iS.z:position.x*iS.x),position.y*iS.y,abs(normal.x)>.5?1.:2.);
       float sw=sin(uT*1.1+iP.x*.045+iP.z*.06)*.7+sin(uT*2.7+iP.z*.13+iP.x*.03)*.3;
       transformed.x+=sw*aM.w*uWind*position.y*.022;transformed.z+=sw*aM.w*uWind*position.y*.012;`,
-    fd:`varying vec4 vM;varying vec3 vF;varying vec3 vI;uniform vec3 uFa,uFb,uFc,uFw;uniform float uFk;`,
+    fd:`varying vec4 vM;varying vec3 vF;varying vec3 vI;uniform vec3 uFa,uFb,uFc,uFw,uHz1,uHz2;uniform float uFk,uFg,uNeon,uHz;`,
     surf:`roughnessFactor*=vM.x;metalnessFactor*=vM.y;
       vec3 wN=wnorm(normal);
       // feine Unregelmäßigkeit, damit nichts nach Plastik aussieht
@@ -89,23 +91,32 @@ function propMaterial(){
         vec3 q=vWP*.36;float a1=nz(q.xz+q.y*.71).g,a2=nz(q.zy*2.3+q.x*1.1).a,a3=nz(q.xy*1.27+q.z*.53).g;
         diffuseColor.rgb*=mix(.40,1.42,smoothstep(.26,.76,a1*.5+a3*.5))*(.84+.32*a2);
         wN=normalize(wN+(vec3(a1,a3*.7,a2)-vec3(.5,.35,.5))*1.35);normal=vnorm(wN);}
-      if(vM.z>.0)totalEmissiveRadiance+=diffuseColor.rgb*vM.z*uEm;
-      if(vM.z<-3.5){ // Leuchttafel: laufende, abstrakte Zeichen
+      // Neonstadt: Nur manche Häuser haben ihr Neon an (Leuchtwert ab 100, Tafeln und Bildwände)
+      float nw=uNeon<1.?hi(int(floor(vI.x)),int(floor(vI.z)),23):1.,an=mix(.05,1.,step(1.-uNeon,nw));
+      if(vM.z>90.)totalEmissiveRadiance+=diffuseColor.rgb*(vM.z-100.)*uEm*an;else if(vM.z>.0)totalEmissiveRadiance+=diffuseColor.rgb*vM.z*uEm;
+      if(vM.z<-7.5){ // Bildwand: große, langsam ziehende Formen in zwei Farben
+        vec2 q=vF.z>0.?vF.xy:vec2(0.);float s0=h21(floor(vI.xz*.61)*.17+vF.z),t=uT*.22+s0*20.;vec2 fw=fwidth(q);float fe=smoothstep(.6,2.2,max(fw.x,fw.y));
+        float b=length(q-vec2(sin(t)*1.3,6.+3.*sin(t*.7+s0*9.))),a=.5+.5*sin(q.y*.62+1.4*sin(q.x*.8+t)+t*1.6),rg=smoothstep(.16,.02,abs(fract(b*.24-t*.30)-.5)-.16);
+        vec3 c1=diffuseColor.rgb,c2=mix(vec3(.05,.42,.90),vec3(.42,.08,.95),step(.5,s0))*.8,im=mix(c1,c2,a)*(.30+.85*rg)*(.82+.18*sin(q.y*21.));
+        totalEmissiveRadiance+=mix(im,(c1+c2)*.33,fe)*1.5*uEm*mix(.06,1.,step(.42,nw));diffuseColor.rgb*=.10;}
+      else if(vM.z<-3.5){ // Leuchttafel: laufende, abstrakte Zeichen
         vec2 q=vF.z>0.?vF.xy:vec2(0.);float s0=h21(floor(vI.xz*.61)*.17+vF.z);float fr=floor(uT*(.35+.5*s0)+s0*9.);vec2 g=vec2(q.x*1.9,q.y*1.9),id=floor(g),f=fract(g);
         float on=step(.44,h21(id*.193+fr*1.31+s0*7.))*step(.14,f.x)*step(.14,f.y);float bar=step(.62,h21(vec2(floor(q.y*.95),fr+s0*3.)));float sc=.72+.28*sin(q.y*19.-uT*7.);
-        vec3 c0=diffuseColor.rgb;totalEmissiveRadiance+=c0*(.34+1.9*mix(on,bar,step(.55,s0)))*sc*uEm*(-vM.z-3.);diffuseColor.rgb*=.1;}
+        vec3 c0=diffuseColor.rgb;vec2 fw=fwidth(q)*1.9;float fe=smoothstep(.35,1.1,max(fw.x,fw.y));totalEmissiveRadiance+=c0*mix((.34+1.9*mix(on,bar,step(.55,s0)))*sc,.95,fe)*uEm*an*(-vM.z-3.);diffuseColor.rgb*=.1;}
       else if(vM.z<-.5&&vF.z>0.){ // Fassade mit Fenstern
-        float ty=floor(-vM.z+.5);vec2 cs=ty<1.5?vec2(1.35,1.75):ty<2.5?vec2(2.6,2.1):vec2(1.9,2.3);
+        float ty=floor(-vM.z+.5);vec2 cs=(ty<1.5?vec2(1.35,1.75):ty<2.5?vec2(2.6,2.1):vec2(1.9,2.3))*uFg;
         vec2 q=vF.xy/cs;vec2 id=floor(q),f=fract(q);float sd=h21(id*.137+floor(vI.xz*.37)*.061+vF.z*3.1);
         float win=step(.17,f.x)*step(f.x,.83)*step(.22,f.y)*step(f.y,.80);
         float on=step(1.-uFk,sd);vec3 lc=mix(uFa,mix(uFb,uFc,step(.5,fract(sd*17.3))),step(.72,fract(sd*7.7)));
         float dimm=.35+.9*fract(sd*31.7);
         diffuseColor.rgb=mix(diffuseColor.rgb,uFw,win);roughnessFactor=mix(roughnessFactor,.12,win);
-        totalEmissiveRadiance+=lc*win*on*dimm*uEm;
+        vec2 fw=fwidth(q);float fe=smoothstep(.30,.95,max(fw.x,fw.y));totalEmissiveRadiance+=mix(lc*win*on*dimm,(uFa*.7+uFb*.15+uFc*.15)*uFk*.30,fe)*uEm; // aus der Ferne der Mittelwert, sonst flimmert es
         diffuseColor.rgb*=.82+.18*step(.06,f.y);}
       if(uSnow>0.&&vM.z<=0.){float fi=step(.3,vM.w)*step(vM.w,.45);float sn=smoothstep(.42-.27*fi,.70-.20*fi,wN.y+(g1-.5)*(.35+.35*fi)+(g2-.5)*.25*fi)*uSnow;diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.86,.91,.97),sn);roughnessFactor=mix(roughnessFactor,.78,sn);metalnessFactor*=1.-sn;}
-      if(uRain>0.){float up=smoothstep(.5,.95,wN.y);roughnessFactor=mix(roughnessFactor,.16,up*uRain*.8);diffuseColor.rgb*=1.-.3*up*uRain;}`,
-    u:{uFa:{value:new T.Vector3(1,.7,.35)},uFb:{value:new T.Vector3(.4,.7,1)},uFc:{value:new T.Vector3(1,.4,.7)},uFw:{value:new T.Vector3(.012,.015,.02)},uFk:{value:.4}}})}
+      if(uRain>0.){float up=smoothstep(.5,.95,wN.y);roughnessFactor=mix(roughnessFactor,.16,up*uRain*.8);diffuseColor.rgb*=1.-.3*up*uRain;}
+      if(uHz>0.){ // Dunst, der von unten an den Häusern hochleuchtet
+        float h=smoothstep(17.,1.,vWP.y)*uHz*(.45+.9*nz(vWP.xz*.0067+vec2(uT*.0011,uT*.0006)).r);diffuseColor.rgb*=1.-h*.8;totalEmissiveRadiance=totalEmissiveRadiance*(1.-h*.3)+mix(uHz1,uHz2,smoothstep(.44,.60,nz(vWP.xz*.0019+.35).r))*h*.16;}`,
+    u:{uFa:{value:new T.Vector3(1,.7,.35)},uFb:{value:new T.Vector3(.4,.7,1)},uFc:{value:new T.Vector3(1,.4,.7)},uFw:{value:new T.Vector3(.012,.015,.02)},uFk:{value:.4},uFg:{value:1},uNeon:{value:1},uHz:{value:0},uHz1:{value:new T.Vector3()},uHz2:{value:new T.Vector3()}}})}
 
 // Boden: Netz mit Küstenabstand aL, aX=(Schatten,Weg,Wald,frei), aG = eingebackenes Lampenlicht
 const groundMaterial=glsl=>hook(new T.MeshStandardMaterial({roughness:1,metalness:0}),{
@@ -125,12 +136,12 @@ const groundMaterial=glsl=>hook(new T.MeshStandardMaterial({roughness:1,metalnes
   lit:`reflectedLight.indirectDiffuse*=vX.x;reflectedLight.indirectSpecular*=vX.x;`,u:glsl.u||{}});
 
 function waterMaterial(){
-  const u={uShal:{value:new T.Vector3()},uDeep:{value:new T.Vector3()},uWR:{value:.08},uWave:{value:.35},uFoam:{value:1},uIce:{value:0},uSpd:{value:1},uFoamC:{value:new T.Vector3(1,1,1)},uQa:{value:new T.Vector3()},uQb:{value:new T.Vector3()},uPet:{value:0}};
+  const u={uShal:{value:new T.Vector3()},uDeep:{value:new T.Vector3()},uWR:{value:.08},uWave:{value:.35},uFoam:{value:1},uIce:{value:0},uSpd:{value:1},uFoamC:{value:new T.Vector3(1,1,1)},uQa:{value:new T.Vector3()},uQb:{value:new T.Vector3()},uPet:{value:0},uHell:{value:0}};
   const m=hook(new T.MeshStandardMaterial({transparent:true,roughness:.1,metalness:0,depthWrite:true}),{
     vd:`attribute float aL;attribute vec3 aG;varying float vL;varying vec3 vG;float welle(vec2 w){return(sin(w.x*.05+uT*.9)+sin(w.y*.062-uT*.75+w.x*.02))*.28;}`,
     // Die Schnittfläche hat doppelt so viele Punkte wie der Wasserspiegel (aL=-15: Zwischenpunkt) und muss genau an ihm anliegen
     vm:`vL=aL;vG=aG;vec2 w0=(modelMatrix*vec4(transformed,1.)).xz;if(normal.y<.5){if(aL>-14.5)transformed.y+=welle(w0);else if(aL>-15.5){vec2 h=(modelMatrix*vec4(normal.z,0.,normal.x,0.)).xz*2.77778;transformed.y+=.5*(welle(w0+h)+welle(w0-h));}}else transformed.y+=welle(w0);`,
-    fd:`varying float vL;varying vec3 vG;uniform vec3 uShal,uDeep,uFoamC,uQa,uQb;uniform float uWR,uWave,uFoam,uIce,uSpd,uPet;`,
+    fd:`varying float vL;varying vec3 vG;uniform vec3 uShal,uDeep,uFoamC,uQa,uQb;uniform float uWR,uWave,uFoam,uIce,uSpd,uPet,uHell;`,
     surf:`vec2 p=vWP.xz;float t=uT*uSpd,s=max(0.,-vL-1.);
       vec2 w=(texture2D(tNm,p*.0105+t*vec2(.0052,.0031)).ba*2.-1.)*.62+(texture2D(tNm,p*.027+t*vec2(-.0074,.0058)).ba*2.-1.)*.38+(texture2D(tNm,p*.09+t*vec2(.013,-.009)).rg*2.-1.)*.13;
       vec3 wN=normalize(vec3(w.x*uWave,1.,w.y*uWave));float n1=nz(p*.021+t*.0016).r,n2=nz(p*.085-t*.0042).g,n3=nz(p*.33+t*.009).g;
@@ -149,9 +160,10 @@ function waterMaterial(){
       if(uRain>0.){vec2 rp=p*.22;vec2 ri=floor(rp),rf=fract(rp)-.5;float rs=h21(ri),rt=fract(uT*1.3+rs*7.);vec2 ro=rf-(vec2(rs,h21(ri+3.7))-.5)*.5;float rd=length(ro);float rg=sin((rd-rt*.5)*46.)*exp(-abs(rd-rt*.5)*22.)*(1.-rt);wN=normalize(wN+vec3(ro.x,0.,ro.y)/max(rd,.02)*rg*.26*uRain);}
       normal=vnorm(wN);
       totalEmissiveRadiance+=vG*mix(.25,.9,n2);
+      if(uHell>0.&&wnorm(normalize(vNormal)).y>.5)totalEmissiveRadiance+=diffuseColor.rgb*uHell; // Eigenlicht, damit dunkles Wasser sich vom Tisch abhebt
       if(uQa.g+uQb.r>0.&&vL>-40.){vec3 qc=mix(uQa,uQb,smoothstep(.46,.54,nz(p*.0027+.2).r));totalEmissiveRadiance+=qc*(exp(-s*.42)*.55+exp(-s*.10)*.16)*(.35+1.1*smoothstep(.35,.7,n2*.6+n3*.4));}
       // Schnittfläche: klar wie Gießharz, oben hell, nach unten dunkler, mit schrägen Lichtbahnen und heller Wasserlinie
-      vec3 gN=wnorm(normalize(vNormal));if(gN.y<.5){float a=abs(gN.x)>.5?p.y:p.x,y=-vWP.y,li=nz(vec2((a+y*.5)*.012+t*.003,.31)).r*.6+nz(vec2((a+y*.5)*.045-t*.005,.73)).g*.4;
+      vec3 gN=wnorm(normalize(vNormal));if(gN.y<.5){float a=abs(gN.x)>.5?p.y:p.x,y=clamp(-vWP.y,-1.,13.),li=nz(vec2((a+y*.5)*.012+t*.003,.31)).r*.6+nz(vec2((a+y*.5)*.045-t*.005,.73)).g*.4;
         vec3 c=mix(uShal*1.2,uDeep*1.7,smoothstep(0.,7.8,y))*(.80+.75*smoothstep(.46,.74,li)*(1.-smoothstep(0.,7.8,y)));
         diffuseColor.rgb=mix(c,uFoamC,(1.-smoothstep(.10,.55,y))*.45);diffuseColor.a=.94;roughnessFactor=.14;totalEmissiveRadiance+=diffuseColor.rgb*uSunC*.06;normal=normalize(vNormal);
         if(uQa.g+uQb.r>0.)totalEmissiveRadiance+=mix(uQa,uQb,smoothstep(.46,.54,nz(vWP.xz*.0027+.2).r))*((.10+1.1*smoothstep(.48,.72,li))*exp(-y*.36)*.42+exp(y*.8-6.2)*.10);}
@@ -187,7 +199,7 @@ function backdrop(){ // unscharfer Raum hinter dem Tisch
             float hg=smoothstep(.42,.05,abs(y-ba-.08)),cv=smoothstep(.50,.60,m*.86+hg*.12);float li=smoothstep(-.10,.10,m*.93-up);cv*=mix(.42,.95-.2*fi,smoothstep(-.10,.10,y));
             q=mix(q,mix(g2*.92,g*1.04,li*.72+.28*smoothstep(ba,ba+.30,y)),cv*cl);}}
         gl_FragColor=vec4(q,1.);}`}));
-  skyMesh.frustumCulled=false;skyMesh.renderOrder=-10;scene.add(skyMesh)}
+  skyMesh.frustumCulled=false;skyMesh.renderOrder=2;scene.add(skyMesh)}
 
 /* ---- Kinoeffekte ---- */
 let rt={},fsS,fsC,fsM,PA={};
@@ -250,18 +262,21 @@ function flaechen(px){
   if(Q.dof)rt.f=new T.WebGLRenderTarget(w>>1,h>>1,o);return rt}
 // Kleines Zweitbild (Kartenvorschau) in einen Ausschnitt der Zeichenfläche
 let pv=null;
-function renderInset(camera,x,y,w,h,rad,bg,alpha=1,sx=1){ // x,y,w,h in CSS-Punkten von oben links
+function renderInset(camera,x,y,w,h,rad,bg,alpha=1,sx=1,neu=true){ // x,y,w,h in CSS-Punkten von oben links
   const pw=Math.max(2,Math.round(w*PX)),ph=Math.max(2,Math.round(h*PX)),ty=HDR?T.HalfFloatType:T.UnsignedByteType,o={type:ty,minFilter:T.LinearFilter,magFilter:T.LinearFilter,depthBuffer:false,generateMipmaps:false};
-  if(!pv||pv.w!==pw||pv.h!==ph){if(pv){pv.m.dispose();pv.b.forEach(q=>q.dispose())}pv={w:pw,h:ph,m:new T.WebGLRenderTarget(pw,ph,{...o,depthBuffer:true,samples:Q.ms}),b:[]};const d=new T.DepthTexture(pw,ph,T.UnsignedIntType);pv.m.depthTexture=d;let bw=pw,bh=ph;for(let i=0;i<3;i++){bw=Math.max(2,bw>>1);bh=Math.max(2,bh>>1);pv.b.push(new T.WebGLRenderTarget(bw,bh,o))}}
-  const cc=R.getClearColor(new T.Color()),ca=R.getClearAlpha();R.setRenderTarget(pv.m);R.setClearColor(new T.Color(bg[0],bg[1],bg[2]),1);R.clear();R.render(scene,camera);R.setClearColor(cc,ca);
+  if(!pv||pv.w!==pw||pv.h!==ph){neu=true;if(pv){pv.m.dispose();pv.b.forEach(q=>q.dispose())}pv={w:pw,h:ph,m:new T.WebGLRenderTarget(pw,ph,{...o,depthBuffer:true,samples:Q.ms}),b:[]};const d=new T.DepthTexture(pw,ph,T.UnsignedIntType);pv.m.depthTexture=d;let bw=pw,bh=ph;for(let i=0;i<3;i++){bw=Math.max(2,bw>>1);bh=Math.max(2,bh>>1);pv.b.push(new T.WebGLRenderTarget(bw,bh,o))}}
+  if(neu){const cc=R.getClearColor(new T.Color()),ca=R.getClearAlpha();R.setRenderTarget(pv.m);R.setClearColor(new T.Color(bg[0],bg[1],bg[2]),1);R.clear();R.render(scene,camera);R.setClearColor(cc,ca);
   const dn=PA.down,up=PA.up;let src=pv.m;for(let i=0;i<3;i++){dn.uniforms.t.value=src.texture;dn.uniforms.px.value.set(1/src.width,1/src.height);dn.uniforms.first.value=i?0:1;dn.uniforms.thr.value=POST.thr;blit(dn,pv.b[i]);src=pv.b[i]}
-  R.autoClear=false;for(let i=2;i>0;i--){up.uniforms.t.value=pv.b[i].texture;up.uniforms.px.value.set(1/pv.b[i].width,1/pv.b[i].height);up.uniforms.k.value=.9;blit(up,pv.b[i-1])}
-  const u=PA.out.uniforms,vg=u.vig.value;u.t.value=pv.m.texture;u.tB.value=pv.b[0].texture;u.tD.value=pv.m.depthTexture;u.nf.value.set(camera.near,camera.far);u.px.value.set(1/pw,1/ph);u.useA.value=0;u.useF.value=0;u.aa.value=Q.ms?0:1;u.asp.value=w/h;u.vig.value=.32;u.rnd.value.set(w,h,rad);u.al.value=alpha;
+  R.autoClear=false;for(let i=2;i>0;i--){up.uniforms.t.value=pv.b[i].texture;up.uniforms.px.value.set(1/pv.b[i].width,1/pv.b[i].height);up.uniforms.k.value=.9;blit(up,pv.b[i-1])}}
+  R.autoClear=false;  const u=PA.out.uniforms,vg=u.vig.value;u.t.value=pv.m.texture;u.tB.value=pv.b[0].texture;u.tD.value=pv.m.depthTexture;u.nf.value.set(camera.near,camera.far);u.px.value.set(1/pw,1/ph);u.useA.value=0;u.useF.value=0;u.aa.value=Q.ms?0:1;u.asp.value=w/h;u.vig.value=.32;u.rnd.value.set(w,h,rad);u.al.value=alpha;
   const X=Math.round((x+w*(1-sx)/2)*PX),Y=Math.round((H-y-h)*PX),vw=Math.max(1,Math.round(pw*sx));R.setRenderTarget(null);R.setViewport(X,Y,vw,ph);R.setScissor(X,Y,pw,ph);R.setScissorTest(true);fsM.material=PA.out;R.render(fsS,fsC);R.setScissorTest(false);R.setViewport(0,0,Math.floor(W*PX),Math.floor(H*PX));R.autoClear=true;u.rnd.value.set(0,0,0);u.vig.value=vg;u.al.value=1}
+// Wie unscharf würde es an den Bildecken höchstens (in Bildpunkten)? Beim Blick von oben liegt der ganze Tisch im scharfen Bereich, dann entfällt der teure Schritt
+const _tf=new T.Vector3(),_tr=new T.Vector3();
+function tiefe(){let m=0;cam.getWorldDirection(_tf);for(const x of[-1,1])for(const y of[-1,1]){_tr.set(x,y,.5).unproject(cam).sub(cam.position).normalize();if(_tr.y>-.02)return 99;for(const h of[-10,30]){const z=(h-cam.position.y)/_tr.y*_tr.dot(_tf);m=Math.max(m,(Math.abs(z-POST.focus)/POST.focus-POST.range)/POST.fall)}}return clamp(m)*POST.dofR*rt.main.height/900}
 function renderFrame(){
   const w=rt.main.width,h=rt.main.height,D=rt.main.depthTexture,nf=(m)=>m.uniforms.nf.value.set(cam.near,cam.far);
   R.setRenderTarget(rt.main);R.clear();R.render(scene,cam);
-  const cine=CFG.film,ao=Q.ao&&rt.a,dof=Q.dof&&rt.f&&cine&&POST.dofR>.5;
+  const cine=CFG.film,ao=Q.ao&&rt.a,dof=Q.dof&&rt.f&&cine&&POST.dofR>.5&&tiefe()>.6;
   if(ao){const m=PA.ao;m.uniforms.tD.value=D;nf(m);m.uniforms.iP.value.copy(cam.projectionMatrixInverse);m.uniforms.px.value.set(2/w,2/h);m.uniforms.pr.value=h*.5*cam.projectionMatrix.elements[5]*.5;blit(m,rt.a);const b=PA.aob;b.uniforms.tD.value=D;nf(b);b.uniforms.t.value=rt.a.texture;b.uniforms.px.value.set(2/w,2/h);blit(b,rt.a2)}
   const n=rt.b.length,dn=PA.down,up=PA.up;let src=rt.main;
   for(let i=0;i<n;i++){dn.uniforms.t.value=src.texture;dn.uniforms.px.value.set(1/src.width,1/src.height);dn.uniforms.first.value=i?0:1;dn.uniforms.thr.value=POST.thr;blit(dn,rt.b[i]);src=rt.b[i]}
@@ -278,8 +293,13 @@ function setTier(){
   pixelSize()}
 function pixelSize(){PX=Math.min(devicePixelRatio||1,Q.pr);const n=W*H*PX*PX;if(n>Q.px)PX*=Math.sqrt(Q.px/n)}
 function initGfx(canvas){
-  // Handys: weiche Schatten aus fünf statt siebzehn Messpunkten
-  if(COARSE)T.ShaderChunk.shadowmap_pars_fragment=T.ShaderChunk.shadowmap_pars_fragment.replace(/shadow = \(\s*texture2DCompare\( shadowMap, shadowCoord\.xy \+ vec2\( dx0, dy0 \)[\s\S]*?1\.0 \/ 17\.0 \);/,'shadow=(texture2DCompare(shadowMap,shadowCoord.xy,shadowCoord.z)*2.+texture2DCompare(shadowMap,shadowCoord.xy+vec2(dx2,dy0)*.8,shadowCoord.z)+texture2DCompare(shadowMap,shadowCoord.xy+vec2(dx1,dy2)*.8,shadowCoord.z)+texture2DCompare(shadowMap,shadowCoord.xy+vec2(dx3,dy1)*.8,shadowCoord.z)+texture2DCompare(shadowMap,shadowCoord.xy+vec2(dx0,dy3)*.8,shadowCoord.z))/6.;');
+  // Weiche Schattenränder: three.js misst an jedem Bildpunkt 17-mal. Am Computer reichen neun Proben, solange alle dasselbe sagen (ganz in der Sonne
+  // oder ganz im Schatten), nur am Rand kommen die übrigen acht dazu. Das Bild bleibt gleich. Handys nehmen immer fünf
+  const P=(x,y,k='')=>`texture2DCompare(shadowMap,shadowCoord.xy+vec2(${x},${y})${k},shadowCoord.z)`,mitte='texture2DCompare(shadowMap,shadowCoord.xy,shadowCoord.z)';
+  T.ShaderChunk.shadowmap_pars_fragment=T.ShaderChunk.shadowmap_pars_fragment.replace(/shadow = \(\s*texture2DCompare\( shadowMap, shadowCoord\.xy \+ vec2\( dx0, dy0 \)[\s\S]*?1\.0 \/ 17\.0 \);/,COARSE?
+    `shadow=(${mitte}*2.+${P('dx2','dy0','*.8')}+${P('dx1','dy2','*.8')}+${P('dx3','dy1','*.8')}+${P('dx0','dy3','*.8')})/6.;`:
+    `shadow=${[mitte,P('dx0','dy0'),P('dx1','dy0'),P('dx0','dy1'),P('dx1','dy1'),P('dx2','dy2'),P('dx3','dy2'),P('dx2','dy3'),P('dx3','dy3')].join('+')};
+      if(shadow>.5&&shadow<8.5)shadow=(shadow+${[P('0.','dy0'),P('dx0','0.'),P('dx1','0.'),P('0.','dy1'),P('0.','dy2'),P('dx2','0.'),P('dx3','0.'),P('0.','dy3')].join('+')})/17.;else shadow/=9.;`);
   R=new T.WebGLRenderer({canvas,antialias:false,alpha:false,stencil:false,depth:false,powerPreference:'high-performance'});
   R.outputColorSpace=T.LinearSRGBColorSpace;R.toneMapping=T.NoToneMapping;R.autoClear=true;R.shadowMap.enabled=true;R.shadowMap.type=T.PCFShadowMap;R.shadowMap.autoUpdate=false;R.info.autoReset=false;
   HDR=!!(R.extensions.get('EXT_color_buffer_float')||R.extensions.get('EXT_color_buffer_half_float'));

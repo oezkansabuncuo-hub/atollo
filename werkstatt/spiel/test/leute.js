@@ -1,0 +1,24 @@
+// Bis zu zwölf Leute: Aufstellung, Farben, Zahl der Figuren, Anzeige am Rand auf jeder Bildschirmgröße
+const u=require('./util');let schlecht=0;const pruef=(t,ok,was)=>{console.log((ok?'ok     ':'FEHLT  ')+t+(ok?'':'  → '+was));if(!ok)schlecht++};
+(async()=>{const s=await u.serve(8167),b=await u.launch();
+ {const p=await u.page(b,{w:1280,h:760,gap:120,url:'http://localhost:8167/?mq=&srv=',cfg:{quality:'low',master:0,motion:false},store:{welt:0}});await u.start(p,1);await p.waitForTimeout(700);
+  await p.evaluate(()=>openLocal());await p.waitForTimeout(500);const mehr=()=>p.evaluate(()=>{const k=[...document.querySelectorAll('.sheet button')].find(x=>x.textContent.trim()==='Computer'&&x.classList.contains('sub')&&!x.closest('.row'));if(!k)return false;k.click();return true});
+  let n=0;while(await mehr()&&n<30)n++;const L=await p.evaluate(()=>store.get('lokal').pl);
+  pruef('Am Gerät lassen sich zwölf Leute aufstellen',L.length===12,L.length);pruef('Jede Person hat eine eigene Farbe',new Set(L.map(x=>x.c)).size===L.length,L.map(x=>x.c).join());pruef('Jede Person hat einen eigenen Namen',new Set(L.map(x=>x.name)).size===L.length&&L.every(x=>x.name),L.map(x=>x.name).join());
+  const F=await p.evaluate(()=>{const g=[...document.querySelectorAll('.sheet .seg button')].filter(b=>/^(7|10|14)/.test(b.textContent.trim()));return g.map(b=>b.textContent.trim())});pruef('Die Zahl der Figuren steht zur Wahl',F.length===3,F.join('|'));
+  if(F.length){await p.evaluate(()=>[...document.querySelectorAll('.sheet .seg button')].find(b=>/^14/.test(b.textContent.trim())).click());await p.evaluate(()=>[...document.querySelectorAll('.sheet button')].find(b=>/Runde starten/.test(b.textContent)).click());await p.waitForTimeout(1500);
+   const S_=await p.evaluate(()=>({n:S.pl.length,fl:S.fl,f:S.pl.map(p=>p.fl).join()}));pruef('Die Runde startet mit zwölf Leuten und vierzehn Figuren',S_.n===12&&S_.fl===14&&S_.f===Array(12).fill(14).join(),JSON.stringify(S_))}
+  pruef('Keine Fehler',!p.bad.length,(p.bad[0]||'').slice(0,300));await p.close()}
+ // Farben: Je zwei müssen sich deutlich unterscheiden (Abstand im Lab-Raum)
+ {const p=await u.page(b,{w:600,h:400,gap:100000,url:'http://localhost:8167/?mq=&srv='});await p.waitForSelector('#boot.rdy',{timeout:90000});const r=await p.evaluate(()=>{const lab=h=>{const v=[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)/255).map(c=>c<=.04045?c/12.92:Math.pow((c+.055)/1.055,2.4)),[R,G,B]=v,f=t=>t>.008856?Math.cbrt(t):7.787*t+16/116,x=f((.4124*R+.3576*G+.1805*B)/.95047),y=f(.2126*R+.7152*G+.0722*B),z=f((.0193*R+.1192*G+.9505*B)/1.08883);return[116*y-16,500*(x-y),200*(y-z)]},L=COL.map(lab);let m=1e9,w='';for(let i=0;i<L.length;i++)for(let j=0;j<i;j++){const d=Math.hypot(...L[i].map((v,k)=>v-L[j][k]));if(d<m){m=d;w=CNAME[i]+'/'+CNAME[j]}}return{n:COL.length,k:CNAME.length,m:+m.toFixed(1),w}});
+  pruef('Es gibt mindestens zwölf Farben mit Namen',r.n>=12&&r.k===r.n,JSON.stringify(r));pruef('Alle Farben sind gut zu unterscheiden',r.m>=24,JSON.stringify(r));await p.close()}
+ // Anzeige am Rand
+ for(const[name,w,h,touch]of[['Computer',1366,768,0],['kleiner Laptop',1180,640,0],['Handy hoch',390,760,1],['Handy quer',800,380,1]])for(const n of[6,12]){
+  const p=await u.page(b,{w,h,touch,gap:120,url:'http://localhost:8167/?mq=&srv=',cfg:{quality:'low',master:0,motion:false},store:{welt:0}});await u.start(p,1);await p.waitForTimeout(600);
+  await p.evaluate(n=>{openGame(newGame(Array.from({length:n},(_,i)=>({name:['Özkan','Maximiliane','Konstantin'][i%3]+i,c:i,bot:0})),200,0,{fl:n>6?14:7}),'local');Z.pl.forEach((q,i)=>{q.score=88+i*7});rail()},n);await p.waitForTimeout(900);
+  const r=await p.evaluate(()=>{const K=[...document.querySelectorAll('#rail .pl')],R=K.map(e=>e.getBoundingClientRect()),W_=innerWidth,H_=innerHeight,ov=(a,b)=>a.left<b.right-1&&b.left<a.right-1&&a.top<b.bottom-1&&b.top<a.bottom-1,o=[];
+   R.forEach((a,i)=>{if(a.left<0||a.right>W_+1||a.top<0||a.bottom>H_+1)o.push('draußen '+i);for(let j=0;j<i;j++)if(ov(a,R[j]))o.push('überlappt '+i+'/'+j)});
+   for(const id of['tools','dock']){const q=document.getElementById(id).getBoundingClientRect();R.forEach((a,i)=>{if(q.width&&ov(a,q))o.push(id+' verdeckt '+i)})}
+   K.forEach((e,i)=>{const t=e.querySelector('.pt'),a=t.getBoundingClientRect(),b=R[i],n_=e.querySelector('.or').getBoundingClientRect();if(a.right>b.right-2||a.left<b.left)o.push('Punkte abgeschnitten '+i);if(ov(a,n_))o.push('Punkte auf Nummer '+i)});return{o,n:K.length}});
+  pruef(`${name}, ${n} Leute: alle sichtbar, nichts verdeckt`,r.n===n&&!r.o.length,r.n+' '+r.o.slice(0,6).join(', '));await p.screenshot({path:`shots/leute_${w}_${n}.png`});await p.close()}
+ console.log(schlecht?schlecht+' FEHLER':'Alles ok, Leute');await b.close();s.close();process.exit(schlecht?1:0)})().catch(e=>{console.log('FEHLER',e.message.slice(0,900));process.exit(1)});

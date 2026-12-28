@@ -75,7 +75,38 @@ function faceN(a,smooth){const c=a.length/9,n=new Float32Array(a.length);
 
 /* ---- Modellregal je Welt, gebaut wird erst beim ersten Gebrauch ---- */
 const SHELF={}; // Welt → Name → Bauplan
-function model(w,name,f,o={}){(SHELF[w]=SHELF[w]||{})[name]={f,cast:o.cast!==false,small:!!o.small,l3:!!o.l3,geo:[null,null,null]}}
-function geoOf(w,name,l){const m=(SHELF[w]&&SHELF[w][name])||SHELF.all[name];if(!m)throw new Error('Modell fehlt: '+w+'/'+name);if(l===2&&!m.l3)l=1;
-  if(!m.geo[l]){const k=new Kit(name.length*31+name.charCodeAt(0));const r=m.f(k,l);m.geo[l]=r&&r.isBufferGeometry?r:k.build()}return m.geo[l]}
+function model(w,name,f,o={}){(SHELF[w]=SHELF[w]||{})[name]={f,cast:o.cast!==false,small:!!o.small,l3:!!o.l3,geo:[]}}
+// Stufen: 0 nah, 1 einfacher gebaut, 2 bis 4 aus der Ferne von selbst vergröbert (FEIN = Rasterweite und erlaubte Abweichung)
+const FEIN=[0,0,[.6,1],[1,1.8],[2.2,3.2]];
+function geoOf(w,name,l){const m=(SHELF[w]&&SHELF[w][name])||SHELF.all[name];if(!m)throw new Error('Modell fehlt: '+w+'/'+name);
+  if(l>1&&name.startsWith('br_'))l=1; // Brücken sind helle, klare Formen, da fiele jede Änderung auf
+  if(l>1)return m.geo[l]||(m.geo[l]=mitSchatten(grob(fernBau(m,name),...FEIN[l]),l<4?grob(fernBau(m,name),...FEIN[l+1]):null));
+  return geoVon(m,name,l)}
+const geoVon=(m,name,l)=>{if(!m.geo[l]){const k=new Kit(name.length*31+name.charCodeAt(0));const r=m.f(k,l);m.geo[l]=r&&r.isBufferGeometry?r:k.build()}return m.geo[l]};
+// Bäume haben für weit weg eine eigene, schlichtere Bauweise (l3). Sie wird so vergrößert, dass der Baum gleich viel Platz einnimmt
+const fernBau=(m,name)=>{const a=geoVon(m,name,1);if(!m.l3)return a;if(!m.fern){const k=new Kit(name.length*31+name.charCodeAt(0));m.f(k,2);const b=k.build(),f=clamp(Math.sqrt(eindruck(a)[0]/eindruck(b)[0]),1,1.4);b.scale(f,f,f);m.fern=b}return m.fern};
+const gleich=(p,q,k=1)=>{const a=eindruck(p),b=eindruck(q);return b[0]>a[0]*(1-.07*k)&&b[0]<a[0]*(1+.12*k)&&Math.hypot(a[1]-b[1],a[2]-b[2],a[3]-b[3])<.035*k&&Math.abs(a[4]-b[4])<.05*k};
+/* Ferne Modelle: Punkte, die enger beieinander liegen als ein Bildpunkt, fallen zusammen, und Flächen dazwischen verschwinden.
+   Dünne lange Teile (Masten, Seile) und alles Leuchtende bleiben, sonst sähe man den Wechsel. */
+function grob(g,c,k_=1,licht=false){const A=g.attributes,P=A.position.array,N=A.normal.array,C=A.color.array,M=A.aM.array,I=g.index.array,n=P.length/3,id=new Int32Array(n),raum=new Map(),sum=[];
+  for(let i=0;i<n;i++){const k=Math.round(P[i*3]/c)+','+Math.round(P[i*3+1]/c)+','+Math.round(P[i*3+2]/c);let q=raum.get(k);if(q===undefined){raum.set(k,q=sum.length);sum.push([0,0,0,0])}id[i]=q;const s=sum[q];s[0]+=P[i*3];s[1]+=P[i*3+1];s[2]+=P[i*3+2];s[3]++}
+  const p=[],nn=[],co=[],mm=[],ix=[],neu=new Map(),da=new Map(),weit=(a,b)=>Math.hypot(P[a*3]-P[b*3],P[a*3+1]-P[b*3+1],P[a*3+2]-P[b*3+2]);
+  const ton=v=>Math.round(Math.sqrt(v)*20); // Farbstufen, wie das Auge sie sieht
+  const punkt=(i,fest)=>{const q=id[i],k=fest?'f'+i:q+'|'+Math.round(N[i*3]*2)+','+Math.round(N[i*3+1]*2)+','+Math.round(N[i*3+2]*2)+'|'+ton(C[i*3])+','+ton(C[i*3+1])+','+ton(C[i*3+2])+'|'+M[i*4+3];let j=neu.get(k);if(j===undefined){neu.set(k,j=p.length/3);const s=sum[q];fest?p.push(P[i*3],P[i*3+1],P[i*3+2]):p.push(s[0]/s[3],s[1]/s[3],s[2]/s[3]);nn.push(N[i*3],N[i*3+1],N[i*3+2]);co.push(C[i*3],C[i*3+1],C[i*3+2]);mm.push(M[i*4],M[i*4+1],M[i*4+2],M[i*4+3])}return j};
+  for(let t=0;t<I.length;t+=3){const a=I[t],b=I[t+1],d=I[t+2],L=Math.max(weit(a,b),weit(b,d),weit(a,d)),ab=id[a]===id[b]||id[b]===id[d]||id[a]===id[d];
+    if(M[a*4+2]!==0){if(licht||L>c)ix.push(punkt(a,1),punkt(b,1),punkt(d,1));continue}
+    if(ab){if(L>2.2*c)ix.push(punkt(a,1),punkt(b,1),punkt(d,1));continue}
+    // Liegen mehrere Flächen dann an derselben Stelle, bleibt die oberste: Man schaut von oben, und dort liegt die Farbe
+    const k=[id[a],id[b],id[d]].sort((x,y)=>x-y).join(),y=P[a*3+1]+P[b*3+1]+P[d*3+1]+N[a*3+1]*.01,v=da.get(k);if(v&&v[0]>=y)continue;da.set(k,[y,a,b,d])}
+  for(const[,a,b,d]of da.values())ix.push(punkt(a),punkt(b),punkt(d));
+  if(ix.length>I.length*.85)return g; // bringt es wenig, bleibt das Modell, wie es ist
+  // Wirkt es danach kleiner oder andersfarbig, war das Raster zu grob
+  const q=geoAus(p,nn,co,mm,ix);if(!licht&&eindruck(q)[5]<eindruck(g)[5]*.95)return grob(g,c,k_,true); // kleine Lampen gingen verloren: dann alles Leuchtende behalten
+  return gleich(g,q,k_)?q:c>.35?grob(g,c*.66,k_):g}
+// Fläche, mittlere Farbe, Neigung (sie entscheidet über Licht und Schnee) und Leuchten, wie man sie schräg von oben sieht
+function eindruck(g){const P=g.attributes.position.array,M=g.attributes.aM.array,C=g.attributes.color.array,N=g.attributes.normal.array,I=g.index.array,o=[0,0,0,0,0,0];for(let t=0;t<I.length;t+=3){const a=I[t]*3,b=I[t+1]*3,c=I[t+2]*3,ux=P[b]-P[a],uy=P[b+1]-P[a+1],uz=P[b+2]-P[a+2],vx=P[c]-P[a],vy=P[c+1]-P[a+1],vz=P[c+2]-P[a+2],f=Math.abs((uz*vx-ux*vz)*.82+(ux*vy-uy*vx)*.57);o[0]+=f;o[5]+=f*Math.abs(M[I[t]*4+2]);o[4]+=f*Math.abs(N[a+1]+N[b+1]+N[c+1])/3;for(let k=0;k<3;k++)o[k+1]+=f*Math.sqrt((C[a+k]+C[b+k]+C[c+k])/3)}for(let k=1;k<5;k++)o[k]/=o[0]||1;return o}
+const geoAus=(p,n,c,m,ix)=>{const g=new T.BufferGeometry(),f=(a,k)=>new T.Float32BufferAttribute(a,k);g.setAttribute('position',f(p,3));g.setAttribute('normal',f(n,3));g.setAttribute('color',f(c,3));g.setAttribute('aM',f(m,4));g.setIndex(ix);if(p.length)g.computeBoundingSphere();return g};
+// Zweite, gröbere Fassung in denselben Puffern: Die Schatten sind weich und kommen mit ihr aus. Beim Zeichnen wird nur der Ausschnitt umgeschaltet
+function mitSchatten(g,s){const n=g.index.count;if(s){const a=(k)=>[...g.attributes[k].array,...s.attributes[k].array],o=g.attributes.position.count;const q=geoAus(a('position'),a('normal'),a('color'),a('aM'),[...g.index.array,...Array.from(s.index.array,i=>i+o)]);q.boundingSphere=g.boundingSphere;q.userData={n,s:s.index.count};q.setDrawRange(0,n);return q}g.userData={n,s:0};return g}
+const schattenFein=m=>{const u=m.geometry.userData;if(!u.s)return;m.onBeforeShadow=()=>m.geometry.setDrawRange(u.n,u.s);m.onAfterShadow=()=>m.geometry.setDrawRange(0,u.n)};
 const specOf=(w,name)=>(SHELF[w]&&SHELF[w][name])||SHELF.all[name];

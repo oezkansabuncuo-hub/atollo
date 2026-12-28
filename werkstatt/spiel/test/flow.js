@@ -25,6 +25,8 @@ const u=require('./util');(async()=>{const s=await u.serve(8123),b=await u.launc
   await p.keyboard.press('v');T('V öffnet den Punkteverlauf',await wait(()=>isOpen('verlauf')));await p.keyboard.press('Escape');await wait(()=>!sheets.length);await p.click('#rail .pl');T('Spielerblatt',await wait(()=>isOpen('spieler')));await p.keyboard.press('Escape');await wait(()=>!sheets.length);
   // Verlassen und fortsetzen
   const st=await p.evaluate(()=>stamp(S));await p.click('#tools button[aria-label="Runde verlassen"]');await wait(()=>isOpen('weg'));await p.evaluate(()=>[...document.querySelectorAll('.sheet footer button')].find(b=>b.textContent==='Verlassen').click());T('Zurück zum Startbild',await wait(()=>GM.mode==null&&document.getElementById('title').classList.contains('on')&&POST.fade<.01));T('Runde fortsetzen steht im Menü',await p.evaluate(()=>/Runde fortsetzen/.test(document.getElementById('menu').textContent)));
+  // Die Runde stammt noch aus Version 2.4 und muss trotzdem weitergehen
+  await p.evaluate(()=>{const r=store.get('runde');delete r.S.fl;r.S.v=7;store.set('runde',r)});
   await p.reload();await u.start(p);await p.waitForTimeout(500);await p.evaluate(()=>[...document.querySelectorAll('#menu button')].find(b=>/fortsetzen/.test(b.textContent)).click());T('Nach dem Neuladen gleicher Stand',await wait(()=>GM.mode==='local'&&S)&&await p.evaluate(s=>stamp(S)===s,st));
   // Online ist in eingebetteter Vorschau erklärt statt kaputt
   console.log(ok+' ok, '+no+' fehlen, Fehlermeldungen: '+p.bad.length);await b.close();s.close();process.exit(no||p.bad.length?1:0)})().catch(e=>{console.log(e.message.slice(0,1200));process.exit(1)});

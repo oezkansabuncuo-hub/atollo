@@ -55,7 +55,7 @@ function aurora(on,quick){let o=RV.au;if(!o){if(!on)return;o=RV.au=auroraMake();
   o.g.visible=true}
 
 /* ---- Expresszug: rauscht auf einer Lichtspur über das Brett ---- */
-function express(k){const[x,y]=xy(k),L=820,n=6,g=new T.Group(),s=3.1,h=30;for(let i=0;i<n;i++){const m=new T.Mesh(geoOf('tokyo','mover',0),matProp);m.userData.keep=true;m.scale.setScalar(s);m.position.z=-i*9.45*s;g.add(m)}
+function express(k){const[x,y]=xy(k),L=820,n=6,g=new T.Group(),s=3.1,h=30;for(let i=0;i<n;i++){const m=new T.Mesh(geoOf('tokyo','train',0),matProp);m.userData.keep=true;m.scale.setScalar(s);m.position.z=-i*9.45*s;g.add(m)}
   const tr=new T.Mesh(new T.PlaneGeometry(15,L*2).rotateX(-Math.PI/2),addMat({a:{value:0},q:{value:0},c:{value:C3('#ff8fb0',1.5)}},VS,'uniform float a,q,uT;uniform vec3 c;varying vec2 v;varying vec3 w;void main(){float x=abs(v.x*2.-1.),l=smoothstep(.62,.72,x)*smoothstep(.95,.85,x)+.22*(1.-x);float y=1.-v.y,k=smoothstep(q,q-.05,y);gl_FragColor=vec4(c,a*l*k*smoothstep(0.,.1,v.y)*smoothstep(1.,.9,v.y));}'));tr.position.set(x*100,h-.4,y*100);tr.rotation.y=Math.PI/2+.0;tr.renderOrder=7;const G_=new T.Group();G_.add(g,tr);
   // Der Zug fährt von links nach rechts durchs Bild, egal wie die Kamera steht
   const ya=V.yaw+Math.PI/2+.18;tr.rotation.y=ya;g.rotation.y=ya;scene.add(G_);RV.tr=G_;AUD.fx('train');const c=Math.cos(ya),q=Math.sin(ya);

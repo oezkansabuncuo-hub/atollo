@@ -61,9 +61,11 @@ function dropHold(){if(!hold)return;scene.remove(hold.g);hold.g.userData.free();
 /* ---- Große Kartenvorschau ---- */
 function setPreview(t){if(pvT){pvG.remove(pvT);pvT.userData.free();pvT=null}pvOn=!!t;if(!t)return;pvT=loneTile({...t,r:0},[0,0]);pvG.add(pvT);kick()}
 function turnPreview(r,snap){let q=-r*Math.PI/2;while(q-pvGoal>Math.PI+.01)q-=TAU;while(q-pvGoal<-Math.PI-.01)q+=TAU;pvGoal=q;if(snap)pvRot=q;kick()}
-function drawPreview(){if(!pvT||!pvRect||pvAl<.02||pvRect.w<20)return;const r=pvRect,vis=[tilesG,tableG,lifeG,figG,ovG,skyMesh].map(o=>[o,o.visible]);vis.forEach(([o])=>o.visible=false);const hv=hold&&hold.g.visible;if(hold)hold.g.visible=false;pvG.visible=true;
+// Neu gezeichnet wird die Karte nur, wenn sie sich dreht oder wechselt, für das Wasser genügt jedes vierte Bild
+const pvLast={t:null,rot:9,w:null,n:0};
+function drawPreview(){if(!pvT||!pvRect||pvAl<.02||pvRect.w<20)return;const neu=pvLast.t!==pvT||Math.abs(pvLast.rot-pvRot)>1e-4||pvLast.w!==Wd||++pvLast.n>3;if(neu)Object.assign(pvLast,{t:pvT,rot:pvRot,w:Wd,n:0});const r=pvRect,vis=[tilesG,tableG,lifeG,figG,ovG,skyMesh].map(o=>[o,o.visible]);vis.forEach(([o])=>o.visible=false);const hv=hold&&hold.g.visible;if(hold)hold.g.visible=false;pvG.visible=true;
   pvT.rotation.y=pvRot;pvCam.aspect=r.w/r.h;pvCam.updateProjectionMatrix();const d=Math.max(278,278/Math.min(1.25,pvCam.aspect)*1.25),p=.76;pvCam.position.set(PVP[0],PVP[1]+Math.cos(p)*d-2,PVP[2]+Math.sin(p)*d+3);pvCam.lookAt(PVP[0],PVP[1]-3,PVP[2]+2);
-  const b=Wd.ui.bg;renderInset(pvCam,r.x,r.y,r.w,r.h,r.r||14,b,pvAl,Math.max(.02,pvSq));pvG.visible=false;vis.forEach(([o,v])=>o.visible=v);if(hold)hold.g.visible=hv}
+  const b=Wd.ui.bg;renderInset(pvCam,r.x,r.y,r.w,r.h,r.r||14,b,pvAl,Math.max(.02,pvSq),neu);pvG.visible=false;vis.forEach(([o,v])=>o.visible=v);if(hold)hold.g.visible=hv}
 
 /* ---- Kamera ---- */
 let camFree=0,orbit=null; // camFree: Zeitpunkt der letzten Handbewegung; orbit: Titelbild

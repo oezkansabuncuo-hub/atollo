@@ -1,6 +1,6 @@
 # Atollo
 
-3D-Legespiel im Browser für zwei bis sechs Leute: Karten anlegen, Inseln schließen, Punkte holen.
+3D-Legespiel im Browser für zwei bis zwölf Leute: Karten anlegen, Inseln schließen, Punkte holen.
 Sechs Welten, an einem Gerät oder online mit Einladungscode.
 
 **Spielen:** https://oezkansabuncuo-hub.github.io/atollo/

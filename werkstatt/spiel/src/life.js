@@ -3,14 +3,7 @@
    ===================================================================== */
 let lifeG=null,ruleTick=()=>{};          // ruleTick kommt aus rule.js
 {
-/* ---- Fahrzeuge und Reisende auf den Brücken ---- */
-const horse=(k,c,z=0)=>{k.add('ico1',{y:1.55,z,sx:.42,sy:.5,sz:1,c});k.tube([[0,1.7,z+.75],[0,2.5,z+1.3]],[.3,.2],5,{c});k.add('ico0',{y:2.6,z:z+1.55,sx:.18,sy:.22,sz:.42,c});for(const a of[-1,1])for(const b of[-1,1])k.add('tub4',{x:a*.24,z:z+b*.62,y:0,sx:.1,sy:1.3,sz:.1,c})};
 const man=(k,x,y,z,c,s=1)=>{k.add('cone6',{x,y,z,sx:.42*s,sy:1.5*s,sz:.42*s,c,m:[.8]});k.add('ico1',{x,y:y+1.55*s,z,s:.27*s,c:'#d9b896'})};
-model('jungle','mover',(k,l)=>{k.bbox(1.7,.7,2.4,.08,{y:.7,c:'#7a5a34'});for(const s of[-1,1])k.add('cyl10',{x:s*1,y:.62,z:0,sx:.62,sy:.18,sz:.62,rz:Math.PI/2,c:'#4a3420'});for(let i=0;i<4;i++)k.add('ico1',{x:(i%2-.5)*.7,y:1.6,z:(i>>1)-.5,s:.42,c:['#d8a441','#b0502a','#6d8a3a','#c98a3a'][i]});man(k,0,0,2.3,'#a8553a');k.add('lath'==='x'?'box':'cone8',{y:1.62,z:2.3,sx:.6,sy:.4,sz:.6,c:'#c9ae72'})},{small:1});
-model('sahara','mover',(k,l)=>{const c=['#8a6238','#c79a63'];k.add('ico1',{y:2.2,sx:.6,sy:.62,sz:1.2,c});k.add('ico1',{y:2.8,sx:.4,sy:.5,sz:.45,c});k.tube([[0,2.2,1],[0,2.2,1.6],[0,3.3,1.85]],[.27,.2,.15],5,{c});k.add('ico0',{y:3.4,z:2.05,sx:.18,sy:.2,sz:.4,c});for(const a of[-1,1])for(const b of[-1,1])k.add('tub4',{x:a*.32,z:b*.7,y:0,sx:.11,sy:2,sz:.11,c:'#8a6238'});k.add('box',{y:2.4,sx:1.35,sy:.16,sz:.95,c:'#9c3226'});for(const s of[-1,1])k.add('ico1',{x:s*.75,y:2,s:.45,c:s>0?'#d8b45a':'#2f6a7a'});man(k,0,2.9,-.1,'#e8dcc2',.9)},{small:1});
-model('ice','mover',(k,l)=>{k.bbox(1.3,.6,2.6,.08,{y:.45,z:-1.2,c:'#6d4a30'});for(const s of[-1,1])k.add('box',{x:s*.6,y:.08,z:-1,sx:.12,sy:.14,sz:3.6,c:'#c9ced8',m:[.3,.8]});man(k,0,1,-1.8,'#8f3230');k.add('ico1',{y:1.2,z:-.5,sx:.5,sy:.4,sz:.6,c:'#a98a62'});for(let i=0;i<2;i++){const z=1.4+i*1.5;k.add('ico1',{y:.62,z,sx:.24,sy:.28,sz:.6,c:i?'#5a5450':'#d8d2c8'});k.add('ico0',{y:.95,z:z+.62,s:.2,c:i?'#5a5450':'#d8d2c8'});for(const a of[-1,1])k.add('tub4',{x:a*.14,z,y:0,sx:.06,sy:.5,sz:.06,c:'#5a5450'})}},{small:1});
-model('dragon','mover',(k,l)=>{horse(k,['#2b2320','#5a4a40']);man(k,0,1.7,0,'#7c1a20');k.add('cone6',{y:1.9,z:-.35,sx:.62,sy:1.2,sz:.5,c:'#7c1a20'});k.add('tub4',{x:.5,y:1.2,z:.3,sx:.05,sy:4.4,sz:.05,c:'#4a3626'});k.tri([.5,5.5,.3],[.5,4.5,.3],[.5,5,-1.1],'#c9973f')},{small:1});
-model('neon','mover',(k,l)=>{SHELF.neon.car.f(k,l)},{small:1,cast:false});model('tokyo','mover',(k,l)=>{SHELF.tokyo.train.f(k,l)},{});
 /* ---- Boote ---- */
 const crew=(k,z,c)=>man(k,0,.9,z,c,1.7);
 model('jungle','boat',(k,l)=>{boat(k,'jungle','#8a5c34','#4a2f1a','#b8925e');k.add('hip',{y:3.1,z:-1.4,sx:5,sy:1.9,sz:5.6,c:['#5e4b2a','#a88c54']});for(const a of[-1,1])for(const b of[-1,1])k.add('tub4',{x:a*1.7,z:-1.4+b*1.9,y:1,sx:.12,sy:2.3,sz:.12,c:'#4a3826'});crew(k,3.6,'#b0502a')},{small:1});
@@ -35,13 +28,12 @@ const flyGeo={},fg=(n,p)=>flyGeo[n+p]||(flyGeo[n+p]=(()=>{const k=new Kit(3);FLY
 
 /* ---- Was in welcher Welt unterwegs ist ---- */
 const AIR={jungle:{k:0,n:110,sz:1.1,v:[4,2,3],sw:9,c:'#ffe2a0',a:.55,add:1,e:1.2},sahara:{k:0,n:170,sz:.9,v:[34,-1,14],sw:6,c:'#ffdcae',a:.38,add:1,e:.8},ice:{k:0,n:330,sz:1.7,v:[-9,-17,5],sw:7,c:'#f4f8ff',a:.85,add:0,e:1.1},
-  dragon:{k:0,n:130,sz:1.15,v:[16,9,5],sw:9,c:'#ff7a26',a:.95,add:1,e:5},neon:{k:2,n:850,sz:.36,len:17,v:[-26,-330,14],sw:0,c:'#9fc8ff',a:.20,add:1,e:1.1},tokyo:{k:1,n:230,sz:2.1,v:[-20,-10,8],sw:9,c:'#ffb3c8',a:.95,add:0,e:1.05}};
+  dragon:{k:0,n:130,sz:1.15,v:[16,9,5],sw:9,c:'#ff7a26',a:.95,add:1,e:5},neon:{k:2,n:800,sz:.34,len:17,v:[-26,-330,14],sw:0,c:'#b8c8d8',a:.13,add:1,e:1},tokyo:{k:1,n:230,sz:2.1,v:[-20,-10,8],sw:9,c:'#ffb3c8',a:.95,add:0,e:1.05}};
 const FL_={jungle:[['parrotA',2],['parrotB',2],['parrotC',2]],sahara:[['gull',5]],ice:[],dragon:[['dragon',3]],neon:[['drone',7]],tokyo:[['crane',4]]};
-const MOV={jungle:{sp:7,gap:46,ln:1.9,n:1},sahara:{sp:5.5,gap:58,ln:1.7,n:3,d:5.4},ice:{sp:13,gap:70,ln:1.8,n:1},dragon:{sp:15,gap:64,ln:1.8,n:3,d:4.6},neon:{sp:52,gap:21,ln:2.2,n:1,y:.1},tokyo:{sp:40,gap:230,ln:2.1,n:4,d:9.3,y:.1}};
 const FOLK={jungle:[3,['#b0502a','#d8b45a','#5a7a8a','#e8dcc2']],sahara:[4,['#e8dcc2','#9c3226','#2f6a7a','#c9a56b']],ice:[3,['#8f3230','#3a5a7a','#a98a62','#5a4a6a']],dragon:[4,['#5a4a3a','#7c1a20','#6b6358','#3a4a3a']],tokyo:[5,['#ffffff','#2f6fd0','#d8402c','#f0b040','#3a3040']]};
 const LAMP={jungle:19.1,sahara:19.4,ice:17.7,dragon:17.2,neon:21.8,tokyo:19.4};
 
-let airM,airG,fxM,fxN=0,movM=null,folkM=null,folk=[],movers=[],flyers=[],beams=[];
+let airM,airG,fxM,fxN=0,folkM=null,folk=[],flyers=[],beams=[];
 const quad=()=>{const g=new T.InstancedBufferGeometry();g.setAttribute('position',new T.Float32BufferAttribute([-1,-1,0,1,-1,0,1,1,0,-1,1,0],3));g.setIndex([0,1,2,0,2,3]);return g};
 function initAir(){
   const n=1100,s=new Float32Array(n*4),r=rng(71);for(let i=0;i<n*4;i++)s[i]=r();airG=quad();airG.setAttribute('s',new T.InstancedBufferAttribute(s,4));
@@ -67,20 +59,15 @@ function setAir(){const a=AIR[Wd.id],u=airM.material.uniforms;airM.visible=!!a;i
 /* ---- Wege, Figuren und Lichter nach jeder neuen Karte neu sammeln ---- */
 const toW=(b,x,y)=>{const[u,v]=rot(x-50,y-50,b.t.r);return[b.X+u,b.Zz+v]};
 lifeTiles=function(){
-  if(!lifeG)return;const id=Wd.id,ways=[],em=[];beams.forEach(b=>lifeG.remove(b));beams=[];folk=[];const F=FOLK[id];
+  if(!lifeG)return;const id=Wd.id,em=[];beams.forEach(b=>lifeG.remove(b));beams=[];folk=[];const F=FOLK[id];
   for(const k in built){const b=built[k];
-    for(const f of b.fx){if(f.k==='way')ways.push(f.p.map(p=>{const[X,Zz]=toW(b,p[0],p[2]);return[X,p[1],Zz]}));else{const[X,Zz]=toW(b,f.p[0],f.p[2]);em.push([X,f.p[1],Zz,f.s||1,f.k==='smoke'?0:1,f.dark?1:0])}}
+    for(const f of b.fx){const[X,Zz]=toW(b,f.p[0],f.p[2]);em.push([X,f.p[1],Zz,f.s||1,f.k==='smoke'?0:1,f.dark?1:0])}
     if(F&&Z.len<=200){const r=rng(b.X*7+b.Zz*13+5),g=G[b.t.d];for(let i=0;i<F[0];i++){const x=18+r()*64,y=18+r()*64,l=b.lq(x,y);if(l<(Wd.urban?11:8))continue;const[X,Zz]=toW(b,x,y);folk.push({b,x,y,X,Zz,rr:2.5+r()*4,sp:(.5+r()*.5)*(r()<.5?-1:1),ph:r()*TAU,c:lin3(F[1][r()*F[1].length|0])})}}
     if(D[b.t.d].l){const[X,Zz]=toW(b,46,46),g=new T.Group();g.position.set(X,LAMP[id],Zz);for(const s of[0,Math.PI]){const m=new T.Mesh(beamGeo(),beamMat());m.rotation.y=s;m.renderOrder=7;g.add(m)}lifeG.add(g);beams.push(g)}}
   // Rauchquellen in einen Puffer
   const per=e=>e[4]?7:6,n=em.reduce((a,e)=>a+per(e),0);if(n){const o=new Float32Array(n*4),q=new Float32Array(n*4);let i=0;for(const e of em)for(let j=0;j<per(e);j++){o.set([e[0],e[1],e[2],e[3]],i*4);q.set([e[4],e[5],j/per(e)+h2(e[0],e[2])*.9,0],i*4);i++}fxM.geometry.dispose();const g=quad();g.setAttribute('o',new T.InstancedBufferAttribute(o,4));g.setAttribute('q',new T.InstancedBufferAttribute(q,4));g.instanceCount=n;fxM.geometry=g}fxM.visible=!!n&&tier!=='low';
-  // Brücken über Kartengrenzen hinweg zu ganzen Wegen verbinden
-  const key=p=>Math.round(p[0]/3)+','+Math.round(p[2]/3),ends={};ways.forEach((w,i)=>{for(const e of[0,1]){const q=key(e?w[w.length-1]:w[0]);(ends[q]=ends[q]||[]).push([i,e])}});
-  const seen=new Set(),L=[];ways.forEach((w,i)=>{if(seen.has(i))return;seen.add(i);let P=w.slice();for(const back of[0,1]){for(let g=0;g<80;g++){const q=key(back?P[0]:P[P.length-1]),c=(ends[q]||[]).find(([j])=>!seen.has(j));if(!c)break;seen.add(c[0]);const o=c[1]?ways[c[0]].slice().reverse():ways[c[0]];P=back?o.slice(1).reverse().concat(P):P.concat(o.slice(1))}}L.push(P)});
-  const old=movers.length?movers[0].u:0,mv=MOV[id];movers=[];for(const P of L){const cum=[0];for(let i=1;i<P.length;i++)cum.push(cum[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][2]-P[i-1][2]));const len=cum[cum.length-1];if(len<20)continue;const c=Math.max(1,Math.round(2*len/mv.gap));for(let i=0;i<c;i++)for(let j=0;j<mv.n;j++)movers.push({P,cum,len,u:old*0+(i+h2(P[0][0]|0,i))*2*len/c-(j*(mv.d||0)),ln:mv.ln})}
-  if(movers.length>260)movers.length=260;
   const inst=(m,name,n,col)=>{if(m){lifeG.remove(m);m.dispose()}if(!n)return null;const q=new T.InstancedMesh(geoOf(id,name,tier==='low'||tier==='mid'?1:0),matProp,n);q.instanceColor=new T.InstancedBufferAttribute(new Float32Array(n*3).fill(1),3);q.frustumCulled=false;q.receiveShadow=true;q.castShadow=false;lifeG.add(q);return q};
-  movM=inst(movM,'mover',movers.length);folkM=inst(folkM,'folk',folk.length);if(folkM)folk.forEach((f,i)=>folkM.instanceColor.array.set(f.c,i*3))};
+  folkM=inst(folkM,'folk',folk.length);if(folkM)folk.forEach((f,i)=>folkM.instanceColor.array.set(f.c,i*3))};
 let bmG,bmM;const beamGeo=()=>bmG||(bmG=(()=>{const g=new T.BufferGeometry(),p=[],a=[],n=10,len=120;for(let i=0;i<n;i++){const u=i/n*TAU,v=(i+1)/n*TAU,q=(w,z,r)=>[Math.sin(w)*r,Math.cos(w)*r*.8,z];p.push(...q(u,0,.5),...q(v,0,.5),...q(u,len,11),...q(v,0,.5),...q(v,len,11),...q(u,len,11));a.push(1,1,0,1,0,0)}g.setAttribute('position',new T.Float32BufferAttribute(p,3));g.setAttribute('a',new T.Float32BufferAttribute(a,1));return g})());
 const beamMat=()=>bmM||(bmM=new T.ShaderMaterial({transparent:true,depthWrite:false,side:T.DoubleSide,blending:T.AdditiveBlending,uniforms:{c:{value:new T.Vector3(1,.8,.5)}},vertexShader:'attribute float a;varying float v;void main(){v=a;gl_Position=projectionMatrix*modelViewMatrix*vec4(position,1.);}',fragmentShader:'uniform vec3 c;varying float v;void main(){gl_FragColor=vec4(c,v*v*.055);}'}));
 
@@ -97,10 +84,8 @@ const flyAt=(f,t)=>{const cx=(tabR[0]+tabR[1])/2,cz=(tabR[2]+tabR[3])/2,rx=Math.
 
 /* ---- Jeder Frame ---- */
 const _o=new T.Object3D(),_a=[0,0,0];
-function alive(dt){const t=U.uT.value,id=Wd.id;
+function alive(dt){const t=U.uT.value,id=Wd.id;figView();
   if(airM.visible){const u=airM.material.uniforms,a=airM.userData,b=clamp(V.d*1.35,420,1900),h=a.k===2?260:Math.min(330,b*.4);u.uBox.value.set(b,h,b);u.uC.value.set(V.x,h*.5-14,V.z);u.uSz.value=a.sz*V.d/620;u.uLen.value=(a.len||0)*clamp(V.d/620,.6,1.8)}
-  if(movM){const m=MOV[id];movers.forEach((o,i)=>{o.u+=m.sp*dt;const T2=o.len*2,u=((o.u%T2)+T2)%T2,back=u>o.len,z=back?T2-u:u,c=o.cum;let j=1;while(j<c.length-1&&c[j]<z)j++;const A=o.P[j-1],B=o.P[j],k=(z-c[j-1])/(c[j]-c[j-1]||1);let ang=Math.atan2(B[0]-A[0],B[2]-A[2]);if(back)ang+=Math.PI;
-      const L=o.ln,s=sm(Math.min(z,o.len-z)/4);_o.position.set(lerp(A[0],B[0],k)-Math.cos(ang)*L,lerp(A[1],B[1],k)+(m.y||0)-.85+(id==='neon'||id==='tokyo'?0:Math.abs(Math.sin(t*4+i))*.16),lerp(A[2],B[2],k)+Math.sin(ang)*L);_o.rotation.set(0,ang,0);_o.scale.setScalar(Math.max(.001,s));_o.updateMatrix();_o.matrix.toArray(movM.instanceMatrix.array,i*16)});movM.instanceMatrix.needsUpdate=true}
   if(folkM){folkM.visible=V.d<1000;if(folkM.visible){folk.forEach((f,i)=>{const a=t*f.sp*.35+f.ph,x=f.x+Math.cos(a)*f.rr,y=f.y+Math.sin(a)*f.rr,[u,v]=rot(x-50,y-50,f.b.t.r);_o.position.set(f.b.X+u,f.b.hq(x,y)+f.b.yo+Math.abs(Math.sin(t*5+i))*.12,f.b.Zz+v);_o.rotation.set(0,0,0);_o.scale.setScalar(Wd.urban?.72:.85);_o.updateMatrix();_o.matrix.toArray(folkM.instanceMatrix.array,i*16)});folkM.instanceMatrix.needsUpdate=true}}
   for(const f of flyers){const p=flyAt(f,t),q=flyAt(f,t+.25),r=flyAt(f,t+.8),ya=Math.atan2(q[0]-p[0],q[2]-p[2]);let turn=Math.atan2(r[0]-q[0],r[2]-q[2])-ya;turn=Math.atan2(Math.sin(turn),Math.cos(turn));f.g.position.set(...p);f.g.rotation.set(-(q[1]-p[1])*.02,ya,-turn*(f.dr?.5:1.1),'YXZ');f.s.position.set(p[0]-U.uSunD.value.x*p[1]*.7,7.4,p[2]-U.uSunD.value.z*p[1]*.7);f.s.visible=id!=='neon';
     if(f.w.length){const gl=.5+.5*Math.sin(t*.35+f.i*2),fr=f.big?2.1:f.n==='crane'?3.4:f.n==='gull'?4.2:8.5,am=(f.big?.5:.62)*(f.n==='gull'||f.big?.35+.65*gl:1),w=Math.sin(t*fr+f.i)*am+(f.big?.12:.1);f.w[0].rotation.z=w;f.w[1].rotation.z=-w;if(f.t.length){const w2=Math.sin(t*fr+f.i-1)*am*.9;f.t[0].rotation.z=w2;f.t[1].rotation.z=w2}}}

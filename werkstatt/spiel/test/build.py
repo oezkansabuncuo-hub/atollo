@@ -16,8 +16,8 @@ out=f"""<!DOCTYPE html>
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="description" content="Atollo ist ein Legespiel in 3D für bis zu sechs Leute: Karten anlegen, Inseln schließen, Punkte holen. Sechs Welten, online mit Einladungscode.">
-<meta name="claude:search" content="Atollo, 3D-Legespiel im Browser für bis zu sechs Leute, Inseln, Brücken, Leuchttürme, sechs Welten, Online-Räume mit Code">
+<meta name="description" content="Atollo ist ein Legespiel in 3D für bis zu zwölf Leute: Karten anlegen, Inseln schließen, Punkte holen. Sechs Welten, online mit Einladungscode.">
+<meta name="claude:search" content="Atollo, 3D-Legespiel im Browser für bis zu zwölf Leute, Inseln, Brücken, Leuchttürme, sechs Welten, Online-Räume mit Code">
 <title>Atollo Legespiel</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23120c06'/%3E%3Cpath d='M32 9c13 0 23 9 22 22s-9 24-22 24S9 45 10 32 19 9 32 9Zm1 13c-7 0-11 4-11 10s4 10 10 10 11-4 11-10-4-10-10-10Z' fill='%23dcb45c' fill-rule='evenodd'/%3E%3C/svg%3E">
 <script>

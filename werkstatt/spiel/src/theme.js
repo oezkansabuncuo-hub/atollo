@@ -20,10 +20,10 @@ const THEME={
     // Eisenplatte mit Beschlägen und Nieten
     pan:PS('<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#2a282c"/><stop offset="1" stop-color="#171518"/></linearGradient><radialGradient id="r" cx=".35" cy=".3"><stop stop-color="#c9c4bd"/><stop offset="1" stop-color="#4a474a"/></radialGradient></defs><path d="M1 1H71V71H1Z" fill="url(#g)" fill-opacity=".97" stroke="#5b575a" stroke-width="2"/><path d="M4.500 4.500H67.500V67.500H4.500Z" fill="none" stroke="#0a090a"/><g fill="#3a373b" stroke="#6b666a"><path d="M2 2H20L2 20Z"/><path d="M70 2H52L70 20Z"/><path d="M2 70H20L2 52Z"/><path d="M70 70H52L70 52Z"/></g><g fill="url(#r)"><circle cx="7.500" cy="7.500" r="2.600"/><circle cx="64.500" cy="7.500" r="2.600"/><circle cx="7.500" cy="64.500" r="2.600"/><circle cx="64.500" cy="64.500" r="2.600"/></g>'),
     btn:PS('<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#ffa257"/><stop offset="1" stop-color="#d9651f"/></linearGradient></defs><path d="M8 1H64L71 8V64L64 71H8L1 64V8Z" fill="url(#g)" stroke="#3a1806" stroke-width="2"/>')},
-  neon:{bg:[.004,.006,.022],ink:'#e6f7ff',dim:'#7fa0c0',acc:'#19d8ff',on:'#02121c',hot:'#ff2f8a',deep:'#04050f',disp:'Chakra Petch',ui:'Chakra Petch',fs:.95,
-    // Angeschnittene Anzeige mit Leuchtkante
-    pan:PS('<path d="M16 1.500H70.500V56L56 70.500H1.500V16Z" fill="#070b20" fill-opacity=".90" stroke="#19d8ff" stroke-width="1.400"/><path d="M1.500 16L16 1.500H34" fill="none" stroke="#19d8ff" stroke-width="3"/><path d="M70.500 40V56L56 70.500" fill="none" stroke="#ff2f8a" stroke-width="3"/>'),
-    btn:PS('<path d="M14 1H71V58L58 71H1V14Z" fill="#19d8ff"/><path d="M14 1H71V58L58 71H1V14Z" fill="none" stroke="#c4f6ff" stroke-width="1.500"/>')},
+  neon:{bg:[.004,.006,.022],ink:'#e6f7ff',dim:'#7fa0c0',acc:'#3fbfd4',on:'#02121c',hot:'#dd3a83',deep:'#04050f',disp:'Chakra Petch',ui:'Chakra Petch',fs:.95,
+    // Angeschnittene Anzeige mit Leuchtkante, gedämpft wie die Stadt: Das Hellste im Bild soll nicht der Knopf sein
+    pan:PS('<path d="M16 1.500H70.500V56L56 70.500H1.500V16Z" fill="#070a16" fill-opacity=".92" stroke="#2c8fa3" stroke-width="1.300"/><path d="M1.500 16L16 1.500H34" fill="none" stroke="#3fbfd4" stroke-width="2.600"/><path d="M70.500 40V56L56 70.500" fill="none" stroke="#c23374" stroke-width="2.600"/>'),
+    btn:PS('<defs><linearGradient id="g" x2="0" y2="1"><stop stop-color="#39afc4"/><stop offset="1" stop-color="#1f8198"/></linearGradient></defs><path d="M14 1H71V58L58 71H1V14Z" fill="url(#g)" stroke="#86d9e6" stroke-width="1.300"/>')},
   tokyo:{bg:[.80,.62,.60],ink:'#231829',dim:'#74637a',acc:'#e23d2b',on:'#fff8ee',hot:'#17704b',deep:'#fdf6ea',disp:'Zen Antique',ui:'Barlow',fs:1,light:1,
     // Papier mit Tuschekontur und hartem Schatten
     pan:PS('<rect x="6" y="6" width="65" height="65" rx="13" fill="#231829"/><rect x="1.500" y="1.500" width="65" height="65" rx="13" fill="#fdf6ea" stroke="#231829" stroke-width="3"/>'),

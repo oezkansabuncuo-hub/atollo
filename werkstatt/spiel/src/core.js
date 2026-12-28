@@ -22,5 +22,5 @@ const CFG={master:.9,music:.55,sfx:.7,amb:.6,quality:'auto',film:true,motion:!ma
 const cfgHooks=[];
 function setCfg(k,v){CFG[k]=v;store.set('cfg',CFG);for(const f of cfgHooks)f(k,v)}
 
-const COL=['#d8342a','#e8b21c','#2b6fd6','#2f9e57','#7d46c9','#e06aa8','#e8782a','#1fb0a6','#30343c','#e9e6df'],CNAME=['Rot','Gold','Blau','Grün','Violett','Rosé','Kupfer','Türkis','Schwarz','Elfenbein'];
+const COL=['#d8342a','#e8b21c','#2b6fd6','#2f9e57','#7d46c9','#e06aa8','#e8782a','#1fb0a6','#30343c','#e9e6df','#a4d42c','#7cc8f4'],CNAME=['Rot','Gold','Blau','Grün','Violett','Rosé','Kupfer','Türkis','Schwarz','Elfenbein','Limette','Himmelblau'];
 const cOf=(X,i)=>{const p=X&&X.pl[i];return p&&p.c!=null?p.c:i};

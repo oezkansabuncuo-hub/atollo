@@ -56,7 +56,7 @@ function makeTile(w,t,cx,opt={}){
     // Gleichmäßig streuen, z. B. Wälder: dichte(x,y,X,Z) entscheidet mit
     scatter(step,min,k,dens,fn){const m=Math.max(1,Math.round(100/step)),s=100/m;for(let i=0;i<m;i++)for(let j=0;j<m;j++){const x=(i+.15+r()*.7)*s,y=(j+.15+r()*.7)*s,q=r(),a=r();if(lq(x,y)<min)continue;const[X,Z]=world(x,y),dd=dens(x,y,X,Z);if(q>dd*DENS)continue;if(!P.free(x,y,k))continue;fn(x,y,a,X,Z,dd)}},
     road(pts,wd=1.6){roads.push([pts,wd]);for(let i=0;i<pts.length;i++)used.push([pts[i][0],pts[i][1],wd+.6])}};
-  bridges(P);w.dress(P);if(late){const c=P.find(3.2,6,200)||P.find(2.2,3,200);if(c){P.put('chest',c[0],c[1],{ry:r()*6.3,s:1.35});P.occ(c[0],c[1],3,.5);P.light(c[0],c[1],'#ffc46a',11,.8)}}boats(P);
+  bridges(P);w.dress(P);if(late){const c=P.find(3.2,6,200)||P.find(2.2,3,200);if(c){P.put('chest',c[0],c[1],{ry:r()*6.3,s:1.35});P.occ(c[0],c[1],3,.5);P.light(c[0],c[1],'#ffc46a',11,.8)}}offen(P);boats(P);
 
   /* --- Bodennetz mit eingebackenem Schatten und Lampenlicht --- */
   const ao=new Float32Array(V*V).fill(1),pth=new Float32Array(V*V),frs=new Float32Array(V*V),glow=new Float32Array(V*V*3),edgeF=(x,y)=>sm(Math.min(x,y,100-x,100-y)/7);
@@ -69,7 +69,13 @@ function makeTile(w,t,cx,opt={}){
     if(f>0&&rel){const e=1.4,h=(a,b)=>rel(...world(a,b));nx+=f*(h(x-e,y)-h(x+e,y))/(2*e);nz+=f*(h(x,y-e)-h(x,y+e))/(2*e)}
     const le=Math.hypot(nx,1,nz);tp.push(x-50+OX[q],Y[q],y-50+OY[q]);tn.push(nx/le,1/le,nz/le);tl.push(L[q]);tx.push(ao[q],pth[q],frs[q],0);tg.push(glow[q*3],glow[q*3+1],glow[q*3+2])}
   for(let i=0;i<n;i++)for(let j=0;j<n;j++){const a=id(i,j),b=id(i+1,j),c=id(i,j+1),e=id(i+1,j+1);if((i+j)%2)ix.push(a,c,b,b,c,e);else ix.push(a,c,e,a,e,b)}
-  for(let i=0;i<n;i+=3)for(let j=0;j<n;j+=3){const a=id(i,j),b=id(i+3,j),c=id(i,j+3),e=id(i+3,j+3);ifar.push(a,c,b,b,c,e)}
+  // Aus der Ferne reicht ein dreimal gröberes Netz. Fein bleibt es, wo man es sähe: an der Küste, auf Wegen, an Graten und in kleinen Schattenflecken
+  for(let i=0;i<n;i+=3)for(let j=0;j<n;j+=3){let lo=1e9,hi=-1e9,ab=0;const E4=[id(i,j),id(i+3,j),id(i,j+3),id(i+3,j+3)];
+    for(let a=0;a<4;a++)for(let b=0;b<4;b++){const q=id(i+a,j+b),l=L[q],u=a/3,v=b/3,k=[(1-u)*(1-v),u*(1-v),(1-u)*v,u*v],m=f=>E4.reduce((s,e,z)=>s+f(e)*k[z],0);lo=Math.min(lo,l);hi=Math.max(hi,l);
+      // Abweichung zwischen echtem Wert und dem, was das grobe Netz dazwischen annimmt: Weg, Schatten, Neigung
+      ab=Math.max(ab,pth[q]*8,Math.abs(m(e=>ao[e])-ao[q])*2.4,l>-3?(Math.abs(m(e=>tn[e*3])-tn[q*3])+Math.abs(m(e=>tn[e*3+2])-tn[q*3+2]))*2.6:0)}
+    if(ab>.9||lo<(w.snap??1)+.8&&hi>-4)for(let x=i;x<i+3;x++)for(let y=j;y<j+3;y++){const a=id(x,y),b=id(x+1,y),c=id(x,y+1),e=id(x+1,y+1);if((x+y)%2)ifar.push(a,c,b,b,c,e);else ifar.push(a,c,e,a,e,b)}
+    else ifar.push(E4[0],E4[2],E4[1],E4[1],E4[2],E4[3])}
   // Schnittfläche an jeder Seite, an der nichts anliegt: von der Oberfläche bis unter die Tischplatte.
   // aL=99 sagt dem Shader: Erdschichten zeigen. aX.w ist die Tiefe unter der Oberfläche
   const wall=(P0,nx,nz)=>{const b=tp.length/3,m=P0.length;for(let lv=0;lv<3;lv++)for(const q of P0){const y=Y[q],h=lv===0?y:lv===1?Math.min(y,-7.6):-12.6;tp.push(tp[q*3],h,tp[q*3+2]);tn.push(nx,0,nz);tl.push(99);tx.push(1,0,0,y-h);tg.push(0,0,0)}
@@ -92,8 +98,12 @@ function makeTile(w,t,cx,opt={}){
   for(const k in inst){const q=inst[k];q.m=new Float32Array(q.m);q.c=new Float32Array(q.c)}
   return{grp,inst,hq,lq,t,pos,walks,fx,lights,lod:0,setLod(l){if(l!==this.lod){this.lod=l;geo.setIndex(l?far:near)}},free(){grp.traverse(o=>{if(o.geometry)o.geometry.dispose()})}}}
 
+// Karte ganz aus Wasser: etwas zum Anschauen, das niemand für eine Insel hält. [Modell, Anzahl, Größe, Streuung, Höhe]
+const MEER={jungle:['rock',5,1.25,.9,-.5],sahara:['rock',5,1.2,.9,-.5],ice:['berg',3,.42,.5,0],dragon:['rock',6,1.3,1,-.5],neon:['boje',3,1,.15,0],tokyo:['torii',1,1.35,0,-.6]};
+function offen(P){const{d,r,w}=P,m=MEER[w.id];if(d.i.length||d.l||!m)return;const a=r()*6.3,X=50+Math.cos(a)*27,Y=50+Math.sin(a)*27,weit=m[0]==='boje'?34:9;
+  for(let i=0;i<m[1];i++)for(let t=0;t<9;t++){const q=i?r()*6.3:0,e=i?weit*(.5+r()*.7):0,x=X+Math.cos(q)*e,y=Y+Math.sin(q)*e,s=m[2]+(r()-.35)*m[3];if(x<9||y<9||x>91||y>91||!P.free(x,y,2.2*s))continue;P.take(x,y,2.2*s);P.put(m[0],x,y,{abs:m[4],ry:m[0]==='torii'?(r()-.5)*1.1+P.t.r*Math.PI/2:r()*6.3,s});break}}
 // Kleine Boote auf offenem Wasser, weit weg von Ufer, Brücke und Figurenplatz
-function boats(P){const{d,g,r,w}=P;if(!d.w.length||!specOf(w.id,'boat'))return;for(let i=0;i<2;i++){if(r()>(i?.22:.5))continue;for(let t=0;t<26;t++){const x=10+r()*80,y=10+r()*80;if(P.l(x,y)>-8||g.brD(x,y)<13||g.at.some(a=>Math.hypot(a[0]-x,a[1]-y)<15))continue;P.put('boat',x,y,{abs:-.12,ry:r()*6.3,s:.5+r()*.08});break}}}
+function boats(P){const{d,g,r,w}=P;if(!d.w.length||!specOf(w.id,'boat'))return;const leer=!d.i.length&&!d.l;for(let i=0;i<2;i++){if(r()>(leer?i?.55:1:i?.22:.5))continue;for(let t=0;t<26;t++){const x=10+r()*80,y=10+r()*80;if(P.l(x,y)>-8||leer&&!P.free(x,y,5)||g.brD(x,y)<13||g.at.some(a=>Math.hypot(a[0]-x,a[1]-y)<15))continue;P.put('boat',x,y,{abs:-.12,ry:r()*6.3,s:.5+r()*.08});break}}}
 /* ---- Brücken: Baukastenteile entlang der Wege ---- */
 function bridges(P){const{g,d,hq,r}=P;
   g.br.forEach((pt,bi)=>{const cum=[0];for(let i=1;i<pt.length;i++)cum.push(cum[i-1]+Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1]));
@@ -104,7 +114,6 @@ function bridges(P){const{g,d,hq,r}=P;
     // Am offenen Kartenrand rückt der Pfeiler nach innen, sonst steht er zur Hälfte in der Luft
     const rand=([x,y])=>{const e=y<.6?0:x>99.4?1:y>99.4?2:x<.6?3:-1;return e>=0&&P.cx.open[e]?P.w.pier??1.4:0};
     for(let i=0;i<=m;i+=2){const z=clamp(i*sl,rand(pt[0]),tot-(dock?0:rand(pt[pt.length-1]))),[x,y]=at(z);P.put('br_post',x,y,{abs:yy(z),ry:ang(z)})}
-    P.fx.push({k:'way',p:Array.from({length:m+1},(_,i)=>{const z=i*sl,q=at(z);return[q[0],yy(z)+1,q[1]]}),dock});
     if(dock){const e=at(tot),a=ang(tot);P.put('br_gate',e[0],e[1],{abs:ey,ry:a});
       if(!d.l){// Weg vom Steg ins Land
         const dx=Math.sin(a),dy=Math.cos(a),I=g.at[Math.max(0,d.i.findIndex((_,i)=>polyD(g.isl[i],e[0],e[1])>-6))]||[50,50],p1=[e[0]+dx*9,e[1]+dy*9],p2=[lerp(p1[0],I[0],.6)+(r()-.5)*6,lerp(p1[1],I[1],.6)+(r()-.5)*6];P.dockEnd=I;

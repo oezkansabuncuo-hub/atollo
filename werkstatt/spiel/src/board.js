@@ -18,30 +18,30 @@ function setWorld(i){
   hemi.color.set(w.hemi[0]);hemi.groundColor.set(w.hemi[1]);hemi.intensity=w.hemi[2];setSky(w.sky);
   for(const m of[matProp,w.mat])m.envMapIntensity=w.envI??1;w.tmat.envMapIntensity=(w.envI??1)*(w.table.env??.6);matWater.envMapIntensity=(w.envI??1)*(w.water.env??.42);
   U.uSnow.value=w.snow||0;U.uToon.value=w.toon||0;U.uWind.value=w.wind??1;U.uEm.value=w.em??1;U.uRain.value=w.rain||0;
-  const u=matWater.userData.u,q=w.water;u.uShal.value.copy(C3(q.shal));u.uDeep.value.copy(C3(q.deep));u.uWR.value=q.rough??.08;u.uWave.value=q.wave??.35;u.uFoam.value=q.foam??1;u.uIce.value=q.ice||0;u.uPet.value=q.petal||0;u.uSpd.value=q.spd??1;u.uFoamC.value.copy(C3(q.foamC||'#eef4f4'));u.uQa.value.copy(C3(q.quay?.[0]||'#000',q.quay?.[2]??1));u.uQb.value.copy(C3(q.quay?.[1]||'#000',q.quay?.[2]??1));
-  const f=matProp.userData.u,fa=w.facade||{a:'#ffb25c',b:'#ffd9a0',c:'#ff8f4a',k:.4,e:3};f.uFa.value.copy(C3(fa.a,fa.e));f.uFb.value.copy(C3(fa.b,fa.e));f.uFc.value.copy(C3(fa.c,fa.e));f.uFk.value=fa.k;f.uFw.value.copy(fa.w?C3(fa.w):new T.Vector3(.012,.015,.02));
+  const u=matWater.userData.u,q=w.water;u.uShal.value.copy(C3(q.shal));u.uDeep.value.copy(C3(q.deep));u.uWR.value=q.rough??.08;u.uWave.value=q.wave??.35;u.uFoam.value=q.foam??1;u.uIce.value=q.ice||0;u.uPet.value=q.petal||0;u.uHell.value=q.hell||0;u.uSpd.value=q.spd??1;u.uFoamC.value.copy(C3(q.foamC||'#eef4f4'));u.uQa.value.copy(C3(q.quay?.[0]||'#000',q.quay?.[2]??1));u.uQb.value.copy(C3(q.quay?.[1]||'#000',q.quay?.[2]??1));
+  const f=matProp.userData.u,fa=w.facade||{a:'#ffb25c',b:'#ffd9a0',c:'#ff8f4a',k:.4,e:3};f.uFa.value.copy(C3(fa.a,fa.e));f.uFb.value.copy(C3(fa.b,fa.e));f.uFc.value.copy(C3(fa.c,fa.e));f.uFk.value=fa.k;f.uFg.value=fa.g||1;f.uNeon.value=w.neon??1;const hz=w.haze;f.uHz.value=hz?hz[2]:0;if(hz){f.uHz1.value.copy(C3(hz[0]));f.uHz2.value.copy(C3(hz[1]))}f.uFw.value.copy(fa.w?C3(fa.w):new T.Vector3(.012,.015,.02));
   const b=w.back;skyU.a.value.copy(C3(b[0]));skyU.b.value.copy(C3(b[1]));skyU.c.value.copy(C3(b[2]));skyU.g.value.copy(C3(b[3],b[4]??1));skyU.g2.value.copy(C3(b[5]||b[3],b[4]??1));skyU.cl.value=w.clouds||0;skyU.au.value=w.aurora||0;
   Object.assign(POST,{exp:1,sat:1,con:1,tint:[1,1,1],lo:[0,0,0],hi:[1,1,1],vig:.5,bloom:.5,thr:1.1,grain:.014,line:0,dofR:9},w.post);
   shC.x=1e9;tabK='';poolDirty=shadowDirty=true}
 
 /* ---- Vorräte: alle gleichen Modelle in einem Zeichenaufruf ---- */
-class Pool{constructor(name){this.name=name;this.s=specOf(Wd.id,name);this.im=[null,null,null];this.cap=[0,0,0];this.n=[0,0,0]}
+class Pool{constructor(name){this.name=name;this.s=specOf(Wd.id,name);this.im=[null,null,null,null,null];this.cap=[0,0,0,0,0];this.n=[0,0,0,0,0]}
   need(l,n){if(this.cap[l]>=n)return;const c=Math.ceil(n*1.35)+8;if(this.im[l]){tilesG.remove(this.im[l]);this.im[l].dispose()}
-    const m=new T.InstancedMesh(geoOf(Wd.id,this.name,l),matProp,c);m.instanceColor=new T.InstancedBufferAttribute(new Float32Array(c*3),3);m.frustumCulled=false;m.castShadow=this.s.cast;m.receiveShadow=true;m.instanceMatrix.setUsage(T.DynamicDrawUsage);this.im[l]=m;this.cap[l]=c;tilesG.add(m)}
+    const m=new T.InstancedMesh(geoOf(Wd.id,this.name,l),matProp,c);m.instanceColor=new T.InstancedBufferAttribute(new Float32Array(c*3),3);m.frustumCulled=false;m.castShadow=this.s.cast;m.receiveShadow=true;m.instanceMatrix.setUsage(T.DynamicDrawUsage);if(l>1)schattenFein(m);this.im[l]=m;this.cap[l]=c;tilesG.add(m)}
   free(){for(const m of this.im)if(m){tilesG.remove(m);m.dispose()}}}
 const _fr=new T.Frustum(),_pm=new T.Matrix4(),_sp=new T.Sphere();
 function gather(){place();
   _pm.multiplyMatrices(cam.projectionMatrix,cam.matrixWorldInverse);_fr.setFromProjectionMatrix(_pm);
   const px=H*.5*cam.projectionMatrix.elements[5]*100,vis=[],cnt={};
   for(const k in built){const b=built[k];_sp.center.set(b.X,8,b.Zz);_sp.radius=125;const v=_fr.intersectsSphere(_sp);b.grp.visible=v;if(!v)continue;
-    const s=px/cam.position.distanceTo(_sp.center),l=s>Q.lod*2.5?0:s>Q.lod?1:2,tiny=s<62;b.setLod(s>105||Wd.snap!=null?0:1);vis.push([b,l,tiny]);
-    for(const m in b.inst){const q=b.inst[m];if(tiny&&q.small)continue;const c=cnt[m]||(cnt[m]=[0,0,0]);c[l]+=q.n}}
-  for(const m in cnt){const p=pools[m]||(pools[m]=new Pool(m));for(let l=0;l<3;l++)if(cnt[m][l])p.need(l,cnt[m][l])}
-  for(const m in pools)pools[m].n=[0,0,0];
+    const s=px/cam.position.distanceTo(_sp.center),sp=s*PX,l=s>Q.lod*2.5?0:s>Q.lod?1:sp>100?2:sp>62?3:4,tiny=s<62;b.setLod(s>105?0:1);vis.push([b,l,tiny]);
+    for(const m in b.inst){const q=b.inst[m];if(tiny&&q.small)continue;const c=cnt[m]||(cnt[m]=[0,0,0,0,0]);c[l]+=q.n}}
+  for(const m in cnt){const p=pools[m]||(pools[m]=new Pool(m));for(let l=0;l<5;l++)if(cnt[m][l])p.need(l,cnt[m][l])}
+  for(const m in pools)pools[m].n=[0,0,0,0,0];
   for(const[b,l,tiny]of vis)for(const m in b.inst){const q=b.inst[m];if(tiny&&q.small)continue;const p=pools[m],im=p.im[l],A=im.instanceMatrix.array,o=p.n[l];A.set(q.m,o*16);
     for(let i=0;i<q.n;i++){const a=(o+i)*16;A[a+12]+=b.X;A[a+13]+=b.yo;A[a+14]+=b.Zz}
     im.instanceColor.array.set(q.c,o*3);p.n[l]+=q.n}
-  for(const m in pools){const p=pools[m];for(let l=0;l<3;l++){const im=p.im[l];if(!im)continue;im.count=p.n[l];im.visible=p.n[l]>0;if(im.count){im.instanceMatrix.clearUpdateRanges();im.instanceMatrix.addUpdateRange(0,im.count*16);im.instanceMatrix.needsUpdate=true;im.instanceColor.clearUpdateRanges();im.instanceColor.addUpdateRange(0,im.count*3);im.instanceColor.needsUpdate=true}}}
+  for(const m in pools){const p=pools[m];for(let l=0;l<5;l++){const im=p.im[l];if(!im)continue;im.count=p.n[l];im.visible=p.n[l]>0;if(im.count){im.instanceMatrix.clearUpdateRanges();im.instanceMatrix.addUpdateRange(0,im.count*16);im.instanceMatrix.needsUpdate=true;im.instanceColor.clearUpdateRanges();im.instanceColor.addUpdateRange(0,im.count*3);im.instanceColor.needsUpdate=true}}}
   Object.assign(lastG,{x:V.x,z:V.z,d:V.d,yaw:V.yaw,p:V.p});poolDirty=false}
 // Einzelne Karte als eigene Gruppe, für Vorschau und Schwebekarte
 function loneTile(t,pos,cx){const b=makeTile(Wd,t,cx||alone(t,pos||[0,0])),g=b.grp;
@@ -78,7 +78,8 @@ function table(){
   if(k===tabK)return;tabK=k;tabR=[x0,x1,z0,z1];TBU.uTb.value.set(x0,x1,z0,z1);
   while(tableG.children.length){const o=tableG.children[0];tableG.remove(o);o.traverse(c=>{if(c.geometry&&!c.userData.keep)c.geometry.dispose()})}
   const g=new T.ExtrudeGeometry(rrect(x0,-z1,x1,-z0,70),{depth:26,bevelThickness:7,bevelSize:7,bevelSegments:5,curveSegments:10});g.rotateX(-Math.PI/2);
-  const top=new T.Mesh(g,Wd.tmat);top.position.y=-11.6-33;top.receiveShadow=true;tableG.add(top);if(Wd.table.props)Wd.table.props(tableG,x0,x1,z0,z1);shadowDirty=true}
+  const top=new T.Mesh(g,Wd.tmat);top.position.y=-11.6-33;top.receiveShadow=true;top.renderOrder=1; // nach den Karten: Was sie verdecken, muss die Grafikkarte gar nicht erst ausmalen
+  tableG.add(top);if(Wd.table.props)Wd.table.props(tableG,x0,x1,z0,z1);shadowDirty=true}
 
 /* ---- Kamera ---- */
 let V={x:0,z:0,d:900,yaw:0,p:.75},goal={...V},raf=0;

@@ -28,7 +28,8 @@ const AUTO=()=>{if(window._run)return;window._run=true;window._auto=true;(async(
   // Ganze Partie, unterwegs verschwindet die Raumleitung
   await Promise.all(P.map(p=>p.evaluate(AUTO)));T('Runden laufen durch',await wait(A,r=>S.rd>=r+5,90000,rd));await Promise.all(P.map(p=>p.evaluate(()=>{window._auto=false})));await A.waitForTimeout(1500);const r1=await A.evaluate(()=>S.rd);
   // Max hat gerade etwas angefordert, als die Raumleitung verschwindet: Sein Wunsch darf nicht verloren gehen
-  await A.evaluate(()=>{GM.tl=null;for(const h of S.h){h.ph='draw';h.tile=h.tile||{d:4,t:0}}NET._seq++;NET._log=[];NET.push();NET.snap()});await wait(B,()=>GM.ph==='draw'&&S.h.every(h=>h.ph==='draw'),9000);await A.evaluate(()=>{NET.on=false;(NET.links||[]).forEach(l=>l.kill())});await B.evaluate(()=>drawCard());const pe=await B.evaluate(()=>!!GM.pend||NET.host&&S.h[1].ph!=='draw');
+  // Erst drücken, wenn genau dieser Stand bei Max angekommen ist, sonst räumt ihm der Stand den Knopf gerade wieder weg
+  const sq=await A.evaluate(()=>{GM.tl=null;for(const h of S.h){h.ph='draw';h.tile=h.tile||{d:4,t:0}}NET._seq++;NET._log=[];NET.push();NET.snap();return NET._seq});await wait(B,sq=>NET._seq>=sq&&GM.ph==='draw'&&!GM.run&&S.h.every(h=>h.ph==='draw'),9000,sq);await A.evaluate(()=>{NET.on=false;(NET.links||[]).forEach(l=>l.kill())});await B.evaluate(()=>drawCard());const pe=await B.evaluate(()=>!!GM.pend||NET.host&&S.h[1].ph!=='draw');
   await A.context().close();P.shift();T('Raumleitung weg: Ein anderes Gerät übernimmt',(await Promise.race(P.map(p=>p.waitForFunction(()=>NET.host,null,{timeout:45000}).then(()=>true).catch(()=>false)))));
   T('Der angefangene Zug von Max läuft dabei weiter',pe&&await wait(B,()=>S.h[1].ph!=='draw'&&!GM.pend,9000));await Promise.all(P.map(p=>p.evaluate(()=>{window._auto=true})));
   T('Der Computer spielt für die fehlende Person, es geht weiter',await wait(B,r=>S&&S.rd>=r+3,90000,r1));

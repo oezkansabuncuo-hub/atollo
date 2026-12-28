@@ -6,16 +6,16 @@
 // Kanten N,O,S,W: I=Insel, R=Brücke, W=Wasser. Halbkanten 0-7 im Uhrzeigersinn (Kante e hat 2e und 2e+1).
 // i/r = verbundene Kanten, w = Gewässer [Halbkanten, angrenzende Inseln], l = Leuchtturm, n = Anzahl, t = davon mit Schatz
 const D=[
-{e:'IRWR',i:[[0]],r:[[1,3]],w:[[[2,7],[0]],[[3,4,5,6],[]]],n:3,k:47},
-{e:'IIII',i:[[0,1,2,3]],r:[],w:[],n:6,t:2},
-{e:'IIWI',i:[[0,1,3]],r:[],w:[[[4,5],[0]]],n:9,t:2},
-{e:'IIRI',i:[[0,1,3]],r:[[2]],w:[[[4],[0]],[[5],[0]]],n:7,t:2},
-{e:'IIWW',i:[[0,1]],r:[],w:[[[4,5,6,7],[0]]],n:8,t:2,m:-20},
-{e:'IIRR',i:[[0,1]],r:[[2,3]],w:[[[5,6],[]],[[4,7],[0]]],n:7,t:2,m:-6},
-{e:'IWIW',i:[[0,2]],r:[],w:[[[2,3],[0]],[[6,7],[0]]],n:4,t:1},
-{e:'IWIW',i:[[0],[2]],r:[],w:[[[2,3,6,7],[0,1]]],n:6,k:58},
+{e:'IRWR',i:[[0]],r:[[1,3]],w:[[[2,7],[0]],[[3,4,5,6],[]]],n:2,k:47},
+{e:'IIII',i:[[0,1,2,3]],r:[],w:[],n:8,t:2},
+{e:'IIWI',i:[[0,1,3]],r:[],w:[[[4,5],[0]]],n:10,t:2},
+{e:'IIRI',i:[[0,1,3]],r:[[2]],w:[[[4],[0]],[[5],[0]]],n:8,t:2},
+{e:'IIWW',i:[[0,1]],r:[],w:[[[4,5,6,7],[0]]],n:6,t:2,m:-20},
+{e:'IIRR',i:[[0,1]],r:[[2,3]],w:[[[5,6],[]],[[4,7],[0]]],n:4,t:2,m:-6},
+{e:'IWIW',i:[[0,2]],r:[],w:[[[2,3],[0]],[[6,7],[0]]],n:3,t:1},
+{e:'IWIW',i:[[0],[2]],r:[],w:[[[2,3,6,7],[0,1]]],n:4,k:58},
 {e:'IIWW',i:[[0],[1]],r:[],w:[[[4,5,6,7],[0,1]]],n:1,k:40},
-{e:'IWWW',i:[[0]],r:[],w:[[[2,3,4,5,6,7],[0]]],n:4,k:92},
+{e:'IWWW',i:[[0]],r:[],w:[[[2,3,4,5,6,7],[0]]],n:1,k:92},
 {e:'IRRW',i:[[0]],r:[[1,2]],w:[[[3,4],[]],[[2,5,6,7],[0]]],n:1,k:47},
 {e:'IWRR',i:[[0]],r:[[2,3]],w:[[[5,6],[]],[[2,3,4,7],[0]]],n:1,k:47},
 {e:'IRRR',i:[[0]],r:[[1],[2],[3]],w:[[[2,7],[0]],[[3,4],[]],[[5,6],[]]],n:1,k:40},
@@ -24,9 +24,17 @@ const D=[
 {e:'WWWW',i:[],r:[],w:[[[0,1,2,3,4,5,6,7],[]]],l:1,n:1},
 {e:'WWRW',i:[],r:[[2]],w:[[[0,1,2,3,4,5,6,7],[]]],l:1,n:1},
 {e:'IIII',i:[[0,1],[2,3]],r:[],w:[],n:6,m:7},
-{e:'IIWI',i:[[0,1],[3]],r:[],w:[[[4,5],[0,1]]],n:4,k:36,m:5}];
+{e:'IIWI',i:[[0,1],[3]],r:[],w:[[[4,5],[0,1]]],n:3,k:36,m:5},
+// Offenes Meer und die Mischungen, ohne die manche Lücken nie zu schließen wären
+{e:'WWWW',i:[],r:[],w:[[[0,1,2,3,4,5,6,7],[]]],n:3},
+{e:'IIRW',i:[[0,1]],r:[[2]],w:[[[4],[0]],[[5,6,7],[0]]],n:1,m:-20},
+{e:'IIWR',i:[[0,1]],r:[[3]],w:[[[4,5,6],[0]],[[7],[0]]],n:1,m:-20},
+{e:'IWRW',i:[[0]],r:[[2]],w:[[[2,3,4],[0]],[[5,6,7],[0]]],n:1,k:100},
+{e:'IRIW',i:[[0,2]],r:[[1]],w:[[[2],[0]],[[3],[0]],[[6,7],[0]]],n:1},
+{e:'IRWW',i:[[0]],r:[[1]],w:[[[2],[0]],[[3,4,5,6,7],[0]]],n:1,k:85},
+{e:'IWWR',i:[[0]],r:[[3]],w:[[[2,3,4,5,6],[0]],[[7],[0]]],n:1,k:85}];
 const LIGHT=20;                       // Punkte für einen fertigen Leuchtturm
-const DX=[0,1,0,-1],DY=[-1,0,1,0],FL=7; // Richtungen und Figuren je Person
+const DX=[0,1,0,-1],DY=[-1,0,1,0],FL=7,FLMAX=14,LEUTE=12; // Richtungen, Figuren je Person (üblich und höchstens), höchstens so viele spielen mit
 const NAME={I:'Insel',R:'Brücke',L:'Leuchtturm',W:'Gewässer',S:'Tempelschatz',C:'Chips'};
 const ROLE={I:'Siedler',R:'Brückenwächter',L:'Leuchtturmwärter',W:'Fischer'};
 
@@ -79,13 +87,17 @@ function afterTurn(S,p,k){if(!S.rule)return false;let again=false;const won=S.lo
 // Punkte ohne Gebiet: Schatz und übrige Chips
 function gain(S,p,kind,at,l,end){const v=l.reduce((a,q)=>a+q[0]*q[1],0);S.log.push({id:S.log.length,k:kind,at:at||'',n:0,o:0,l,v,w:[p],c:{[p]:0},f:[],e:end?1:0,tn:S.tn,by:p});S.pl[p].score+=v}
 
-// o.rule = mit der Regel der Welt, o.sim = alle legen gleichzeitig, o.lim = Sekunden je Zug oder Runde (0 = ohne Uhr), o.wait = Partie über mehrere Tage
+// Passt ein aufgehobener Stand zu dieser Fassung? Version 2.4 (v 7) kannte nur sieben Figuren, sonst ist alles gleich: Solche Runden laufen weiter
+const SV=8,passt=S=>{if(S&&S.v===7){S.v=SV;S.fl=FL}return!!S&&S.v===SV};
+
+// o.fl = Figuren je Person, o.rule = mit der Regel der Welt, o.sim = alle legen gleichzeitig, o.lim = Sekunden je Zug oder Runde (0 = ohne Uhr), o.wait = Partie über mehrere Tage
+const clamp_=(x,a,b)=>Math.max(a,Math.min(b,x));
 function newGame(pl,len,map=0,o={}){
   let bag=[];
   while(bag.length<len){const b=[];D.forEach((d,i)=>{for(let j=i||bag.length?0:1;j<d.n;j++)b.push({d:i,t:j<(d.t||0)?1:0})});bag=bag.concat(shuf(b))}
   bag=shuf(bag.slice(0,len-1));
   const first=Math.random()*pl.length|0;
-  const S={v:7,map,len,first,lim:o.lim||0,ph:'draw',pl:pl.map(p=>({...p,score:0,fl:FL})),cur:first,tn:1,
+  const fl=clamp_(o.fl|0||FL,FL,FLMAX),S={v:SV,map,len,first,fl,lim:o.lim||0,ph:'draw',pl:pl.map(p=>({...p,score:0,fl})),cur:first,tn:1,
     tiles:{'0,0':{d:0,r:0,t:0,f:null}},deck:bag,tile:null,last:null,msg:'start',n:0,log:[],ev:0};
   if(o.wait){S.wait=1;S.lim=0}
   if(o.sim){S.sim=1;S.ph='sim';S.cur=null;S.rd=0;S.rds=Math.floor((len-1)/pl.length);S.dn={};S.h=pl.map(()=>({ph:'done',tile:null,last:null,n:0,lg:0}))}

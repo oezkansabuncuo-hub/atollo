@@ -49,7 +49,7 @@ class Mqtt{
   send(u8){if(!this.ok||this.ws.readyState!==1)return false;const t=this.str(this.topic),b=new Uint8Array(t.length+u8.length);b.set(t);b.set(u8,t.length);try{this.ws.send(this.pack(0x30,b));return true}catch{return false}}
   kill(){this.dead=true;clearTimeout(this.rt);clearInterval(this.ping);try{this.ws.send(new Uint8Array([0xE0,0]));this.ws.close()}catch{}}}
 
-const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ',NVER=9;          // ohne I und O, damit man den Code vorlesen kann
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ',NVER=10;          // ohne I und O, damit man den Code vorlesen kann
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>ABC[b%24]).join('');
 const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
 const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(36)).join('').slice(0,10),HEX=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');
@@ -103,12 +103,12 @@ const NET={on:false,up:0,id:null,code:'',ort:'',host:false,room:null,peers:{},id
     for(const f of old)if(f!==this.id&&!ids.includes(f)){gone=true;const p=this.peers[f];if(p)p.t=Math.min(p.t,t-7900);if(this.room&&f===this.room.host&&!this.host)this.lastHost=Math.min(this.lastHost,t-8900)}
     if(gone)setTimeout(()=>this.pulse(),3200);this.plan()},
   // Der letzte Stand im Raum, verschlüsselt aufgehoben
-  async onStand(u){const key=this.key;let m;try{m=await this.unlock(u.slice(8),key)}catch{return}if(!this.on||key!==this.key||!m||!m.r||m.S&&m.S.v!==7)return;
+  async onStand(u){const key=this.key;let m;try{m=await this.unlock(u.slice(8),key)}catch{return}if(!this.on||key!==this.key||!m||!m.r||m.S&&!passt(m.S))return;
     if(this.host){const r=this.room;if(r&&(m.r.ep>r.ep||m.r.ep===r.ep&&m.q>this._seq)){this.room=null;this.host=false;this.stand=m;this.restore()}return}this.stand=m;this.plan()},
   // Niemand da, der den Raum leitet? Dann mache ich mit dem aufgehobenen Stand weiter
   plan(){if(this.host||this.room||!this.on||!(this.stand||this.spare))return;const i=this.ids.indexOf(this.id),d=performance.now()+(this.srv&&this.srv.ok&&this.ids.length<2?1500:5200+Math.max(0,i)*1500);if(this._rd&&this._rd<=d)return;this._rd=d;clearTimeout(this._rs);this._rs=setTimeout(()=>this.restore(),d-performance.now())},
   restore(){this._rd=0;const a=this.stand,b=this.spare,m=!a||b&&(b.r.ep>a.r.ep||b.r.ep===a.r.ep&&b.q>a.q)?b:a;if(!this.on||this.host||this.room||!m)return;
-    const r=m.r,L=r.seats,me=this.me();if(!L.some(s=>s.id===this.id)){if(r.ph==='lobby'&&L.length<6)L.push({id:this.id,name:me.name||'Gast',c:[me.c,...Array(10).keys()].find(c=>c!=null&&!L.some(s=>s.c===c))});else{this._seq=m.q;this.room=r;this.ghost=true;this.hook('room');this.hook('snap',m);return}}
+    const r=m.r,L=r.seats,me=this.me();if(!L.some(s=>s.id===this.id)){if(r.ph==='lobby'&&L.length<LEUTE)L.push({id:this.id,name:me.name||'Gast',c:[me.c,...Array(COL.length).keys()].find(c=>c!=null&&!L.some(s=>s.c===c))});else{this._seq=m.q;this.room=r;this.ghost=true;this.hook('room');this.hook('snap',m);return}}
     r.ep=(r.ep||1)+1;r.host=this.id;this.room=r;this.host=true;this._seq=m.q;this._log=[];this.hook('room');if(m.S)this.hook('snap',{...m,back:1});this.push();this.snap()},
   // Leitung: den Stand nach jeder Änderung aufheben und dem Server sagen, wer am Zug ist
   store(){if(!this.host||!this.srv||this._mute)return;clearTimeout(this._kt);this._kt=setTimeout(()=>this.keepNow(),180)},
