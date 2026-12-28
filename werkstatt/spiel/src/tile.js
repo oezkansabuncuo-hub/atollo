@@ -40,7 +40,7 @@ function makeTile(w,t,cx,opt={}){
   const lq=(x,y)=>{const a=clamp(x/st,0,n-1e-5),b=clamp(y/st,0,n-1e-5),i=a|0,j=b|0,u=a-i,v=b-j;return(L[id(i,j)]*(1-u)+L[id(i+1,j)]*u)*(1-v)+(L[id(i,j+1)]*(1-u)+L[id(i+1,j+1)]*u)*v};
 
   /* --- Ausstattung: jede Welt stellt ihre Karte selbst zusammen --- */
-  const late=t.t===2;if(late)t={...t,t:0};
+  const late=t.t===2,bau=t.t>2?t.t:0;if(late||bau)t={...t,t:0};
   const seed=(t.d*131+t.t*17+(h2(pos[0]/100+3,pos[1]/100+11)*9973|0))|0,r=rng(seed+5),inst={},occ=[],lights=[],roads=[],used=[],walks=[],fx=[];
   for(const a of g.at)used.push([a[0],a[1],8.5]);
   const P={t,d,g,w,r,cx,world,hq,l:lq,land:g.land,used,lights,roads,walks,fx,area:d.i.reduce((a,b)=>a+b.length,0),
@@ -56,7 +56,7 @@ function makeTile(w,t,cx,opt={}){
     // Gleichmäßig streuen, z. B. Wälder: dichte(x,y,X,Z) entscheidet mit
     scatter(step,min,k,dens,fn){const m=Math.max(1,Math.round(100/step)),s=100/m;for(let i=0;i<m;i++)for(let j=0;j<m;j++){const x=(i+.15+r()*.7)*s,y=(j+.15+r()*.7)*s,q=r(),a=r();if(lq(x,y)<min)continue;const[X,Z]=world(x,y),dd=dens(x,y,X,Z);if(q>dd*DENS)continue;if(!P.free(x,y,k))continue;fn(x,y,a,X,Z,dd)}},
     road(pts,wd=1.6){roads.push([pts,wd]);for(let i=0;i<pts.length;i++)used.push([pts[i][0],pts[i][1],wd+.6])}};
-  bridges(P);w.dress(P);if(late){const c=P.find(3.2,6,200)||P.find(2.2,3,200);if(c){P.put('chest',c[0],c[1],{ry:r()*6.3,s:1.35});P.occ(c[0],c[1],3,.5);P.light(c[0],c[1],'#ffc46a',11,.8)}}offen(P);boats(P);
+  bridges(P);if(bau===3)palast(P);if(bau===4)gasthaus(P);w.dress(P);if(late){const c=P.find(3.2,6,200)||P.find(2.2,3,200);if(c){P.put('chest',c[0],c[1],{ry:r()*6.3,s:1.35});P.occ(c[0],c[1],3,.5);P.light(c[0],c[1],'#ffc46a',11,.8)}}offen(P);boats(P);
 
   /* --- Bodennetz mit eingebackenem Schatten und Lampenlicht --- */
   const ao=new Float32Array(V*V).fill(1),pth=new Float32Array(V*V),frs=new Float32Array(V*V),glow=new Float32Array(V*V*3),edgeF=(x,y)=>sm(Math.min(x,y,100-x,100-y)/7);
@@ -98,6 +98,15 @@ function makeTile(w,t,cx,opt={}){
   for(const k in inst){const q=inst[k];q.m=new Float32Array(q.m);q.c=new Float32Array(q.c)}
   return{grp,inst,hq,lq,t,pos,walks,fx,lights,lod:0,setLod(l){if(l!==this.lod){this.lod=l;geo.setIndex(l?far:near)}},free(){grp.traverse(o=>{if(o.geometry)o.geometry.dispose()})}}}
 
+/* ---- Zusätze: Palast auf der Landspitze, Rasthaus neben der Brücke ---- */
+// So groß, wie das Land es hergibt, auf dem ebensten Fleck, immer mit der Schauseite zu uns
+function palast(P){const{r,g}=P;for(const[k,min,s]of[[11.4,12,1],[10,10.2,.88],[8.6,8.6,.76],[7.3,6.8,.64],[6,5,.54]]){let best=null,bv=1e9;for(let t=0;t<90;t++){const x=k+r()*(100-2*k),y=k+r()*(100-2*k);if(g.land(x,y)<min||!P.free(x,y,k))continue;let lo=1e9,hi=-1e9;for(let i=0;i<10;i++){const h=P.hq(x+Math.cos(i*.628)*9.6*s,y+Math.sin(i*.628)*9.6*s);lo=Math.min(lo,h);hi=Math.max(hi,h)}if(hi-lo<bv){bv=hi-lo;best=[x,y,lo,hi]}}
+    if(!best)continue;const[x,y,lo,hi]=best;P.take(x,y,k+1.8);P.put('palast',x,y,{abs:lerp(lo,hi,.82),ry:P.t.r*Math.PI/2,s});P.occ(x,y,12*s,.5);P.light(x,y,GO,16*s,.7);return}}
+// Am liebsten über dem Wasser, nicht vor einer Figur und nicht über den Kartenrand hinaus
+function gasthaus(P){const{g}=P,pt=g.br[0],L=[0];for(let i=1;i<pt.length;i++)L.push(L[i-1]+Math.hypot(pt[i][0]-pt[i-1][0],pt[i][1]-pt[i-1][1]));let best=null,bv=-1e9;
+  for(let i=1;i<16;i++){const z=L[L.length-1]*i/16;let j=1;while(j<L.length-1&&L[j]<z)j++;const a=pt[j-1],b=pt[j],n=L[j]-L[j-1]||1,u=(z-L[j-1])/n,x0=lerp(a[0],b[0],u),y0=lerp(a[1],b[1],u),dx=(b[0]-a[0])/n,dy=(b[1]-a[1])/n;
+    for(const s of[-1,1]){const x=x0-dy*s*12.1,y=y0+dx*s*12.1,nah=Math.min(...g.at.map(q=>Math.hypot(q[0]-x,q[1]-y)));if(x<7||y<7||x>93||y>93||nah<11.5||g.brD(x,y)<11.4)continue;const v=Math.min(-P.l(x,y),7)+Math.min(nah,24)*.12-Math.abs(i-8)*.12;if(v>bv){bv=v;best=[x,y,x0,y0]}}}
+  if(!best)return;const[x,y,x0,y0]=best;P.put('gasthaus',x,y,{abs:P.l(x,y)<-1.5?0:Math.max(0,P.hq(x,y)-4.4),ry:Math.atan2(x0-x,y0-y),s:1.1});P.take(x,y,7);P.occ(x,y,5.5,.4);P.light(x,y,'#ffb45c',8,.35)}
 // Karte ganz aus Wasser: etwas zum Anschauen, das niemand für eine Insel hält. [Modell, Anzahl, Größe, Streuung, Höhe]
 const MEER={jungle:['rock',5,1.25,.9,-.5],sahara:['rock',5,1.2,.9,-.5],ice:['berg',3,.42,.5,0],dragon:['rock',6,1.3,1,-.5],neon:['boje',3,1,.15,0],tokyo:['torii',1,1.35,0,-.6]};
 function offen(P){const{d,r,w}=P,m=MEER[w.id];if(d.i.length||d.l||!m)return;const a=r()*6.3,X=50+Math.cos(a)*27,Y=50+Math.sin(a)*27,weit=m[0]==='boje'?34:9;

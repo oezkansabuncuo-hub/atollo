@@ -87,6 +87,14 @@ function afterTurn(S,p,k){if(!S.rule)return false;let again=false;const won=S.lo
 // Punkte ohne Gebiet: Schatz und übrige Chips
 function gain(S,p,kind,at,l,end){const v=l.reduce((a,q)=>a+q[0]*q[1],0);S.log.push({id:S.log.length,k:kind,at:at||'',n:0,o:0,l,v,w:[p],c:{[p]:0},f:[],e:end?1:0,tn:S.tn,by:p});S.pl[p].score+=v}
 
+/* ---- Zusätze nach dem Vorbild der Carcassonne-Erweiterungen, jeder für sich abschaltbar ----
+   pal    Palast: Auf drei Landspitzen je 72 Karten steht ein Palast (t = 3). Die Insel zählt fertig 3 statt 2, unfertig nichts.
+          Landspitzen, weil Inseln um große Landkarten herum fast nie fertig werden (unter 10 %, bei Spitzen über 25 %).
+   gast   Rasthaus: An sechs Brückenkarten je 72 steht ein Rasthaus (t = 4). Die Brücke zählt fertig 2 statt 1, unfertig nichts. */
+const EXTRA=['pal','gast'],truhe=t=>t.t===1||t.t===2,exOf=o=>{const e={};for(const k of EXTRA)if(o&&o[k])e[k]=1;return Object.keys(e).length?e:null};
+// Aus dem fertig gemischten Stapel die ersten passenden Karten kennzeichnen
+const mark_=(bag,n,t,ok)=>{for(const c of bag)if(n>0&&!c.t&&ok(D[c.d])){c.t=t;n--}};
+
 // Passt ein aufgehobener Stand zu dieser Fassung? Version 2.4 (v 7) kannte nur sieben Figuren, sonst ist alles gleich: Solche Runden laufen weiter
 const SV=8,passt=S=>{if(S&&S.v===7){S.v=SV;S.fl=FL}return!!S&&S.v===SV};
 
@@ -95,9 +103,10 @@ const clamp_=(x,a,b)=>Math.max(a,Math.min(b,x));
 function newGame(pl,len,map=0,o={}){
   let bag=[];
   while(bag.length<len){const b=[];D.forEach((d,i)=>{for(let j=i||bag.length?0:1;j<d.n;j++)b.push({d:i,t:j<(d.t||0)?1:0})});bag=bag.concat(shuf(b))}
-  bag=shuf(bag.slice(0,len-1));
+  bag=shuf(bag.slice(0,len-1));const ex=exOf(o.ex);
+  if(ex){if(ex.pal)mark_(bag,Math.round(len/24),3,d=>d.i.length===1&&d.i[0].length===1);if(ex.gast)mark_(bag,Math.round(len/12),4,d=>d.r.length===1)}
   const first=Math.random()*pl.length|0;
-  const fl=clamp_(o.fl|0||FL,FL,FLMAX),S={v:SV,map,len,first,fl,lim:o.lim||0,ph:'draw',pl:pl.map(p=>({...p,score:0,fl})),cur:first,tn:1,
+  const fl=clamp_(o.fl|0||FL,FL,FLMAX),S={v:SV,map,len,first,fl,lim:o.lim||0,ph:'draw',pl:pl.map(p=>({...p,score:0,fl})),cur:first,tn:1,...(ex?{ex}:{}),
     tiles:{'0,0':{d:0,r:0,t:0,f:null}},deck:bag,tile:null,last:null,msg:'start',n:0,log:[],ev:0};
   if(o.wait){S.wait=1;S.lim=0}
   if(o.sim){S.sim=1;S.ph='sim';S.cur=null;S.rd=0;S.rds=Math.floor((len-1)/pl.length);S.dn={};S.h=pl.map(()=>({ph:'done',tile:null,last:null,n:0,lg:0}))}
@@ -117,9 +126,9 @@ function feat(S,k,s){
   const k0=segs(S.tiles[k])[s].k,F={k:k0,at:k+'|'+s,tiles:new Set(),ids:new Set(),flags:[],open:0,gaps:[],tr:0,adj:new Set()};
   if(k0==='L'){F.tiles.add(k);F.ids.add(k+'|'+s);for(const a of around(k))if(S.tiles[a])F.tiles.add(a);else{F.open++;F.gaps.push({k:a})}
     const f=S.tiles[k].f;if(f&&f.s===s)F.flags.push({p:f.p,k,s});return F}
-  const st=[[k,s]];
+  const st=[[k,s]];                       // pal, gast: ein Palast oder Rasthaus gehört dazu
   while(st.length){const[c,i]=st.pop(),id=c+'|'+i;if(F.ids.has(id))continue;F.ids.add(id);F.tiles.add(c);const t=S.tiles[c],g=segs(t)[i];
-    if(t.t&&k0==='I')F.tr++;if(t.f&&t.f.s===i)F.flags.push({p:t.f.p,k:c,s:i});
+    if(k0==='I'&&t.t){if(truhe(t))F.tr++;else if(t.t===3)F.pal=1}if(k0==='R'&&t.t===4)F.gast=1;if(t.f&&t.f.s===i)F.flags.push({p:t.f.p,k:c,s:i});
     if(k0==='W'){g.c.forEach(j=>F.adj.add(c+'|'+j));
       for(const h of g.e){const e=h>>1,n=nb(c,e),o=S.tiles[n];
         if(!o){F.open++;F.gaps.push({k:c,h})}else{const m=((e+2)%4)*2+1-(h&1);st.push([n,segs(o).findIndex(q=>q.k==='W'&&q.e.includes(m))])}}}
@@ -135,8 +144,8 @@ function shores(S,F){const seen=new Set(),o=[0,0];
    im Spiel dieselbe Erklärung zeigen. end = Schlusswertung oder »wenn jetzt Schluss wäre«. */
 function calc(S,F,end){
   const n=F.tiles.size,open=F.open>0;let L=[];
-  if(F.k==='I'){const m=end||open?1:2;L=[[n,m,'karten']];if(F.tr)L.push([F.tr,m,'truhen'])}
-  if(F.k==='R')L=[[n,1,'karten']];
+  if(F.k==='I'){const m=F.pal?open?0:3:end||open?1:2;L=[[n,m,'karten']];if(F.tr)L.push([F.tr,m,'truhen'])}
+  if(F.k==='R')L=[[n,F.gast?open?0:2:1,'karten']];
   if(F.k==='L')L=open?[[n,2,'karten']]:[[1,LIGHT,'turm']];
   if(F.k==='W'){const fin=shores(S,F)[0];L=open?[]:[[n,1,'karten']];if(fin||open)L.push([fin,3,'inseln'])}
   return{lines:L,v:L.reduce((a,l)=>a+l[0]*l[1],0)}}
@@ -146,7 +155,7 @@ const owners=F=>{const c=count(F),v=Object.values(c);if(!v.length)return[];const
 // Ein Gebiet abrechnen und ins Protokoll schreiben
 function award(S,F,end,by=S.cur){
   const q=calc(S,F,end),m=end?1:mult(S),lines=q.lines,v=q.v*m,w=owners(F);
-  S.log.push({id:S.log.length,k:F.k,at:F.at,n:F.tiles.size,o:F.open,l:lines,v,w:v?w:[],c:count(F),f:F.flags.map(f=>({p:f.p,k:f.k,s:f.s})),e:end?1:0,tn:S.tn,by,...(m>1?{x:m}:{})});
+  S.log.push({id:S.log.length,k:F.k,at:F.at,n:F.tiles.size,o:F.open,l:lines,v,w:v?w:[],c:count(F),f:F.flags.map(f=>({p:f.p,k:f.k,s:f.s})),e:end?1:0,tn:S.tn,by,...(m>1?{x:m}:{}),...(F.pal?{pal:1}:{}),...(F.gast?{gast:1}:{})});
   if(v)for(const p of w)S.pl[p].score+=v;
   if(!end)for(const f of F.flags){S.pl[f.p].fl++;S.tiles[f.k].f=null}}
 // Welche Gebiete sind durch die Karte auf k gerade fertig geworden?
@@ -220,8 +229,12 @@ function foresee(S,k,r,tile=S.tile){const Q={...S,tiles:{...S.tiles,[k]:{d:tile.
 function figWorth(S,s,k=S.last){const F=feat(S,k,s);return{k:F.k,open:F.open,now:calc(S,F,true).v,v:F.open?0:calc(S,F).v*mult(S)}}
 // Alles Wissenswerte über ein Gebiet
 function inspect(S,k,s){const F=feat(S,k,s),now=calc(S,F,true),c=count(F);
-  let goal=null;if(F.k==='I')goal=(F.tiles.size+F.tr)*2;if(F.k==='R')goal=F.tiles.size;if(F.k==='L')goal=LIGHT;if(F.k==='W')goal=F.tiles.size+shores(S,F)[0]*3;
+  let goal=null;if(F.k==='I')goal=(F.tiles.size+F.tr)*(F.pal?3:2);if(F.k==='R')goal=F.tiles.size*(F.gast?2:1);if(F.k==='L')goal=LIGHT;if(F.k==='W')goal=F.tiles.size+shores(S,F)[0]*3;
   return{F,k:F.k,open:F.open,gaps:F.gaps,n:F.tiles.size,tr:F.tr,sh:F.k==='W'?shores(S,F):null,c,w:owners(F),now,goal}}
+// Was ist noch im Stapel? Je Kartenart die Anzahl, davon mit Truhe, Palast oder Rasthaus. Die Reihenfolge verrät es nicht
+const rest=S=>D.map((_,d)=>{const L=S.deck.filter(c=>c.d===d),n=t=>L.filter(c=>c.t===t).length;return{d,n:L.length,truhe:n(1),pal:n(3),gast:n(4)}});
+// Freie Plätze, auf die keine der übrigen Karten mehr passt. Karten, die gerade jemand in der Hand hat, zählen noch mit
+function luecken(S){const A=new Set(S.deck.map(c=>c.d));if(S.tile)A.add(S.tile.d);if(S.h)for(const h of S.h)if(h.tile)A.add(h.tile.d);const L=[...A];return rim(S).filter(k=>!L.some(d=>[0,1,2,3].some(r=>fits(S,k,{d,r}))))}
 // Punkte einer Person nach Herkunft
 function byKind(S,p,upto=1e9){const o={I:0,R:0,L:0,W:0,X:0,E:0};for(const e of S.log)if(e.id<upto&&e.w.includes(p))o['SC'.includes(e.k)?'X':e.e?'E':e.k]+=e.v;return o}
 
@@ -231,7 +244,7 @@ function botMove(S,p,skip){
   let best=null,bv=-1e9;const tile=S.sim?S.h[p].tile:S.tile,L=legal(S,tile);if(skip&&Object.keys(L).some(k=>!skip.has(k)))for(const k of skip)delete L[k];const keep=S.last,late=S.deck.length/Math.max(71,S.len*.8);
   const val=(F,mine)=>{const fl=mine?[...F.flags,{p}]:F.flags;if(!fl.length)return 0;const o=owners({flags:fl}),me=o.includes(p);let v;
     if(F.k==='W'&&F.open){const[a,b]=shores(S,F);v=a*3+b*1.1-(mine?late*5:0)}
-    else v=F.open?calc(S,F,true).v+(F.k==='L'?2:F.k==='I'?F.tiles.size*.5:0)-F.open*.6:calc(S,F).v*mult(S)+1+(me&&S.rule==='express'?4:0);
+    else v=F.open?F.pal?(F.tiles.size+F.tr)*1.8*Math.min(1,late)+.5-F.open*.8:F.gast?F.tiles.size*1.4*Math.min(1,late)-F.open*.6:calc(S,F,true).v+(F.k==='L'?2:F.k==='I'?F.tiles.size*.5:0)-F.open*.6:calc(S,F).v*mult(S)+1+(me&&S.rule==='express'?4:0);
     return me?(o.length>1?v*.6:v):-v*.7};
   // Schätze locken
   const tz=k=>S.tz&&S.tz.find(z=>z.k===k)?.v||0;

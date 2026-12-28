@@ -11,7 +11,14 @@ Sechs Welten, an einem Gerät oder online mit Einladungscode.
 - **Reihum:** Eine Person nach der anderen macht ihren Zug.
 - **Über mehrere Tage (online):** Ihr könnt jederzeit gehen und später weiterspielen. Der Stand bleibt 30 Tage liegen, und auf Wunsch kommt eine Mitteilung, wenn du dran bist.
 
-Eine Uhr und eine kleine Zusatzregel je Welt lassen sich beim Aufstellen einer Runde einschalten.
+Beim Aufstellen einer Runde lässt sich einschalten, was ihr mögt. Ohne diese Schalter gelten nur die Grundregeln:
+
+- **Palast:** Steht auf manchen Landspitzen. Die Insel zählt fertig 3 statt 2 Punkte je Karte, unfertig nichts.
+- **Rasthaus:** Steht an manchen Brücken. Die Brücke zählt fertig 2 statt 1 Punkt je Karte, unfertig nichts.
+- **Zusatzregel der Welt:** Fast jede Welt hat eine eigene kleine Regel, zum Beispiel einen Sandsturm.
+- **Mehr Figuren** (7, 10 oder 14 je Person) und eine **Uhr**.
+
+Der **Überblick** im Spiel zeigt, wem welches Gebiet gehört, was noch im Stapel ist und welche Lücken keine Karte mehr füllen kann.
 
 ## Was wo liegt
 

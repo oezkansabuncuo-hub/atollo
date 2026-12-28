@@ -1,7 +1,7 @@
 # Baut eine einzige, lesbare index.html aus allen Quelldateien
 import json,os,sys
 B='/home/claude/g/';S=lambda f:open(B+'src/'+f,encoding='utf8').read()
-ORDER=['core','engine','shape','gfx','kit','tile','board','w_jungle','w_sahara','w_ice','w_dragon','w_neon','w_tokyo','figures','life','stage','audio','net','theme','ui','sim','rule','menu','bell','main']
+ORDER=['core','engine','shape','gfx','kit','tile','board','w_jungle','w_sahara','w_ice','w_dragon','w_neon','w_tokyo','figures','life','stage','audio','net','theme','ui','sim','rule','menu','blick','bell','main']
 rd=lambda p,d:open(B+'build/'+p,encoding='utf8').read() if os.path.exists(B+'build/'+p) else d
 demo=rd('demo.json','null');thumbs=rd('thumbs.json','{}');klang=rd('klang.json','null')
 js='\n\n'.join(S(f+'.js').rstrip() for f in ORDER)

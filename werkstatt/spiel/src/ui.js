@@ -32,11 +32,11 @@ function syncPins(){for(const id in pins)if(!figs[id]||!CFG.owners){pins[id].off
 function floater(x,y,z,txt,cls=''){const a=attach(el(`<div class="fl ${cls}"><i>${txt}</i></div>`),x,y,z);setTimeout(()=>a.off(),1250)}
 
 /* ---- Ablagebereich unten rechts ---- */
-function pads(){document.documentElement.style.setProperty('--dh',$('dock').offsetHeight+'px');const n0=W<=760||(W/H<1&&W<=900);$('say').style.bottom=n0?($('dock').offsetHeight+16)+'px':'';const n=W<=760||(W/H<1&&W<=900),d=$('dock').getBoundingClientRect(),low=H<=520&&!n;PAD=n?{l:0,r:0,t:92,b:d.height+18}:{l:low?170:236,r:low?210:320,t:20,b:low?20:70};if(!n&&typeof sheets!=='undefined'&&sheets.some(q=>q.v.classList.contains('side')))PAD.r=Math.max(PAD.r,Math.min(488,W*.45));
+function pads(){document.documentElement.style.setProperty('--dh',$('dock').offsetHeight+'px');const n0=W<=760||(W/H<1&&W<=900);$('say').style.bottom=n0?($('dock').offsetHeight+16)+'px':'';const n=W<=760||(W/H<1&&W<=900),d=$('dock').getBoundingClientRect(),low=H<=520&&!n;PAD=n?{l:0,r:0,t:UB.an?$('ub').getBoundingClientRect().bottom+6:92,b:d.height+18}:{l:low?170:236,r:low?210:320,t:20,b:low?20:70};if(!n&&typeof sheets!=='undefined'&&sheets.some(q=>q.v.classList.contains('side')))PAD.r=Math.max(PAD.r,Math.min(488,W*.45));
   // Ansage und Abrechnung sitzen mittig im freien Platz neben dem Ablagebereich
   const Y=$('say').style,B=$('bill').style;if(n){Y.left=B.left='50%';Y.maxWidth='';B.width=''}else{const a=low?W-210-16:W-332-12,bw=Math.min(468,a-12);Y.left=(PAD.l+a)/2+'px';Y.maxWidth=Math.min(560,a-PAD.l-16)+'px';B.width=bw+'px';B.left=Math.min(W/2,a-bw/2)+'px'}
   const p=$('pv').getBoundingClientRect(),s=Math.min(p.width,p.height*1.25);pvRect={x:p.left+(p.width-s)/2,y:p.top,w:s,h:p.height,r:12};const q=$('dock').style,z=1.5;q.setProperty('--hx',(pvRect.x-d.left+z)+'px');q.setProperty('--hy',(pvRect.y-d.top+z)+'px');q.setProperty('--hw',(s-2*z)+'px');q.setProperty('--hh',(p.height-2*z)+'px');q.setProperty('--hole',svgU(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${s-2*z} ${p.height-2*z}"><rect width="100%" height="100%" rx="11"/></svg>`))}
-function leftN(){const p=S.sim?who():-1,n=S.sim?S.rds-S.rd+(p>=0&&S.h[p].ph==='draw'?1:0):Z.deck;$('left').innerHTML=S.sim?`Runde <b class="num r">${S.rd}</b> von ${S.rds}`:`<b class="num">${n}</b>${n===1?'Karte übrig':'Karten übrig'}`;const c=$('deck').querySelectorAll('.cb');c[0].style.visibility=n>2?'':'hidden';c[1].style.visibility=n>1?'':'hidden';c[2].style.visibility=n>0?'':'hidden'}
+function leftN(){$('left').onclick=openStapel;const p=S.sim?who():-1,n=S.sim?S.rds-S.rd+(p>=0&&S.h[p].ph==='draw'?1:0):Z.deck;$('left').innerHTML=S.sim?`Runde <b class="num r">${S.rd}</b> von ${S.rds}`:`<b class="num">${n}</b>${n===1?'Karte übrig':'Karten übrig'}`;const c=$('deck').querySelectorAll('.cb');c[0].style.visibility=n>2?'':'hidden';c[1].style.visibility=n>1?'':'hidden';c[2].style.visibility=n>0?'':'hidden'}
 function acts(...b){const a=$('acts');a.innerHTML='';b.filter(Boolean).forEach(([t,f,c='go',i,dis])=>{const q=el(`<button class="${c}" ${dis?'disabled':''}>${i?ic(i):''}<span>${t}</span></button>`);q.onclick=()=>{AUD.fx('ui');f()};a.append(q)});if(GM.mode)pads()}
 const say=(b='',t='',fc='')=>{$('say').innerHTML=(b?`<b>${b}</b>`:'')+(t?`<span>${t}</span>`:'')+(fc?`<div>${fc}</div>`:'')};
 const turnBtns=v=>{$('rl').disabled=$('rr').disabled=!v};
@@ -60,7 +60,9 @@ function unchoose(){const h=GM.hand;if(!h||h.k==null)return;h.k=null;clearHold()
 function placeActs(){const n=S.rule==='chips'?S.pl[who()].ch:0;acts(['Platz wählen',()=>{},'go',null,true],n?[`Tauschen (${pn(n,'Chip','Chips')})`,swapCard,'sub','C']:null)}
 function swapCard(){if(!GM.hand||GM.run||GM.pend)return;clearHold();see(null);GM.hand=null;setSlots([]);turnBtns(false);acts();order({t:'chip'})}
 function turn_(d){const h=GM.hand;if(!h)return;if(h.k!=null){const L=h.L[h.k];if(L.length<2){AUD.fx('no');toast('Hier passt die Karte nur so.',1500);return}let r=h.r;do r=(r+d+4)%4;while(!L.includes(r));choose(h.k,r)}else{h.r=(h.r+d+4)%4;turnPreview(h.r);AUD.fx('rot');slots();const n=Object.values(h.L).filter(L=>L.includes(h.r)).length;sayPlace(n)}}
-function sayPlace(n){const h=GM.hand;const a=Object.keys(h.L).length;say(solo()?'Wohin damit?':`${nm(who())}: Wohin damit?`,n===0?'So gedreht passt sie nirgends. Dreh weiter oder tippe einen Platz an, dann dreht sie sich passend.':`Tippe einen leuchtenden Platz an. ${a===1?'Es gibt nur einen.':`Es gibt ${a} Möglichkeiten.`}`)}
+function sayPlace(n){const h=GM.hand;const a=Object.keys(h.L).length;say(solo()?'Wohin damit?':`${nm(who())}: Wohin damit?`,n===0?'So gedreht passt sie nirgends. Dreh weiter oder tippe einen Platz an, dann dreht sie sich passend.':`Tippe einen leuchtenden Platz an. ${a===1?'Es gibt nur einen.':`Es gibt ${a} Möglichkeiten.`}`,bauHinweis(cardOf(who())))}
+// Liegt ein Palast oder Rasthaus auf der gezogenen Karte, steht gleich dabei, was das heißt
+const bauHinweis=c=>c&&c.t===3?`<span class="fc">${ic('P')}Palast: 3 Punkte je Karte, nur wenn die Insel fertig wird</span>`:c&&c.t===4?`<span class="fc">${ic('T')}Rasthaus: 2 Punkte je Karte, nur wenn die Brücke fertig wird</span>`:'';
 // Vorschau auf die Wertung, bevor man ablegt
 function forecast(){const h=GM.hand,me=who(),c0=cardOf(me),L=foresee(S,h.k,h.r,c0),tz=S.tz&&S.tz.find(z=>z.k===h.k),gold=tz?`<span class="fc">${ic('S')}Tempelschatz, ${pts(tz.v)} für ${solo()?'dich':nm(me)}</span>`:'';if(!L.length&&tz){say('Passt!','Hier liegt ein Schatz:',gold);return}if(!L.length){say('Passt!','Hier wird noch nichts fertig.');return}
   const T2={...S.tiles,[h.k]:{d:c0.d,t:c0.t,r:h.r,f:null}};L.forEach(f=>fcR.push(region(T2,f.F.ids,f.k,f.w.length?f.w.map(colOf):'#ffffff',{a:.8})));
@@ -97,16 +99,19 @@ function puff(x,z,col,ms=520){const g=new T.PlaneGeometry(230,230).rotateX(-Math
 
 /* ---- Wertung: Rechnung Zeile für Zeile, dazu das Gebiet auf dem Brett ---- */
 const WORT={karten:n=>pn(n,'Karte','Karten'),truhen:n=>pn(n,'Truhe','Truhen'),inseln:n=>pn(n,'fertige Insel','fertige Inseln')+' am Ufer',turm:()=>'Turm, ringsum alle 8 Felder belegt',schatz:n=>pn(n,'Tempelschatz','Tempelschätze'),chips:n=>pn(n,'Chip','Chips')+' übrig'};
-const formel=e=>e.k==='S'?'genau dort angelegt':e.l.length?e.l.map(l=>l[2]==='turm'?'Turm ringsum zugebaut':`${WORT[l[2]](l[0])} × ${l[1]}`).join(' + ')+(e.x?` = ${e.v/e.x}, im Polarlicht doppelt = ${e.v}`:` = ${e.v}`):'0';
+const formel=e=>e.k==='S'?'genau dort angelegt':!e.v&&(e.pal||e.gast)?'nicht fertig geworden, deshalb keine Punkte':e.l.length?e.l.map(l=>l[2]==='turm'?'Turm ringsum zugebaut':`${WORT[l[2]](l[0])} × ${l[1]}`).join(' + ')+(e.x?` = ${e.v/e.x}, im Polarlicht doppelt = ${e.v}`:` = ${e.v}`):'0';
 function warum(e){const c=Object.keys(e.c).length,n=e.k;let a='';if(n==='C')return'Jeder Chip, der am Schluss übrig ist, zählt 1 Punkt.';if(e.x)a='Im Polarlicht zählt alles doppelt. ';
   if(!c)return`Hier stand keine Figur, deshalb bekommt niemand die ${pts(e.v)}.`;
+  if(!e.v&&e.pal)return'Auf dieser Insel steht ein Palast. Dann zählt sie nur, wenn sie fertig wird.';if(!e.v&&e.gast)return'An dieser Brücke steht ein Rasthaus. Dann zählt sie nur, wenn sie fertig wird.';
   if(!e.v)return n==='W'?'Fischer zählen am Schluss nur fertige Inseln am Ufer. Hier gab es keine.':'Dafür gibt es keine Punkte.';
   if(c>1)a+=e.w.length>1?'Gleich viele Figuren: '+(e.w.length===2?'Beide':'Alle')+' bekommen die vollen Punkte. ':`${nm(e.w[0])} hat hier die meisten Figuren und bekommt alles. `;
+  if(e.pal)return a+'Mit Palast zählt eine fertige Insel 3 je Karte und 3 je Truhe.';if(e.gast)return a+'Mit Rasthaus zählt eine fertige Brücke 2 je Karte.';
   if(n==='I')return a+(e.e?'Unfertige Inseln zählen nur 1 je Karte und 1 je Truhe.':'Fertige Inseln zählen 2 je Karte und 2 je Truhe.');
   if(n==='R')return a+(e.e?'Auch unfertige Brücken zählen 1 je Karte.':'Brücken zählen 1 je Karte.');
   if(n==='L')return a+(e.e?'Der Turm war noch nicht ganz umbaut: 2 je belegter Karte.':`Ein fertiger Leuchtturm bringt ${LIGHT}.`);
   return a+(e.e?'Fischer zählen am Schluss 3 je fertiger Insel am Ufer.':'Fertige Gewässer zählen 1 je Karte und 3 je fertiger Insel am Ufer.')}
-const titel=e=>e.k==='S'?'Tempelschatz':e.k==='C'?'Übrige Chips':e.e?({I:'Insel, nicht fertig',R:'Brücke, nicht fertig',L:'Leuchtturm, nicht fertig',W:'Fischer am Schluss'}[e.k]):({I:'Insel fertig',R:'Brücke fertig',L:'Leuchtturm fertig',W:'Gewässer fertig'}[e.k]);
+const mitB=e=>e.pal?' mit Palast':e.gast?' mit Rasthaus':'';
+const titel=e=>e.k==='S'?'Tempelschatz':e.k==='C'?'Übrige Chips':e.e?({I:`Insel${mitB(e)}, nicht fertig`,R:`Brücke${mitB(e)}, nicht fertig`,L:'Leuchtturm, nicht fertig',W:'Fischer am Schluss'}[e.k]):({I:`Insel${mitB(e)} fertig`,R:`Brücke${mitB(e)} fertig`,L:'Leuchtturm fertig',W:'Gewässer fertig'}[e.k]);
 function billHtml(e,why=true){const P=Object.keys(e.c).map(Number).sort((a,b)=>e.c[b]-e.c[a]);
   return`<header>${ic(e.k)}<h3>${titel(e)}</h3><span class="sum num">${e.v}</span></header><table class="num">${e.l.map(l=>`<tr class="w"><td>${WORT[l[2]](l[0])}</td><td>${l[2]==='turm'?'':'× '+l[1]}</td><td>${l[0]*l[1]}</td></tr>`).join('')}${e.x?`<tr class="w"><td>Polarlicht</td><td>× ${e.x}</td><td>${e.v}</td></tr>`:''}</table>
   <div class="who">${P.map(p=>`<div class="${e.w.includes(p)?'':'lo'}"><i class="sw" style="--c:${colOf(p)}"></i><span>${nm(p)}, ${pn(e.c[p],'Figur','Figuren')}</span><b>${e.w.includes(p)?'+'+pts(e.v):e.v?'geht leer aus':'0 Punkte'}</b></div>`).join('')||'<div class="lo"><span>Niemand stand hier</span><b>keine Punkte</b></div>'}</div>${why?`<p class="why">${warum(e)}</p>`:''}${CFG.explain==='warten'?'<p class="why nx">Tippen zum Weiterspielen</p>':''}`}
@@ -126,7 +131,7 @@ async function award_(e,fast){const F=featAt(e),any=Object.keys(e.c).length;
   const H1=[region(Z.tiles,F.ids,e.k,col,{a:1})];AUD.fx(!any||!e.v?'nopts':e.k==='L'&&!e.e?'light':'close');await nap(420);
   // Jede Zeile der Rechnung wird auf dem Brett vorgezählt
   const rows=[...b.querySelectorAll('table tr')];for(let i=0;i<e.l.length;i++){const[n,je,w]=e.l[i];rows[i]?.classList.remove('w');let P=[];
-    if(w==='karten')P=ks.map(k=>[xy(k)[0]*100,xy(k)[1]*100]);if(w==='truhen')P=[...F.ids].map(q=>q.split('|')[0]).filter((k,j,a)=>Z.tiles[k].t&&a.indexOf(k)===j).map(k=>[xy(k)[0]*100+14,xy(k)[1]*100+14]);if(w==='turm'){const[x,y]=xy(F.at.split('|')[0]);P=[[x*100,y*100]]}
+    if(w==='karten')P=ks.map(k=>[xy(k)[0]*100,xy(k)[1]*100]);if(w==='truhen')P=[...F.ids].map(q=>q.split('|')[0]).filter((k,j,a)=>truhe(Z.tiles[k])&&a.indexOf(k)===j).map(k=>[xy(k)[0]*100+14,xy(k)[1]*100+14]);if(w==='turm'){const[x,y]=xy(F.at.split('|')[0]);P=[[x*100,y*100]]}
     if(w==='inseln'){const seen=new Set();for(const id of F.adj){if(seen.has(id))continue;const[k,s]=id.split('|'),I=feat(Z,k,+s);I.ids.forEach(q=>seen.add(q));if(!I.open){P.push(centerOf(I));H1.push(region(Z.tiles,I.ids,'I','#ffe2a0',{a:.55}))}}}
     const gap=clamp(1100/Math.max(1,P.length),45,190);for(const[x,z]of P){if(skip)break;floater(x,14,z,'+'+je,(w==='truhen'||w==='turm'?'g ':'')+(w==='turm'?'big':''));AUD.fx('tick',P.length);await nap(gap)}await nap(170)}
   rows.forEach(r=>r.classList.remove('w'));give();
@@ -164,6 +169,7 @@ function clearInfo(){if(!info)return;info.h.kill();info.e.remove();setGaps(null)
 function look_(px,py){const q=regAt(px,py);if(info&&q&&info.F.ids.has(q.k+'|'+q.s)||!q){clearInfo();return}clearInfo();const I=inspect(Z,q.k,q.s),F=I.F,w=I.w,own=w.length?w.map(nm).join(' und '):'niemandem';AUD.fx('ui');
   const h=region(Z.tiles,F.ids,I.k,w.length?w.map(colOf):'#ffffff',{a:.95});setGaps(F);const D_=[];
   if(I.k==='I'){D_.push(['Karten',I.n]);if(I.tr)D_.push(['Truhen',I.tr])}if(I.k==='R')D_.push(['Karten',I.n]);if(I.k==='L')D_.push(['Felder ringsum belegt',`${I.n-1} von 8`]);if(I.k==='W'){D_.push(['Karten',I.n]);D_.push(['Fertige Inseln am Ufer',I.sh[0]]);if(I.sh[1])D_.push(['Unfertige Inseln am Ufer',I.sh[1]])}
+  if(F.pal)D_.push(['Palast','3 je Karte, nur fertig']);if(F.gast)D_.push(['Rasthaus','2 je Karte, nur fertig']);
   if(I.k!=='L')D_.push(['Offene Stellen',I.open]);D_.push(['Gehört',own]);if(I.open){D_.push(['Bei Spielende wert',I.now.v]);D_.push([I.k==='L'?'Fertig wert':'Jetzt fertig wert',I.goal])}
   const c=Object.keys(I.c).length>1?Object.keys(I.c).map(p=>`${nm(+p)} ${I.c[p]}`).join(', '):'';
   const e=el(`<div id="info" class="pan hit"><h3>${ic(I.k)}${NAME[I.k]}${I.open?'':', fertig'}</h3><dl class="num">${D_.map(d=>`<dt>${d[0]}</dt><dd>${d[1]}</dd>`).join('')}</dl>${c?`<p>Figuren: ${c}. Wer die meisten hat, bekommt alles.</p>`:!w.length&&I.open?'<p>Hier steht noch niemand. Nur wer eine Figur hat, bekommt Punkte.</p>':''}</div>`);$('hud').append(e);const r=e.getBoundingClientRect();let x=px+18,y=py-r.height/2;if(x+r.width>W-PAD.r-8)x=px-r.width-18;e.style.left=clamp(x,8,W-r.width-8)+'px';e.style.top=clamp(y,PAD.t+4,Math.max(PAD.t+4,H-PAD.b-r.height-4))+'px';info={e,h,F}}
@@ -174,12 +180,12 @@ hovHook=(x,y)=>{if(!S||GM.ph!=='place'||!GM.hand){return}const h=GM.hand;const k
 handHook=()=>{if(info)clearInfo()};
 function mainKey(){if(GM.skip)return GM.skip();if(GM.ph==='draw')return drawCard();if(GM.ph==='place'&&GM.hand){if(GM.hand.k!=null)return putDown();return}if(GM.ph==='flag')return order({t:'flag',s:null})}
 addEventListener('keydown',e=>{if(e.target.matches?.('input')||e.ctrlKey||e.metaKey||e.altKey)return;const k=e.key.toLowerCase();
-  if(k==='escape'){if(closeTop())return;if(info)return clearInfo();if(GM.hand?.k!=null)return unchoose();if(GM.ph==='flag')return undo();return}
+  if(k==='escape'){if(closeTop())return;if(info)return clearInfo();if(UB.an&&GM.hand?.k==null)return ueberblick(false);if(GM.hand?.k!=null)return unchoose();if(GM.ph==='flag')return undo();return}
   if(document.querySelector('.veil.on')||GM.mode==null)return;const s=(f)=>{e.preventDefault();f()};
   if(k===' '||k==='enter'){if(e.target.closest?.('button')&&e.target.closest('#acts,#at'))return;return s(mainKey)}
   if(k==='r'||k==='e')return s(()=>turn_(1));if(k==='q')return s(()=>turn_(-1));if(k==='tab'&&GM.ph==='place'&&GM.hand){const L=Object.keys(GM.hand.L),i=L.indexOf(GM.hand.k);return s(()=>choose(L[(i+(e.shiftKey?-1:1)+L.length)%L.length]))}
   if(GM.ph==='flag'&&k>='1'&&k<='9'&&GM.opts[+k-1])return s(()=>GM.opts[+k-1].e.firstElementChild.click());
-  const m={arrowleft:[60,0],arrowright:[-60,0],arrowup:[0,60],arrowdown:[0,-60]}[k];if(m)return s(()=>panBy(...m));if(k==='+'||k==='=')return s(()=>zoomBy(.86));if(k==='-')return s(()=>zoomBy(1.16));if(k==='f')return s(()=>frameBox(boardBox()));if(k==='m')return s(()=>{setCfg('master',CFG.master>0?0:.9);toast(CFG.master?'Ton an':'Ton aus',1100)});if(k==='v')return s(openLog);if(k==='h')return s(openRules)});
+  const m={arrowleft:[60,0],arrowright:[-60,0],arrowup:[0,60],arrowdown:[0,-60]}[k];if(m)return s(()=>panBy(...m));if(k==='+'||k==='=')return s(()=>zoomBy(.86));if(k==='-')return s(()=>zoomBy(1.16));if(k==='f')return s(()=>frameBox(boardBox()));if(k==='m')return s(()=>{setCfg('master',CFG.master>0?0:.9);toast(CFG.master?'Ton an':'Ton aus',1100)});if(k==='v')return s(openLog);if(k==='u')return s(()=>ueberblick());if(k==='h')return s(openRules)});
 
 /* ---- Runde öffnen und schließen ---- */
 const clone=s=>({map:s.map,len:s.len,first:s.first,cur:s.cur,tn:s.tn,last:s.last,ph:s.ph,deck:s.deck.length,tile:s.tile&&{...s.tile},pl:s.pl.map(p=>({...p})),tiles:Object.fromEntries(Object.entries(s.tiles).map(([k,t])=>[k,{...t,f:t.f&&{...t.f}}]))});
@@ -189,5 +195,5 @@ async function openGame(s,mode,o={}){GM.game=(GM.game||0)+1;controlsOff();GM.q=[
   if(!same){const b=boardBox();goal.yaw=0;frameBox(b,{min:560,p:.74});Object.assign(V,goal,{d:goal.d*1.7,p:.35,yaw:goal.yaw+.5});gather();await dark(false)}
   if(Z.tile){setPreview(Z.tile);pvAl=1;pvSq=1;deckVis(false)}else{pvAl=0;deckVis(true)}if(!same)ruleClear();ruleSync(ruleState(S),true);if(!same&&S.rule&&!S.n)ruleCard();if(!same)AUD.fx('start');awake(!S.wait);if(o.tl!=null&&S.lim){GM.ct=S.tn;clock(o.tl/1000)}settle()}
 const dark=v=>new Promise(r=>{const a=POST.fade;let d=0;const f=()=>{if(!d){d=1;r()}};anim(v?260:620,t=>{POST.fade=lerp(a,v?1:0,sm(t))},f);setTimeout(f,v?420:900)});
-function leaveGame(){GM.game=(GM.game||0)+1;controlsOff();GM.q=[];GM.run=false;GM.mode=null;GM.skip=null;GM.pend=null;simReset();clock(null);awake(false);calm();dimTo(0,1);$('bill').classList.remove('on');clearHold();for(const id in pins){pins[id].off();delete pins[id]}setPreview(null);pvAl=0;killRegs();ruleClear();S=null;$('hud').classList.remove('on')}
-onFrame=(dt,mv)=>{if(mv&&GM.opts.length)spread();else pinAll();tickClock();if(GM.pend&&performance.now()-GM.wait>1500&&NET.on){GM.wait=performance.now();NET.act(GM.pend.p,GM.pend.a,GM.pend.n)}};
+function leaveGame(){ueberblick(false);GM.game=(GM.game||0)+1;controlsOff();GM.q=[];GM.run=false;GM.mode=null;GM.skip=null;GM.pend=null;simReset();clock(null);awake(false);calm();dimTo(0,1);$('bill').classList.remove('on');clearHold();for(const id in pins){pins[id].off();delete pins[id]}setPreview(null);pvAl=0;killRegs();ruleClear();S=null;$('hud').classList.remove('on')}
+onFrame=(dt,mv)=>{if(mv&&GM.opts.length)spread();else pinAll();if(UB.an&&!(fcount%12))ubZeig();tickClock();if(GM.pend&&performance.now()-GM.wait>1500&&NET.on){GM.wait=performance.now();NET.act(GM.pend.p,GM.pend.a,GM.pend.n)}};

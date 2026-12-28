@@ -49,7 +49,7 @@ class Mqtt{
   send(u8){if(!this.ok||this.ws.readyState!==1)return false;const t=this.str(this.topic),b=new Uint8Array(t.length+u8.length);b.set(t);b.set(u8,t.length);try{this.ws.send(this.pack(0x30,b));return true}catch{return false}}
   kill(){this.dead=true;clearTimeout(this.rt);clearInterval(this.ping);try{this.ws.send(new Uint8Array([0xE0,0]));this.ws.close()}catch{}}}
 
-const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ',NVER=10;          // ohne I und O, damit man den Code vorlesen kann
+const ABC='ABCDEFGHJKLMNPQRSTUVWXYZ',NVER=11;          // ohne I und O, damit man den Code vorlesen kann
 const newCode=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>ABC[b%24]).join('');
 const cleanCode=s=>String(s||'').toUpperCase().replace(/[^A-Z]/g,'').slice(0,6);
 const newId=()=>Array.from(crypto.getRandomValues(new Uint8Array(6)),b=>b.toString(36)).join('').slice(0,10),HEX=b=>Array.from(b,x=>x.toString(16).padStart(2,'0')).join('');

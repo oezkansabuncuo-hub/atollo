@@ -45,7 +45,7 @@ async function showAward(e,ms){const id=GM.game,F=featAt(e),any=Object.keys(e.c)
   if(!document.hidden)await zz(ms);if(!ok())return;if(!F||document.hidden){e.w.forEach(p=>score(p,e.v,1));flyHome(e,1);rail();return}
   const h=region(Z.tiles,F.ids,e.k,e.w.length?e.w.map(colOf):'#dfe6ee',{a:any?1:.5}),ks=[...F.tiles];feed(e);AUD.fx(!any||!e.v?'nopts':e.k==='L'?'light':'close',0,!my);
   // Jede Zeile der Rechnung kurz auf dem Brett vorzählen
-  if(any&&e.v){let n=0;for(const[,je,w]of e.l){const P=w==='karten'?ks.map(k=>[xy(k)[0]*100,xy(k)[1]*100]):w==='truhen'?[...F.ids].map(q=>q.split('|')[0]).filter((k,j,a)=>Z.tiles[k]?.t&&a.indexOf(k)===j).map(k=>[xy(k)[0]*100+14,xy(k)[1]*100+14]):w==='inseln'?shoreAt(F):[];
+  if(any&&e.v){let n=0;for(const[,je,w]of e.l){const P=w==='karten'?ks.map(k=>[xy(k)[0]*100,xy(k)[1]*100]):w==='truhen'?[...F.ids].map(q=>q.split('|')[0]).filter((k,j,a)=>Z.tiles[k]&&truhe(Z.tiles[k])&&a.indexOf(k)===j).map(k=>[xy(k)[0]*100+14,xy(k)[1]*100+14]):w==='inseln'?shoreAt(F):[];
       const gap=clamp(620/Math.max(1,P.length),24,90);for(const[x,z]of P){if(!ok())return;if(n++<26)floater(x,14,z,'+'+je,w==='truhen'?'g ':'');if(my)AUD.fx('tick',n);await zz(gap)}}}
   if(!ok())return;const[cx,cz]=centerOf(F);if(e.v&&e.w.length)floater(cx,20,cz,`${e.w.map(p=>`<b class="sw" style="--c:${colOf(p)}"></b>`).join('')}+${e.v}`,'big');e.w.forEach(p=>score(p,e.v,!e.w.includes(who())));
   await zz(any?1150:700);if(!ok())return;flyHome(e);rail();await zz(520);h.kill()}
